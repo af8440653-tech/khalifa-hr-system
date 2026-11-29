@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "styles.css"
       - "app.js"
+      - "demo/hussein.html"
       - "supabase-config.example.js"
       - ".github/workflows/deploy-demo-pages.yml"
   workflow_dispatch:
@@ -31,19 +32,26 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare site and inject public Supabase config
+      - name: Prepare site
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          test -n "$SUPABASE_URL" || (echo "Missing SUPABASE_URL repository secret" && exit 1)
-          test -n "$SUPABASE_ANON_KEY" || (echo "Missing SUPABASE_ANON_KEY repository secret" && exit 1)
-          mkdir -p _site
+          mkdir -p _site/demo
           cp index.html styles.css app.js _site/
-          cat > _site/supabase-config.js <<EOF
+          cp demo/hussein.html _site/demo/hussein.html
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            cat > _site/supabase-config.js <<EOF
           window.KHALIFA_SUPABASE_URL = "$SUPABASE_URL";
           window.KHALIFA_SUPABASE_ANON_KEY = "$SUPABASE_ANON_KEY";
           EOF
+          else
+            cat > _site/supabase-config.js <<'EOF'
+          window.KHALIFA_SUPABASE_URL = "";
+          window.KHALIFA_SUPABASE_ANON_KEY = "";
+          EOF
+            echo "Supabase secrets are not configured. Static preview will deploy; live sign-in remains unavailable."
+          fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
