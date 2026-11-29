@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "employee.html"
+      - "supabase/migrations/**"
       - "styles.css"
       - "app.js"
       - "demo/hussein.html"
@@ -40,7 +42,7 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           mkdir -p _site/demo
-          cp index.html styles.css app.js _site/
+          cp index.html styles.css app.js employee.html _site/
           cp demo/hussein.html _site/demo/hussein.html
           cp demo/hussein-mobile.html _site/demo/hussein-mobile.html
           cp demo/employee-portal.html _site/demo/employee-portal.html
