@@ -12,7 +12,7 @@
 1. افتح مشروع Supabase الموجود باسم Khalifa Company.
 2. شغّل `supabase/schema.sql` في SQL Editor إذا لم تكن قد شغلته سابقاً.
 3. شغّل `supabase/migrations/20261129_accounts.sql`.
-4. انشر Edge Function باسم `create-employee` من مجلد `supabase/functions/create-employee` باستخدام Supabase CLI.
+4. انشر Edge Function باسم `create-employee` من مجلد `supabase/functions/create-employee` باستخدام Supabase CLI: `supabase login` ثم `supabase link --project-ref PROJECT_REF` ثم `supabase functions deploy create-employee`.
 5. من Project Settings > API خذ Project URL وanon/publishable key.
 6. أنشئ ملف `supabase-config.js` في مجلد الموقع وضع فيه:
    `window.KHALIFA_SUPABASE_URL = "https://PROJECT.supabase.co";`
@@ -21,7 +21,7 @@
 8. انشر ملفات الواجهة على Cloudflare Pages (الخطة المجانية) واربطه بمستودع GitHub. مجلد الإخراج هو جذر المشروع ولا تحتاج build command.
 
 ## إضافة الموظفين
-بعد دخول المدير، افتح الموظفون والحسابات > إضافة موظف. اكتب بياناته واسم المستخدم وكلمة المرور المؤقتة. ستنشئ Edge Function حساب Auth وسجل الموظف معاً. أرسل بيانات الدخول للموظف على انفراد.
+بعد دخول المدير أو حسين، افتح الموظفون والحسابات > إضافة موظف. حسين يستطيع إنشاء حسابات موظفين فقط؛ صلاحيات المدير لا يمنحها إلا المدير الرئيسي. اكتب بياناته واسم المستخدم وكلمة المرور المؤقتة. ستنشئ Edge Function حساب Auth وسجل الموظف معاً. أرسل بيانات الدخول للموظف على انفراد.
 
 ## الصلاحيات
 - admin: مدير النظام، إنشاء الحسابات وإدارة بيانات الموظفين.
