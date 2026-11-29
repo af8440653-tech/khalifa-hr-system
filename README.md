@@ -1,43 +1,42 @@
 # نظام الخليفة لإدارة الشركة
 
-واجهة عربية RTL للمدير والمشرف والموظف، مرتبطة بقاعدة Supabase السحابية.
+تطبيق موارد بشرية عربي RTL لشركة الخليفة للدعاية والإعلان. الواجهة تُستضاف على GitHub Pages، بينما بيانات الموظفين والحضور والطلبات تبقى في Supabase ولا تُحفظ في GitHub.
 
-## الملفات
-- `index.html`, `styles.css`, `app.js`: واجهة الدخول ولوحات النظام.
-- `supabase/schema.sql`: الجداول والسياسات الأساسية.
-- `supabase/migrations/20261129_accounts.sql`: إضافة اسم المستخدم وتحديث سياسات المشرف.
-- `supabase/functions/create-employee/index.ts`: إنشاء حسابات الموظفين من لوحة المدير بشكل آمن.
+## مكونات المشروع
+- `index.html`, `styles.css`, `app.js`: واجهة النظام.
+- `supabase/schema.sql`: الجداول الأساسية وسياسات الوصول.
+- `supabase/migrations/20261129_accounts.sql`: حسابات المستخدمين وتقوية صلاحيات الصفوف والأعمدة.
+- `supabase/functions/create-employee/index.ts`: إنشاء حسابات الموظفين من لوحة الإدارة.
 
-## إعداد السحابة (مرة واحدة)
-1. افتح مشروع Supabase الموجود باسم Khalifa Company.
-2. شغّل `supabase/schema.sql` في SQL Editor إذا لم تكن قد شغلته سابقاً.
-3. شغّل `supabase/migrations/20261129_accounts.sql`.
-4. انشر Edge Function باسم `create-employee` من مجلد `supabase/functions/create-employee` باستخدام Supabase CLI: `supabase login` ثم `supabase link --project-ref PROJECT_REF` ثم `supabase functions deploy create-employee`.
-5. من Project Settings > API خذ Project URL وanon/publishable key.
-6. أنشئ ملف `supabase-config.js` في مجلد الموقع وضع فيه:
-   `window.KHALIFA_SUPABASE_URL = "https://PROJECT.supabase.co";`
-   `window.KHALIFA_SUPABASE_ANON_KEY = "PUBLIC_ANON_KEY";`
-7. أنشئ أول مستخدم مدير من Supabase Authentication، ثم أضف صفه في employees واربط `user_id` بمعرف المستخدم واجعل role = `admin` وusername = اسم دخوله.
-8. انشر ملفات الواجهة على Cloudflare Pages (الخطة المجانية) واربطه بمستودع GitHub. مجلد الإخراج هو جذر المشروع ولا تحتاج build command.
+## إعداد Supabase
+1. شغّل `supabase/schema.sql` في SQL Editor.
+2. شغّل `supabase/migrations/20261129_accounts.sql` بعده.
+3. انشر Edge Function باسم `create-employee` باستخدام Supabase CLI.
+4. اضبط أسرار Edge Function في Supabase: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`. مفتاح Service Role يبقى داخل Supabase فقط ولا يُرسل للمتصفح أو GitHub.
+5. أنشئ أول مستخدم مدير في Supabase Auth، ثم اربط `auth.users.id` بصف الموظف في `public.employees` واجعل `role='admin'`.
 
-## إضافة الموظفين
-بعد دخول المدير أو حسين، افتح الموظفون والحسابات > إضافة موظف. حسين يستطيع إنشاء حسابات موظفين فقط؛ صلاحيات المدير لا يمنحها إلا المدير الرئيسي. اكتب بياناته واسم المستخدم وكلمة المرور المؤقتة. ستنشئ Edge Function حساب Auth وسجل الموظف معاً. أرسل بيانات الدخول للموظف على انفراد.
+## إعداد النشر على GitHub Pages
+1. اجعل المستودع Public لاستخدام GitHub Pages مجاناً.
+2. من Settings > Secrets and variables > Actions أضف:
+   - `SUPABASE_URL`: رابط مشروع Supabase.
+   - `SUPABASE_ANON_KEY`: مفتاح anon/publishable العام فقط.
+3. من Settings > Pages اختر GitHub Actions كمصدر للنشر.
+4. شغّل workflow المسمى Deploy Khalifa HR to GitHub Pages أو ادفع تحديثاً للفرع main.
 
-## الصلاحيات
-- admin: مدير النظام، إنشاء الحسابات وإدارة بيانات الموظفين.
-- hussein: مشرف يطّلع على فريق العمل ويراجع السلف والأذونات.
-- employee: يشاهد بياناته ويسجل حضوره ويطلب سلفة أو إذناً.
+يُنشأ ملف `supabase-config.js` داخل ناتج النشر فقط من أسرار GitHub Actions. لا ترفع هذا الملف إلى المستودع.
 
-## حماية البيانات
-مفتاح Service Role لا يوضع في ملفات الموقع أو GitHub مطلقاً. يجب أن يبقى داخل بيئة Supabase فقط. اختبر حساب مدير وحسين وموظف تجريبي قبل إدخال بيانات حقيقية.
+## الصلاحيات المقصودة
+- `admin`: مدير النظام وإدارة الموظفين.
+- `hussein`: مشرف الموارد البشرية؛ يرى الفريق ويراجع السلف والأذونات، ولا يمنح نفسه صلاحيات مدير.
+- `employee`: يرى سجله وطلباته فقط، ويسجل حضوره ويقدم طلباته.
 
-## ملاحظات
-الاستضافة وقاعدة البيانات على الخطط المجانية لها حدود استخدام وقد تتوقف المشاريع المجانية الخاملة مؤقتاً حسب سياسة المزود. التقرير الحالي قابل للطباعة؛ الإرسال الآلي الخميس 11 مساءً يحتاج جدولة Cron/Edge Function لاحقاً.
+## الخصوصية والأمان
+- جعل مستودع الكود عاماً لا يجعل قاعدة Supabase عامة؛ حماية البيانات تعتمد على Authentication وRow Level Security (RLS) وسياسات الأعمدة.
+- الموظف لا يحصل إلا على صفوفه. الإدارة ترى سجلات الفريق وفق الدور.
+- كلمات المرور لا تُعرض في ملفات الموظفين ولا تُخزن كنص في قاعدة بيانات التطبيق؛ Supabase Auth يديرها.
+- لا تضع Service Role Key أو كلمات مرور الموظفين أو بياناتهم الفعلية في GitHub.
+- اختبر بحساب مدير وحسين وموظف تجريبي قبل استخدام بيانات الشركة الحقيقية.
 
-
-## النسخة المكتبية التجريبية v0.1
-- مسار الواجهة: `demo/index.html`.
-- تصميم عربي RTL متجاوب مع لوحة رئيسية وقائمة جانبية وإدارة موظفين وحضور وانصراف وطلبات سلف وأذونات وتقارير قابلة للطباعة.
-- حسابات العرض التجريبية: `admin` أو `hussein` أو `ahmed`، وكلمة المرور لكل حساب `khalifa123`.
-- هذه نسخة واجهة أولية محلية؛ بياناتها تحفظ في متصفح الجهاز عبر LocalStorage ولا تتصل بقاعدة Supabase ولا تصلح للاستخدام الفعلي أو إدخال بيانات موظفين حقيقية.
-- لم يتم نشر GitHub Pages بعد، ولم يتم اختبارها على أجهزة متعددة. ربط Supabase وتأمين الصلاحيات وإنشاء الحسابات الحقيقية خطوات لاحقة منفصلة.
+## ملاحظات تشغيلية
+- إعداد تقارير السبت إلى الخميس موجود في الواجهة، لكن إرسال التقرير تلقائياً الخميس 11 مساءً يحتاج إعداد جدولة مستقلة ولم يُفعّل بعد.
+- أي تغيير في صلاحيات SQL يجب اختباره بحسابات مختلفة قبل الاعتماد الفعلي.
