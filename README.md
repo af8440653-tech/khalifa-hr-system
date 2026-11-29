@@ -1,24 +1,35 @@
-# نظام الخليفة لإدارة الموارد البشرية
+# نظام الخليفة لإدارة الشركة
 
-واجهة عربية RTL متجاوبة باستخدام HTML وCSS وJavaScript وSupabase Auth/Postgres.
+واجهة عربية RTL للمدير والمشرف والموظف، مرتبطة بقاعدة Supabase السحابية.
 
-## محتويات الإصدار الأول
-- لوحة تحكم إدارية.
-- ملفات الموظفين وإضافة موظف.
-- الحضور والانصراف.
-- طلبات السلف مع اعتماد حسين أو المدير.
-- طلبات الأذونات.
-- تقرير أسبوعي من السبت إلى الخميس قابل للطباعة.
-- سياسات Row Level Security لعزل بيانات الموظفين.
+## الملفات
+- `index.html`, `styles.css`, `app.js`: واجهة الدخول ولوحات النظام.
+- `supabase/schema.sql`: الجداول والسياسات الأساسية.
+- `supabase/migrations/20261129_accounts.sql`: إضافة اسم المستخدم وتحديث سياسات المشرف.
+- `supabase/functions/create-employee/index.ts`: إنشاء حسابات الموظفين من لوحة المدير بشكل آمن.
 
-## إعداد قاعدة البيانات
-1. افتح مشروع Supabase ثم SQL Editor وشغّل الملف supabase/schema.sql.
-2. انسخ supabase-config.example.js إلى ملف باسم supabase-config.js.
-3. أضف Project URL وanon/publishable key فقط.
-4. أنشئ حسابات الدخول من Supabase Authentication واربط كل مستخدم بسجل الموظف في جدول employees عبر user_id.
-5. عيّن role=admin للمدير وrole=hussein لحسين.
+## إعداد السحابة (مرة واحدة)
+1. افتح مشروع Supabase الموجود باسم Khalifa Company.
+2. شغّل `supabase/schema.sql` في SQL Editor إذا لم تكن قد شغلته سابقاً.
+3. شغّل `supabase/migrations/20261129_accounts.sql`.
+4. انشر Edge Function باسم `create-employee` من مجلد `supabase/functions/create-employee` باستخدام Supabase CLI.
+5. من Project Settings > API خذ Project URL وanon/publishable key.
+6. أنشئ ملف `supabase-config.js` في مجلد الموقع وضع فيه:
+   `window.KHALIFA_SUPABASE_URL = "https://PROJECT.supabase.co";`
+   `window.KHALIFA_SUPABASE_ANON_KEY = "PUBLIC_ANON_KEY";`
+7. أنشئ أول مستخدم مدير من Supabase Authentication، ثم أضف صفه في employees واربط `user_id` بمعرف المستخدم واجعل role = `admin` وusername = اسم دخوله.
+8. انشر ملفات الواجهة على Cloudflare Pages (الخطة المجانية) واربطه بمستودع GitHub. مجلد الإخراج هو جذر المشروع ولا تحتاج build command.
 
-لا تضع Service Role Key في الواجهة أو المستودع. اختبر السياسات بحساب مدير وحساب موظف وحساب حسين قبل إدخال بيانات حقيقية.
+## إضافة الموظفين
+بعد دخول المدير، افتح الموظفون والحسابات > إضافة موظف. اكتب بياناته واسم المستخدم وكلمة المرور المؤقتة. ستنشئ Edge Function حساب Auth وسجل الموظف معاً. أرسل بيانات الدخول للموظف على انفراد.
 
-## النشر
-يمكن نشر الملفات الثابتة على استضافة HTTPS مثل GitHub Pages. إعداد supabase-config.js يجب أن يكون من أسرار/إعدادات النشر ولا يحتوي إلا على المفتاح العام. جدولة التقرير التلقائي الخميس 11 مساءً تحتاج إعداد Cron أو Edge Function على Supabase بعد تجهيز المشروع.
+## الصلاحيات
+- admin: مدير النظام، إنشاء الحسابات وإدارة بيانات الموظفين.
+- hussein: مشرف يطّلع على فريق العمل ويراجع السلف والأذونات.
+- employee: يشاهد بياناته ويسجل حضوره ويطلب سلفة أو إذناً.
+
+## حماية البيانات
+مفتاح Service Role لا يوضع في ملفات الموقع أو GitHub مطلقاً. يجب أن يبقى داخل بيئة Supabase فقط. اختبر حساب مدير وحسين وموظف تجريبي قبل إدخال بيانات حقيقية.
+
+## ملاحظات
+الاستضافة وقاعدة البيانات على الخطط المجانية لها حدود استخدام وقد تتوقف المشاريع المجانية الخاملة مؤقتاً حسب سياسة المزود. التقرير الحالي قابل للطباعة؛ الإرسال الآلي الخميس 11 مساءً يحتاج جدولة Cron/Edge Function لاحقاً.
