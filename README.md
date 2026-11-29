@@ -48,3 +48,12 @@
 - المعاينة تحتوي بيانات توضيحية وتفاعلات محلية فقط؛ الموافقات لا تُحفظ في Supabase ولا تؤثر على سجلات الشركة.
 - أصبح نشر الواجهة الثابتة لا يتطلب مفاتيح Supabase. عند إضافة `SUPABASE_URL` و`SUPABASE_ANON_KEY` إلى GitHub Actions Secrets، يمكن نشر الواجهة الأساسية بإعداد الاتصال السحابي. لا تضع مفتاح Service Role في GitHub.
 - تفعيل Pages نفسه ونجاح أول عملية نشر ما زالا يحتاجان التحقق من إعدادات المستودع ونتيجة GitHub Actions.
+
+## بوابة الموظفين واستضافة Cloudflare Pages
+- صفحة الموظف الفعلية: `employee.html` (تسجيل دخول Supabase وعرض سجله الشخصي).
+- ترحيل إضافات البوابة: `supabase/migrations/20261130_employee_portal.sql`؛ يشغّل بعد المخطط الأساسي وترحيل الحسابات.
+- إعداد Cloudflare Pages: Build command = `bash build.sh`، وBuild output directory = `dist`، وRoot directory = `/`.
+- أضف متغيري البيئة في إعدادات Cloudflare Pages لكل من Production وPreview: `SUPABASE_URL` و`SUPABASE_ANON_KEY` (المفتاح العام publishable/anon فقط).
+- لا تضف `SUPABASE_SERVICE_ROLE_KEY` إلى Cloudflare أو المتصفح؛ يبقى سرًا داخل Supabase Edge Functions فقط.
+- رابط بوابة الموظفين بعد نجاح النشر سيكون `https://<اسم-المشروع>.pages.dev/employee.html`.
+- قبل الاستخدام الفعلي يجب تطبيق ملفات SQL ونشر Edge Function `create-employee` وضبط أسرارها واختبار عزل حسابين موظفين.
