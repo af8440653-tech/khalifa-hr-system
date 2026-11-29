@@ -8,6 +8,8 @@ on:
       - "styles.css"
       - "app.js"
       - "demo/hussein.html"
+      - "demo/hussein-mobile.html"
+      - "demo/employee-portal.html"
       - "supabase-config.example.js"
       - ".github/workflows/deploy-demo-pages.yml"
   workflow_dispatch:
@@ -40,6 +42,8 @@ jobs:
           mkdir -p _site/demo
           cp index.html styles.css app.js _site/
           cp demo/hussein.html _site/demo/hussein.html
+          cp demo/hussein-mobile.html _site/demo/hussein-mobile.html
+          cp demo/employee-portal.html _site/demo/employee-portal.html
           if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
             cat > _site/supabase-config.js <<EOF
           window.KHALIFA_SUPABASE_URL = "$SUPABASE_URL";
