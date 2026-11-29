@@ -10,11 +10,11 @@ Deno.serve(async req=>{
   const caller=createClient(url,anon,{global:{headers:{Authorization:auth}}});
   const {data:{user},error:userErr}=await caller.auth.getUser(); if(userErr||!user) return reply({error:"Unauthorized"},401);
   const {data:actor}=await caller.from("employees").select("role").eq("user_id",user.id).single();
-  if(actor?.role!=="admin") return reply({error:"Only the system administrator can create accounts"},403);
+  if(!["admin","hussein"].includes(actor?.role)) return reply({error:"Only management can create accounts"},403);
   const body=await req.json();
   const name=String(body.name||"").trim(), username=String(body.username||"").trim().toLowerCase(), password=String(body.password||"");
   if(!name||!/^[a-z0-9._-]{3,24}$/.test(username)||password.length<8) return reply({error:"راجع الاسم واسم المستخدم وكلمة المرور (8 أحرف على الأقل)."},400);
-  if(!["employee","hussein","admin"].includes(body.role)) return reply({error:"Invalid role"},400);
+  if(!["employee","hussein","admin"].includes(body.role)) return reply({error:"Invalid role"},400);\n  if(actor.role==="hussein" && body.role!=="employee") return reply({error:"Supervisor can create employee accounts only"},403);
   const admin=createClient(url,service);
   const {data:existing}=await admin.from("employees").select("id").ilike("username",username).maybeSingle();
   if(existing) return reply({error:"اسم المستخدم مستخدم بالفعل"},409);
