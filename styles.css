@@ -183,3 +183,6 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-card.is-unlinked .employee-link-state{color:#bd2020}
 .add-employee-card{background:linear-gradient(165deg,#f6e5d1,#d7b18b 43%,#b8a08a 44%,#967c67);border:2px dashed #a96a40}
 @media(max-width:650px){.employee-cards-grid{gap:12px;padding:12px}.employee-card{min-height:212px;padding:12px 6px 27px}.employee-card-icon{width:70px;height:70px}.employee-card-name{font-size:12px}.employee-link-state{font-size:9px;padding:4px 6px}}
+
+/* Presence indicator beside each employee name */
+.employee-card-name{display:flex;align-items:center;justify-content:center;gap:9px}.employee-presence-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px #ffffff99,0 1px 4px #0003}.employee-presence-dot.is-linked{background:#19bd61}.employee-presence-dot.is-unlinked{background:#e33d3d}.employee-link-state{font-weight:800}
