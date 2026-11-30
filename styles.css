@@ -113,3 +113,17 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .stat:after{background:linear-gradient(#e87532,#268b8b)}
 .status.pending{background:#fff0e4;color:#a95625}
 #toast{background:#202f38}
+
+/* Employee directory cards: three seats per row */
+.employee-cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.employee-card{position:relative;min-height:168px;border:1px solid #e4e8e8;border-radius:16px;background:linear-gradient(155deg,#fff,#f7f8f7);box-shadow:0 7px 20px #2436420b;padding:18px 12px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#263640;font:inherit;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.employee-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #24364218;border-color:#e87532}
+.employee-card-number{position:absolute;top:10px;right:12px;color:#aab3b6;font-size:10px;font-weight:800;letter-spacing:1px}
+.employee-card-icon{width:54px;height:54px;border-radius:17px;background:#eaf0f1;color:#435e65;display:grid;place-items:center;font-size:28px}
+.employee-card-name{font-size:15px;font-weight:800;text-align:center}.employee-card-job{font-size:11px;color:#879398;text-align:center}
+.employee-link-state{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;margin-top:4px}
+.employee-link-state i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px currentColor;opacity:.95}
+.employee-link-state.is-linked{color:#16834b}.employee-link-state.is-unlinked{color:#d33b3b}
+.employee-link-state.is-linked i{background:#20c66a}.employee-link-state.is-unlinked i{background:#e34444}
+.add-employee-card{border:1.5px dashed #e87532;background:#fffaf6;color:#b95727}.add-employee-plus{width:54px;height:54px;border-radius:17px;background:#fae9df;color:#c65d2c;display:grid;place-items:center;font-size:30px;font-weight:400}
+@media(max-width:560px){.employee-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.employee-card{min-height:126px;padding:14px 5px 10px;border-radius:11px;gap:5px}.employee-card-icon,.add-employee-plus{width:39px;height:39px;border-radius:12px;font-size:22px}.employee-card-name{font-size:10px}.employee-card-job,.employee-link-state{font-size:8px}.employee-card-number{top:5px;right:6px;font-size:8px}.employee-link-state i{width:7px;height:7px;box-shadow:0 0 0 2px currentColor}}
