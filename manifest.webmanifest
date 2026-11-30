@@ -1,0 +1,12 @@
+{
+  "name": "شركة الخليفة | نظام الموظفين",
+  "short_name": "الخليفة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#263640",
+  "description": "نظام إدارة شركة الخليفة للدعاية والإعلان"
+}
