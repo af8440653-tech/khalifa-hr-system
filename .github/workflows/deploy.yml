@@ -24,6 +24,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate application JavaScript
+        run: node --check app.js
+
+      - name: Verify required application files
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          grep -q 'id="notificationsList"' index.html
+          grep -q 'async function loadNotifications' app.js
+
       - name: Prepare static site
         shell: bash
         env:
