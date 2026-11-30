@@ -38,16 +38,11 @@ jobs:
       - name: Prepare static site
         shell: bash
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           mkdir -p dist/demo
           cp index.html styles.css app.js employee.html dist/
           cp demo/hussein.html demo/hussein-mobile.html demo/employee-portal.html dist/demo/
-          cat > dist/supabase-config.js <<EOF
-          window.KHALIFA_SUPABASE_URL = "${SUPABASE_URL}";
-          window.KHALIFA_SUPABASE_ANON_KEY = "${SUPABASE_ANON_KEY}";
-          EOF
+          cp supabase-config.js dist/supabase-config.js
           touch dist/.nojekyll
 
       - name: Setup Pages
