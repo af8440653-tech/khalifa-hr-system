@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
     if (userErr || !user) return reply({ error: "Unauthorized" }, 401);
 
     const { data: actor, error: actorErr } = await caller
-      .from("employees").select("role").eq("user_id", user.id).single();
+      .from("employees").select("role").eq("user_id", user.id).eq("active", true).single();
     if (actorErr || !["admin", "hussein"].includes(actor?.role)) {
       return reply({ error: "Only management can create accounts" }, 403);
     }
