@@ -17,7 +17,7 @@
 4. شغّل `supabase/migrations/20261130_request_notifications.sql`.
 5. انشر Edge Function باسم `create-employee` باستخدام Supabase CLI.
 6. اضبط أسرار Edge Function في Supabase: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`. مفتاح Service Role يبقى داخل Supabase فقط ولا يُرسل للمتصفح أو GitHub.
-7. أنشئ أول مستخدم مدير في Supabase Auth، ثم اربط `auth.users.id` بصف الموظف في `public.employees` واجعل `role='admin'`.
+7. أنشئ أول مستخدم مدير من Authentication > Users > Add user ببريد ينتهي بـ `@khalifa-hr.com` وكلمة مرور مؤقتة، ثم انسخ UUID الخاص به. في SQL Editor نفّذ: `insert into public.employees(user_id,name,username,role,active) values ('UUID','مدير النظام','admin','admin',true);` بعد استبدال UUID بالمعرّف الحقيقي. بعدها سجّل الدخول باسم المستخدم `admin` وكلمة المرور التي أنشأتها.
 
 ## إعداد النشر على GitHub Pages
 1. اجعل المستودع Public لاستخدام GitHub Pages مجاناً.
