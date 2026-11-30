@@ -6,14 +6,18 @@
 - `index.html`, `styles.css`, `app.js`: واجهة النظام.
 - `supabase/schema.sql`: الجداول الأساسية وسياسات الوصول.
 - `supabase/migrations/20261129_accounts.sql`: حسابات المستخدمين وتقوية صلاحيات الصفوف والأعمدة.
+- `supabase/migrations/20261130_employee_portal.sql`: إشعارات الموظفين وساعات العمل وسجل الأوامر.
+- `supabase/migrations/20261130_request_notifications.sql`: إشعارات تلقائية للإدارة عند وصول طلب، وللموظف عند اعتماد الطلب أو رفضه.
 - `supabase/functions/create-employee/index.ts`: إنشاء حسابات الموظفين من لوحة الإدارة.
 
 ## إعداد Supabase
 1. شغّل `supabase/schema.sql` في SQL Editor.
 2. شغّل `supabase/migrations/20261129_accounts.sql` بعده.
-3. انشر Edge Function باسم `create-employee` باستخدام Supabase CLI.
-4. اضبط أسرار Edge Function في Supabase: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`. مفتاح Service Role يبقى داخل Supabase فقط ولا يُرسل للمتصفح أو GitHub.
-5. أنشئ أول مستخدم مدير في Supabase Auth، ثم اربط `auth.users.id` بصف الموظف في `public.employees` واجعل `role='admin'`.
+3. شغّل `supabase/migrations/20261130_employee_portal.sql`.
+4. شغّل `supabase/migrations/20261130_request_notifications.sql`.
+5. انشر Edge Function باسم `create-employee` باستخدام Supabase CLI.
+6. اضبط أسرار Edge Function في Supabase: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`. مفتاح Service Role يبقى داخل Supabase فقط ولا يُرسل للمتصفح أو GitHub.
+7. أنشئ أول مستخدم مدير في Supabase Auth، ثم اربط `auth.users.id` بصف الموظف في `public.employees` واجعل `role='admin'`.
 
 ## إعداد النشر على GitHub Pages
 1. اجعل المستودع Public لاستخدام GitHub Pages مجاناً.
