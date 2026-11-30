@@ -91,3 +91,25 @@ td{color:#334257}
 .razan-panel{display:flex;align-items:center;gap:13px;border:1px solid #e8dfce;background:#fcfaf5}.razan-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#eee4d0;color:#8a682e;font-size:22px;font-weight:800}.razan-panel>div:nth-child(2){flex:1}.razan-panel b{font-size:13px}.razan-panel p{font-size:11px;color:#7b8490;margin:4px 0 0;line-height:1.8}.razan-state{font-size:10px;color:#8a682e;background:#f1eadc;border-radius:20px;padding:6px 9px;white-space:nowrap}
 .employee-detail .panel-head{gap:12px}
 @media(max-width:600px){.razan-panel{align-items:flex-start;flex-wrap:wrap}.razan-state{margin-right:55px}}
+
+
+/* Khalifa Creative Cladding identity: graphite, copper-orange, teal and warm white */
+:root{--navy:#202b35;--navy2:#2b3944;--gold:#e87532;--gold2:#ffc18f;--ink:#202b35;--muted:#74818a;--line:#e5e8e8;--paper:#f5f4f0}
+body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
+.sidebar{background:linear-gradient(180deg,#263640 0%,#18252d 100%)}
+.nav span{color:#e87532}.nav.active{box-shadow:inset -3px 0 #e87532}
+.login-art{background:radial-gradient(circle at 82% 20%,#42646a 0,#273e47 38%,#1b2931 78%)}
+.brand-seal,.small-seal{border-color:#e8753288;color:#ffc18f}
+.hero,.office-head,.attendance-hero{background:radial-gradient(circle at 12% 110%,#287d80 0,transparent 38%),linear-gradient(115deg,#202f38,#36535b)}
+.hero-mark{color:#ffc18f;border-color:#e8753277}
+.eyebrow{color:#ffc18f}
+.btn.gold,.gold{background:linear-gradient(135deg,#f08a4c,#d85f25);color:#fff}
+.office-command button{background:#e87532;color:#fff}
+.command-avatar,.desk-icon{background:#f8e9df;color:#b64f21}
+.razan-desk{border-top-color:#268b8b}.hussein-desk{border-top-color:#e87532}
+.razan-mark{background:#e2f0ed;color:#247c78}
+.staff-count{background:#f8e9df;color:#a94e22}
+.quick>span{background:#e5f0ee;color:#267e7a}
+.stat:after{background:linear-gradient(#e87532,#268b8b)}
+.status.pending{background:#fff0e4;color:#a95625}
+#toast{background:#202f38}
