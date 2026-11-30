@@ -49,5 +49,5 @@ $('attendanceAction').onclick=async()=>{if(manager())return;try{const id=$('atte
 $('loanForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.amount=Number(d.amount);d.employee_id=profile.id;const {error}=await sb.from('loans').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب السلفة');loans()}catch(x){fail(x)}};
 $('permissionForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.employee_id=profile.id;const {error}=await sb.from('permissions').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب الإذن');permissions()}catch(x){fail(x)}};
 $('husseinSend').onclick=command;$('husseinCommand').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();command()}});
-$('printReport').onclick=()=>window.print();setInterval(()=>{const c=$('clock');if(c)c.textContent=new Date().toLocaleTimeString('ar-EG',{hour12:false,timeZone:'Africa/Cairo'})},1000);init();
+if($('printReport'))$('printReport').onclick=()=>window.print();setInterval(()=>{const c=$('clock');if(c)c.textContent=new Date().toLocaleTimeString('ar-EG',{hour12:false,timeZone:'Africa/Cairo'})},1000);init();
 })();
