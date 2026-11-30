@@ -165,3 +165,21 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-avatar-panel{display:grid;gap:12px}
 @media(max-width:650px){.employee-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.employee-card{min-height:205px}.employee-card-icon{width:76px;height:76px}}
 @media(max-width:390px){.employee-cards-grid{grid-template-columns:1fr}}
+
+/* Realistic office desk look for employee workstations */
+.employee-cards-grid{gap:24px;padding:24px;background:linear-gradient(180deg,#e5e9e7,#f7f4ed);border:1px solid #d1d8d4;box-shadow:inset 0 2px 12px #24342b12}
+.employee-card{isolation:isolate;min-height:238px;padding:18px 12px 30px;border:1px solid #a66e43;border-radius:13px;background:linear-gradient(165deg,#f4d6ad 0%,#d9a16a 42%,#bd7e4c 44%,#a9653c 100%);box-shadow:0 9px 0 #75462d,0 14px 24px #182b2a30,inset 0 2px 4px #fff8;gap:7px;color:#27343a}
+.employee-card:before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,#a9693e,#75472f);border-top:3px solid #e4b17c;box-shadow:inset 0 4px 8px #47281740}
+.employee-card:after{content:"";position:absolute;z-index:-2;bottom:-17px;left:16%;width:68%;height:20px;background:linear-gradient(90deg,#563724,#95613c,#563724);border-radius:0 0 5px 5px;box-shadow:0 4px 6px #0003}
+.employee-card-icon{width:92px;height:92px;border-radius:50%;background:linear-gradient(#f3f0e8,#c7d7d4);border:5px solid #f8ead5;box-shadow:0 5px 12px #38271c55;overflow:hidden}
+.employee-card-icon img{width:100%;height:100%;object-fit:cover}
+.employee-card-name{color:#2d2924;font-size:16px;text-shadow:0 1px #fff8}
+.employee-card-job{color:#584331;font-weight:700}
+.employee-card-number{color:#6f472d}
+.employee-link-state{position:relative;z-index:2;background:#fff9;padding:5px 12px;border-radius:20px}
+.employee-card.is-linked{border-color:#16834b;box-shadow:0 9px 0 #75462d,0 0 0 3px #1baf6540,0 14px 24px #182b2a30}
+.employee-card.is-unlinked{border-color:#c73535;box-shadow:0 9px 0 #75462d,0 0 0 3px #e3444440,0 14px 24px #182b2a30}
+.employee-card.is-linked .employee-link-state{color:#08763c}
+.employee-card.is-unlinked .employee-link-state{color:#bd2020}
+.add-employee-card{background:linear-gradient(165deg,#f6e5d1,#d7b18b 43%,#b8a08a 44%,#967c67);border:2px dashed #a96a40}
+@media(max-width:650px){.employee-cards-grid{gap:12px;padding:12px}.employee-card{min-height:212px;padding:12px 6px 27px}.employee-card-icon{width:70px;height:70px}.employee-card-name{font-size:12px}.employee-link-state{font-size:9px;padding:4px 6px}}
