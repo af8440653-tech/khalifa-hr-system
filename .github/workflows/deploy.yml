@@ -37,7 +37,6 @@ jobs:
 
       - name: Prepare static site
         shell: bash
-        env:
         run: |
           mkdir -p dist/demo
           cp index.html styles.css app.js employee.html dist/
