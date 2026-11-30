@@ -25,7 +25,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate application JavaScript
-        run: node --check app.js
+        run: |
+          node --check app.js
           node --check sw.js
 
       - name: Verify required application files
