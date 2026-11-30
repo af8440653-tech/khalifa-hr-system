@@ -204,3 +204,6 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-presence-dot.is-linked{background:#18b85b}.employee-presence-dot.is-unlinked{background:#e33d3d}
 .add-employee-card{background:#fbfcfd;border:1px dashed #b9c5d0}.add-employee-card .employee-card-icon{font-size:30px;color:#9a7844;background:#faf7f0;border-style:dashed}
 @media(max-width:650px){.employee-cards-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px;padding:10px}.employee-card{height:146px;min-height:146px;padding:9px 5px}.employee-card-icon{width:70px;height:70px;flex-basis:70px}.employee-card-name{font-size:11px}.employee-link-state{font-size:8px}}
+
+/* Improve employee name contrast on the white virtual-office cards */
+.employee-card-name{color:#fff!important;background:linear-gradient(135deg,#18334d,#2b506d);border-radius:7px;padding:4px 7px;text-shadow:0 1px 2px #0005;box-shadow:0 2px 5px #142b4026}
