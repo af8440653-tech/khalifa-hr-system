@@ -186,3 +186,21 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 
 /* Presence indicator beside each employee name */
 .employee-card-name{display:flex;align-items:center;justify-content:center;gap:9px}.employee-presence-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px #ffffff99,0 1px 4px #0003}.employee-presence-dot.is-linked{background:#19bd61}.employee-presence-dot.is-unlinked{background:#e33d3d}.employee-link-state{font-weight:800}
+
+/* Khalifa virtual office: compact white employee desks with 3D gel avatar */
+.employee-cards-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;padding:16px;background:linear-gradient(145deg,#e9eeeb,#f5f3ec);border:1px solid #dce3df;border-radius:16px;box-shadow:inset 0 2px 12px #20352a0c}
+.employee-card{position:relative;isolation:isolate;min-height:154px;height:154px;padding:11px 7px 9px;border:1px solid #e0e6eb;border-radius:12px;background:#fff;box-shadow:0 4px 12px #1a2c4010,inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;color:#24344a;transition:transform .18s,box-shadow .18s}
+.employee-card:before,.employee-card:after{display:none}
+.employee-card:hover{transform:translateY(-3px);box-shadow:0 9px 20px #1a2c4020}
+.employee-card-icon{width:78px;height:78px;flex:0 0 78px;border-radius:12px;background:#fff;border:1px solid #e8edf1;box-shadow:inset 0 2px 7px #24384b0b;display:grid;place-items:center;overflow:hidden}
+.employee-card-icon img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.employee-card-name{width:100%;min-height:20px;color:#1c2b40;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none}
+.employee-card-job{font-size:9px;color:#778497;font-weight:600;line-height:1.2}
+.employee-link-state{font-size:9px;font-weight:800;background:#f5f7f9;padding:3px 7px;border-radius:20px;line-height:1.4}
+.employee-card.is-linked,.employee-card.is-unlinked{border-color:#e0e6eb;box-shadow:0 4px 12px #1a2c4010}
+.employee-card.is-linked .employee-link-state{color:#08763c;background:#eaf8ef}
+.employee-card.is-unlinked .employee-link-state{color:#bd3030;background:#fff0f0}
+.employee-presence-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px #fff,0 1px 3px #0002}
+.employee-presence-dot.is-linked{background:#18b85b}.employee-presence-dot.is-unlinked{background:#e33d3d}
+.add-employee-card{background:#fbfcfd;border:1px dashed #b9c5d0}.add-employee-card .employee-card-icon{font-size:30px;color:#9a7844;background:#faf7f0;border-style:dashed}
+@media(max-width:650px){.employee-cards-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px;padding:10px}.employee-card{height:146px;min-height:146px;padding:9px 5px}.employee-card-icon{width:70px;height:70px;flex-basis:70px}.employee-card-name{font-size:11px}.employee-link-state{font-size:8px}}
