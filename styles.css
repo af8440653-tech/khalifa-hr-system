@@ -142,3 +142,5 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-card.is-linked .employee-card-icon{background:#d3f6df;color:#087a38}
 .employee-card.is-linked .employee-link-state{background:#d4f7df;color:#087a38;border-radius:20px;padding:5px 10px}
 .employee-card.is-unlinked .employee-link-state{background:#ffe1e1;color:#b42323;border-radius:20px;padding:5px 10px}
+
+.employee-photo-editor{display:flex;justify-content:center;padding:12px}.employee-photo-editor img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #dce9e5}.employee-card-icon{display:grid;place-items:center;font-size:38px}
