@@ -133,3 +133,12 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 
 /* Dashboard hierarchy: greeting, then large Hussein command bar */
 #dashboard>.hero{margin:0 0 18px;min-height:124px}#dashboard>.office-command{display:grid;grid-template-columns:auto minmax(180px,240px) minmax(240px,1fr) auto;align-items:center;gap:16px;padding:20px 22px;margin:0 0 22px;border:1px solid #d7dfdc;border-radius:18px;background:linear-gradient(110deg,#182e36,#264a4b);box-shadow:0 12px 26px #172d351c}#dashboard .command-copy b{font-size:15px;color:#fff}#dashboard .command-copy small{color:#c2d2ce}#dashboard #husseinCommand{height:54px;min-width:0;width:100%;font-size:16px;padding:0 18px;border-radius:12px;border:1px solid #708785;background:#fff;color:#192f35}#dashboard #husseinSend{height:54px;min-width:105px;border-radius:12px;background:#e87937;color:white;font-weight:800;border:0}.razan-launch-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 18px}.razan-mini-button{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #d9e1de;border-radius:12px;background:#fff;color:#30464b;font-weight:700;font-size:12px;cursor:pointer}.razan-mini-button .razan-mark{width:25px;height:25px;font-size:13px;border-radius:8px}.razan-launch-wrap .razan-panel{max-width:580px;width:100%}@media(max-width:700px){#dashboard>.office-command{grid-template-columns:auto 1fr;gap:10px;padding:14px}#dashboard .command-copy{grid-column:2}#dashboard #husseinCommand{grid-column:1/-1}#dashboard #husseinSend{grid-column:1/-1;width:100%}}
+
+
+/* Employee cards reflect account-link state with clear green/red buttons */
+.employee-card.is-linked{border:2px solid #159447;background:linear-gradient(155deg,#f0fff5,#e2f8e9);color:#125b32;box-shadow:0 6px 18px #15944718}
+.employee-card.is-linked:hover{border-color:#087a38;box-shadow:0 9px 24px #15944728}
+.employee-card.is-unlinked{border:2px solid #d94b4b;background:linear-gradient(155deg,#fff7f7,#fff0f0)}
+.employee-card.is-linked .employee-card-icon{background:#d3f6df;color:#087a38}
+.employee-card.is-linked .employee-link-state{background:#d4f7df;color:#087a38;border-radius:20px;padding:5px 10px}
+.employee-card.is-unlinked .employee-link-state{background:#ffe1e1;color:#b42323;border-radius:20px;padding:5px 10px}
