@@ -26,12 +26,15 @@ jobs:
 
       - name: Validate application JavaScript
         run: node --check app.js
+          node --check sw.js
 
       - name: Verify required application files
         run: |
           test -s index.html
           test -s styles.css
           test -s app.js
+          test -s sw.js
+          test -s manifest.webmanifest
           grep -q 'id="notificationsList"' index.html
           grep -q 'async function loadNotifications' app.js
 
@@ -39,7 +42,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist/demo
-          cp index.html styles.css app.js employee.html employee-preview.html dist/
+          cp index.html styles.css app.js employee.html employee-preview.html sw.js manifest.webmanifest dist/
           cp demo/hussein.html demo/hussein-mobile.html demo/employee-portal.html dist/demo/
           cp supabase-config.js dist/supabase-config.js
           touch dist/.nojekyll
