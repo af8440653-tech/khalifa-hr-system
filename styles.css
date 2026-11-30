@@ -39,3 +39,41 @@ td{color:#334257}
 #toast{box-shadow:0 10px 28px #0e192944}
 @media(max-width:950px){.main{padding:22px}}
 @media(max-width:650px){.main{padding:14px}.sidebar{box-shadow:0 6px 18px #10203318}.side-brand{border:0;margin:0;padding-bottom:9px}.side-footer{border-top:1px solid #ffffff14}.nav{border-radius:8px}.nav.active{box-shadow:inset 0 -2px var(--gold)}.topbar{padding-bottom:12px}.topbar h1{font-size:21px}.hero{box-shadow:0 8px 20px #14223818}}
+
+/* Virtual office home */
+.office-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:23px 26px;border-radius:18px;background:linear-gradient(120deg,#14243a,#263e59);color:#fff;position:relative;overflow:hidden}
+.office-head:after{content:"خ";position:absolute;left:7%;top:-45px;font-size:170px;font-weight:800;color:#ffffff09;pointer-events:none}
+.office-head h2{font-size:25px;margin:5px 0}.office-head p{margin:0;color:#c2cedb;font-size:12px}
+.office-live{position:relative;z-index:1;background:#ffffff14;border:1px solid #ffffff24;border-radius:30px;padding:9px 14px;font-size:11px;white-space:nowrap}
+.office-live span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#75d49a;margin-left:7px;box-shadow:0 0 0 4px #75d49a20}
+.office-leads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.office-desk{min-height:150px;padding:17px 19px;border-radius:16px;background:#fff;border:1px solid #e5e9ef;box-shadow:0 8px 24px #18283e08;position:relative;overflow:hidden}
+.office-desk:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;left:-35px;bottom:-70px;background:#d8aa5010}
+.hussein-desk{border-top:4px solid #d8aa50}.razan-desk{border-top:4px solid #7896b7}
+.desk-top{display:flex;align-items:center;justify-content:space-between}
+.desk-icon{width:43px;height:43px;border-radius:13px;background:#f7f0e2;color:#8c672b;display:grid;place-items:center;font-size:23px;font-weight:800}
+.razan-desk .desk-icon{background:#edf3f8;color:#476887}
+.desk-state{font-size:10px;color:#8793a2;background:#f5f7f9;padding:6px 10px;border-radius:20px}
+.office-desk h3{font-size:18px;margin:10px 0 0}.office-desk p{font-size:11px;color:#7f8b9a;margin:2px 0}
+.desk-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:9px;border-top:1px solid #f0f2f5;color:#8b96a4;font-size:10px}
+.desk-bottom b{color:#b28a43;font-size:12px}
+.staff-area{background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:19px;margin-bottom:18px}
+.staff-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.staff-heading h3{margin:0;font-size:16px}.staff-heading p{margin:3px 0 0;color:#8b96a4;font-size:11px}
+.staff-count{font-size:10px;color:#8a6a31;background:#f8f2e6;padding:6px 10px;border-radius:20px}
+.staff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.staff-seat{min-width:0;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #edf0f4;border-radius:12px;background:#fbfcfd}
+.seat-number{font-size:10px;color:#9ba5b2;width:20px;text-align:center}
+.seat-avatar{width:37px;height:37px;flex:0 0 37px;border-radius:11px;background:#eaf0f5;color:#425c76;display:grid;place-items:center;font-size:11px;font-weight:800}
+.staff-seat>div{min-width:0;flex:1}.staff-seat b,.staff-seat small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.staff-seat b{font-size:11px}.staff-seat small{font-size:9px;color:#9aa4b1;margin-top:3px}
+.seat-status{font-size:9px;color:#7e9a84}
+.add-seat{min-height:63px;border:1px dashed #d7bd89;border-radius:12px;background:#fdfaf4;color:#89692f;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;padding:8px}
+.add-seat>span{font-size:19px;line-height:1}.add-seat b{font-size:10px}.add-seat small{font-size:9px;color:#a99a7d}
+.office-command{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:15px;background:#17283e;color:white;box-shadow:0 12px 35px #14243a30}
+.command-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#d8aa50;color:#17283e;display:grid;place-items:center;font-weight:800;font-size:20px}
+.command-copy{min-width:150px}.command-copy b,.command-copy small{display:block}.command-copy b{font-size:11px}.command-copy small{font-size:9px;color:#aebccc;margin-top:3px}
+.office-command input{flex:1;min-width:0;border:1px solid #ffffff20;border-radius:9px;background:#ffffff0c;color:#fff;padding:10px;font:inherit;font-size:11px}
+.office-command input::placeholder{color:#aebccc}.office-command button{border-radius:9px;padding:10px 15px;background:#d8aa50;color:#17283e;font:inherit;font-size:11px;font-weight:800}
+@media(max-width:800px){.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.office-head{padding:18px}.office-head h2{font-size:21px}}
+@media(max-width:560px){.office-leads{gap:9px}.office-desk{padding:12px;min-height:140px}.office-desk h3{font-size:16px}.desk-state{font-size:8px}.staff-area{padding:12px}.staff-grid{grid-template-columns:1fr 1fr;gap:7px}.staff-seat{padding:9px 7px;gap:6px}.seat-number{display:none}.seat-avatar{width:31px;height:31px;flex-basis:31px}.staff-seat b{font-size:9px}.staff-seat small{font-size:8px}.office-command{gap:7px;padding:9px}.command-copy{min-width:0}.command-copy small{max-width:120px}.office-command input{font-size:10px}.office-command button{padding:9px}}
