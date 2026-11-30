@@ -1,2 +1,2 @@
 window.KHALIFA_SUPABASE_URL = "https://bhziigtzxgusicauqqkn.supabase.co";
-window.KHALIFA_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJoemlpZ3R6eGd1c2ljYXUxcWtuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4OTgyNTAsImV4cCI6MjExMTQ3NDI1MH0.dflZX7HPEnTg7t62R7xf9-DyVQeBvT4KQt0Qw-wWwzA";
+window.KHALIFA_SUPABASE_ANON_KEY = "sb_publishable_HQRBtaIPubpkBec2Jx98oA_NGTIkaAb";
