@@ -143,13 +143,14 @@ async function check(){
   const r=await fetch('./version.json?check='+Date.now(),{cache:'no-store',credentials:'same-origin'});
   if(!r.ok)throw Error('version check failed: '+r.status);
   const data=await r.json();latest=String(data.version||'');
+  const manual=$('employeeOfficeManualUpdate');
   if(latest&&latest!==current){
-   let attempted=false;try{attempted=sessionStorage.getItem(marker(latest))==='1'}catch(e){}
-   if(attempted){showFallback();return}
-   try{sessionStorage.setItem(marker(latest),'1')}catch(e){}
-   await applyUpdate();return;
+   if(manual){manual.style.display='inline-flex';manual.disabled=false;manual.textContent='تحديث البرنامج'}
+   hideNotice();
+   return;
   }
   if(latest===current){
+   if(manual)manual.style.display='none';
    try{sessionStorage.removeItem(marker(latest))}catch(e){}
    hideNotice();
   }
