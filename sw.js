@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261201-18';
+const BUILD='20261201-19';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./version.json'];
 self.addEventListener('install',event=>{
@@ -32,7 +32,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','20261201-18');
+    freshUrl.searchParams.set('refresh','20261201-19');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
@@ -62,13 +62,13 @@ self.addEventListener('fetch',event=>{
  })());
 });
 self.addEventListener('push',event=>{
- let data={title:'إشعار من شركة الخليفة',body:'لديك تحديث جديد من شركة الخليفة',url:'./employee.html'};
+ let data={title:'إشعار من شركة الخليفة',body:'لديك تحديث جديد من شركة الخليفة',url:'./'};
  try{if(event.data)data={...data,...event.data.json()}}catch(e){}
- event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./icon-192.png',badge:'./icon-192.png',data:{url:data.url||'./employee.html'},tag:data.tag||'khalifa-notice'}));
+ event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./icon-192.png',badge:'./icon-192.png',data:{url:data.url||'./'},tag:data.tag||'khalifa-notice'}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
- const target=new URL(event.notification.data?.url||'./employee.html',self.location.origin).href;
+ const target=new URL(event.notification.data?.url||'./',self.location.origin).href;
  event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
   for(const client of list){if('focus'in client){client.navigate(target);return client.focus()}}
   return self.clients.openWindow(target);
