@@ -259,3 +259,15 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 
 /* Attendance guidance stays with the main action in the hero */
 .employee-office-hero-actions .employee-office-hint{width:100%;margin:0;text-align:center;color:#d1dbe6;grid-column:1/-1}
+
+/* Khalifa company mark and employee avatar/countdown refinements */
+.brand-seal .company-logo,.hero-mark .company-logo{width:82%;height:82%;object-fit:contain;border-radius:8px;background:#fff;padding:2px}
+.brand-seal .company-logo{width:100%;height:100%;padding:5px}
+.hero-mark .company-logo{width:100%;height:100%;padding:4px}
+.employee-office-avatar{overflow:hidden}
+.employee-office-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.attendance-countdown-panel{align-items:center}
+.attendance-countdown{min-width:220px;text-align:center;padding:13px 18px;border:1px solid #e7ebf1;border-radius:13px;background:linear-gradient(180deg,#fff,#f7f9fb)}
+.attendance-countdown span,.attendance-countdown small{display:block;color:var(--muted);font-size:11px}
+.attendance-countdown strong{display:block;color:var(--ink);font-size:25px;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:5px 0}
+@media(max-width:600px){.attendance-countdown-panel{align-items:stretch;flex-direction:column}.attendance-countdown{min-width:0}.attendance-countdown strong{font-size:22px}}
