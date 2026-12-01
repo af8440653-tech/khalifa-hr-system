@@ -3,7 +3,8 @@ const meta=document.querySelector('meta[name="app-version"]');
 const current=meta?.content||'0';
 
 // Employee-only updater: deliberately isolated from the manager dashboard.
-if(location.pathname.endsWith('/employee.html')){
+const employeePage=!!document.querySelector('link[rel="manifest"][href*="employee-manifest"]')||location.pathname.endsWith('/employee.html');
+if(employeePage){
  const $=id=>document.getElementById(id);
  let busy=false,latest='';
  function notice(){
@@ -14,17 +15,59 @@ if(location.pathname.endsWith('/employee.html')){
   const label=document.createElement('span');label.id='employeeUpdateLabel';label.textContent='يتوفر تحديث جديد لبوابة الموظفين.';
   const btn=document.createElement('button');btn.id='employeeUpdateButton';btn.type='button';btn.textContent='تحديث البرنامج';
   btn.style.cssText='border:0;border-radius:9px;padding:10px 14px;background:#d9ad5d;color:#142238;font-weight:800;font:inherit;white-space:nowrap;cursor:pointer';
-  btn.addEventListener('click',()=>{
-   if(busy)return;busy=true;btn.disabled=true;btn.textContent='جارٍ التحديث…';
-   const target=new URL(location.href);target.searchParams.set('employee_update',latest||'latest');target.searchParams.set('refresh_at',String(Date.now()));
-   location.replace(target.href);
-  });
+  btn.addEventListener('click',applyEmployeeUpdate);
   box.append(label,btn);(document.body||document.documentElement).appendChild(box);return box;
+ }
+ function waitForWorkerState(worker,states,ms){
+  return new Promise(resolve=>{
+   if(!worker){resolve(false);return}
+   if(states.includes(worker.state)){resolve(true);return}
+   let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);worker.removeEventListener('statechange',changed);resolve(v)};
+   const changed=()=>{if(states.includes(worker.state))finish(true);else if(worker.state==='redundant')finish(false)};
+   const timer=setTimeout(()=>finish(false),ms);worker.addEventListener('statechange',changed);
+  });
+ }
+ async function applyEmployeeUpdate(){
+  if(busy)return;busy=true;
+  const btn=$('employeeUpdateButton');
+  if(btn){btn.disabled=true;btn.textContent='جارٍ التحديث…'}
+  try{
+   if('serviceWorker'in navigator){
+    const reg=await navigator.serviceWorker.getRegistration();
+    if(reg){
+     const controllerChange=new Promise(resolve=>{
+      if(!navigator.serviceWorker.controller){resolve(false);return}
+      navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(true),{once:true});
+     });
+     await reg.update();
+     let worker=reg.installing;
+     if(worker){
+      const installed=await waitForWorkerState(worker,['installed','activated'],15000);
+      if(!installed)throw Error('تعذر تثبيت نسخة التطبيق الجديدة');
+     }
+     if(reg.waiting)reg.waiting.postMessage('SKIP_WAITING');
+     if(reg.installing&&reg.installing.state!=='activated'){
+      const activated=await waitForWorkerState(reg.installing,['activated'],15000);
+      if(!activated)throw Error('تعذر تفعيل نسخة التطبيق الجديدة');
+     }
+     await Promise.race([controllerChange,new Promise(resolve=>setTimeout(resolve,12000))]);
+    }
+   }
+   const target=new URL(location.href);
+   target.searchParams.set('employee_build',latest||'20261201-14');
+   target.searchParams.set('refresh_at',String(Date.now()));
+   location.replace(target.href);
+  }catch(error){
+   console.warn('Employee portal update:',error);
+   busy=false;
+   if(btn){btn.disabled=false;btn.textContent='إعادة المحاولة'}
+   const label=$('employeeUpdateLabel');if(label)label.textContent='تعذر إكمال التحديث. حاول مرة أخرى.';
+  }
  }
  async function checkEmployeeVersion(){
   if(busy||document.visibilityState==='hidden')return;
   try{
-   const response=await fetch('./employee.html?employee_version_check='+Date.now(),{cache:'no-store',credentials:'same-origin'});
+   const response=await fetch(new URL('employee.html?employee_version_check='+Date.now(),document.baseURI),{cache:'no-store',credentials:'same-origin'});
    if(!response.ok)return;
    const html=await response.text();
    const doc=new DOMParser().parseFromString(html,'text/html');
