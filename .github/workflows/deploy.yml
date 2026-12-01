@@ -45,7 +45,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist/demo
-          cp index.html styles.css app.js employee.html employee-preview.html sw.js manifest.webmanifest update.js version.json dist/
+          cp index.html styles.css app.js employee.html employee-preview.html sw.js manifest.webmanifest employee-manifest.webmanifest update.js version.json dist/
           cp demo/hussein.html demo/hussein-mobile.html demo/employee-portal.html dist/demo/
           cp supabase-config.js dist/supabase-config.js
           touch dist/.nojekyll
