@@ -6,7 +6,7 @@ const current=meta?.content||'0';
 const employeePage=!!document.querySelector('link[rel="manifest"][href*="employee-manifest"]')||location.pathname.endsWith('/employee.html');
 if(employeePage){
  const $=id=>document.getElementById(id);
- let busy=false,latest='';
+ let busy=false,latest='',startupCheck=true,checkingVersion=false;
  function notice(){
   let box=$('employeeUpdateNotice');
   if(box)return box;
@@ -54,7 +54,7 @@ if(employeePage){
     }
    }
    const target=new URL(location.href);
-   target.searchParams.set('employee_build',latest||'20261201-14');
+   target.searchParams.set('employee_build',latest||'20261201-15');
    target.searchParams.set('refresh_at',String(Date.now()));
    location.replace(target.href);
   }catch(error){
@@ -65,20 +65,25 @@ if(employeePage){
   }
  }
  async function checkEmployeeVersion(){
-  if(busy||document.visibilityState==='hidden')return;
+  if(busy||checkingVersion||document.visibilityState==='hidden')return;
+  checkingVersion=true;
+  const isStartup=startupCheck;
   try{
    const response=await fetch(new URL('employee.html?employee_version_check='+Date.now(),document.baseURI),{cache:'no-store',credentials:'same-origin'});
    if(!response.ok)return;
+   startupCheck=false;
    const html=await response.text();
    const doc=new DOMParser().parseFromString(html,'text/html');
    const remote=doc.querySelector('meta[name="app-version"]')?.content||'';
    if(remote&&remote!==current){
     latest=remote;
     const box=notice();box.style.display='flex';
+    if(isStartup)await applyEmployeeUpdate();
    }else{
     const box=$('employeeUpdateNotice');if(box)box.style.display='none';
    }
   }catch(error){console.warn('Employee version check:',error)}
+  finally{checkingVersion=false}
  }
  window.employeePortalCheckUpdate=checkEmployeeVersion;
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',checkEmployeeVersion,{once:true});
