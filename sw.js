@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261201-06';
+const BUILD='20261201-07';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./update.js','./version.json'];
 self.addEventListener('install',event=>{
