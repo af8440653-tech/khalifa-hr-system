@@ -44,6 +44,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setInterval(check,30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
 window.addEventListener('focus',check);
+window.khalifaManualUpdate=async()=>{try{const reg=await navigator.serviceWorker?.getRegistration();if(reg){await reg.update();if(reg.waiting){reg.waiting.postMessage('SKIP_WAITING');await new Promise(resolve=>setTimeout(resolve,900))}}}catch(e){console.warn('Manual update check:',e)}const url=new URL(location.href);url.searchParams.set('khalifa_refresh',String(Date.now()));location.replace(url.href)};
 if('serviceWorker'in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(reloadStarted)return;
