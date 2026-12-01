@@ -256,3 +256,6 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-office-avatar-row>div{gap:9px}
 @media(max-width:700px){.employee-office-hero{align-items:stretch;flex-direction:column;padding:18px}.employee-office-hero-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}.employee-office-main-attendance{min-width:0}.employee-office-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.employee-office-shortcuts button{min-height:102px}}
 @media(max-width:420px){.employee-office-hero-actions{grid-template-columns:minmax(0,1fr) auto}.employee-office-hero-actions .btn{font-size:10px;padding:9px 10px}.employee-office-main-attendance{font-size:12px}.employee-office-shortcuts button{padding:12px 10px}}
+
+/* Attendance guidance stays with the main action in the hero */
+.employee-office-hero-actions .employee-office-hint{width:100%;margin:0;text-align:center;color:#d1dbe6;grid-column:1/-1}
