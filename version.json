@@ -1,1 +1,6 @@
-{"version":"20261201-11","publishedAt":"2026-12-01","product":"Khalifa HR System","updateMode":"automatic-version-detection-with-user-confirmed-refresh"}
+{
+  "version": "20261201-12",
+  "publishedAt": "2026-12-01",
+  "product": "Khalifa HR System",
+  "updateMode": "automatic-refresh-with-session-preservation"
+}
