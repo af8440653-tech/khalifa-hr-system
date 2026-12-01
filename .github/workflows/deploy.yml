@@ -28,6 +28,7 @@ jobs:
         run: |
           node --check app.js
           node --check sw.js
+          node --check update.js
           node -e "const fs=require('fs');const h=fs.readFileSync('employee.html','utf8');const s=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(0)?.[1];if(!s)throw new Error('employee portal script missing');new Function(s);"
 
       - name: Verify required application files
