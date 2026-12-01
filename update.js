@@ -1,6 +1,50 @@
 (()=>{'use strict';
 const meta=document.querySelector('meta[name="app-version"]');
 const current=meta?.content||'0';
+
+// Employee-only updater: deliberately isolated from the manager dashboard.
+if(location.pathname.endsWith('/employee.html')){
+ const $=id=>document.getElementById(id);
+ let busy=false,latest='';
+ function notice(){
+  let box=$('employeeUpdateNotice');
+  if(box)return box;
+  box=document.createElement('div');box.id='employeeUpdateNotice';
+  box.style.cssText='position:fixed;z-index:2147483647;bottom:16px;left:50%;transform:translateX(-50%);width:min(92vw,460px);padding:13px 14px;border-radius:14px;background:#142238;color:#fff;box-shadow:0 8px 30px #0004;display:flex;align-items:center;justify-content:space-between;gap:12px;direction:rtl;font:600 14px Cairo,Arial,sans-serif';
+  const label=document.createElement('span');label.id='employeeUpdateLabel';label.textContent='يتوفر تحديث جديد لبوابة الموظفين.';
+  const btn=document.createElement('button');btn.id='employeeUpdateButton';btn.type='button';btn.textContent='تحديث البرنامج';
+  btn.style.cssText='border:0;border-radius:9px;padding:10px 14px;background:#d9ad5d;color:#142238;font-weight:800;font:inherit;white-space:nowrap;cursor:pointer';
+  btn.addEventListener('click',()=>{
+   if(busy)return;busy=true;btn.disabled=true;btn.textContent='جارٍ التحديث…';
+   const target=new URL(location.href);target.searchParams.set('employee_update',latest||'latest');target.searchParams.set('refresh_at',String(Date.now()));
+   location.replace(target.href);
+  });
+  box.append(label,btn);(document.body||document.documentElement).appendChild(box);return box;
+ }
+ async function checkEmployeeVersion(){
+  if(busy||document.visibilityState==='hidden')return;
+  try{
+   const response=await fetch('./employee.html?employee_version_check='+Date.now(),{cache:'no-store',credentials:'same-origin'});
+   if(!response.ok)return;
+   const html=await response.text();
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   const remote=doc.querySelector('meta[name="app-version"]')?.content||'';
+   if(remote&&remote!==current){
+    latest=remote;
+    const box=notice();box.style.display='flex';
+   }else{
+    const box=$('employeeUpdateNotice');if(box)box.style.display='none';
+   }
+  }catch(error){console.warn('Employee version check:',error)}
+ }
+ window.employeePortalCheckUpdate=checkEmployeeVersion;
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',checkEmployeeVersion,{once:true});
+ else checkEmployeeVersion();
+ setInterval(checkEmployeeVersion,20000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkEmployeeVersion()});
+ window.addEventListener('focus',checkEmployeeVersion);
+ return;
+}
 let checking=false,updating=false,latest='';
 const $=id=>document.getElementById(id);
 const marker=v=>'khalifa-auto-refresh-'+v;
