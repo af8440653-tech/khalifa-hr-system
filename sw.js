@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261201-03';
+const BUILD='20261201-04';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./update.js','./version.json'];
 self.addEventListener('install',event=>{
@@ -16,11 +16,7 @@ self.addEventListener('activate',event=>{
   const keys=await caches.keys();
   await Promise.all(keys.filter(key=>key.startsWith('khalifa-shell-')&&key!==CACHE).map(key=>caches.delete(key)));
   await self.clients.claim();
-  // Force every already-open manager/employee tab onto the just-deployed HTML.
-  const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-  await Promise.all(clients.map(client=>{
-   try{const u=new URL(client.url);if(u.origin===self.location.origin&&u.href.startsWith(self.registration.scope))return client.navigate(client.url).catch(()=>{});}catch(e){}
-  }));
+  // Existing tabs refresh through update.js, avoiding interruption of unsaved work.
  })());
 });
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});
