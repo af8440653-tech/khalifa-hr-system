@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261201-05';
+const BUILD='20261201-06';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./update.js','./version.json'];
 self.addEventListener('install',event=>{
@@ -16,7 +16,6 @@ self.addEventListener('activate',event=>{
   const keys=await caches.keys();
   await Promise.all(keys.filter(key=>key.startsWith('khalifa-shell-')&&key!==CACHE).map(key=>caches.delete(key)));
   await self.clients.claim();
-  // Existing tabs refresh through update.js, avoiding interruption of unsaved work.
  })());
 });
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});
@@ -25,14 +24,33 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET')return;
  const url=new URL(req.url);
  if(url.origin!==self.location.origin)return;
+ const path=url.pathname;
+ const isVersion=path.endsWith('/version.json');
+ const isUpdater=path.endsWith('/update.js');
  event.respondWith((async()=>{
   try{
-   const response=await fetch(req,{cache:'no-store'});
-   if(response&&response.ok){const cache=await caches.open(CACHE);const key=req.mode==='navigate'?(url.pathname.endsWith('/employee.html')?'./employee.html':'./index.html'):req;cache.put(key,response.clone()).catch(()=>{})}
+   const response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
+   if(response&&response.ok&&!isVersion&&!isUpdater){
+    const cache=await caches.open(CACHE);
+    let key=null;
+    if(req.mode==='navigate')key=path.endsWith('/employee.html')?'./employee.html':'./index.html';
+    else if(path.endsWith('/styles.css'))key='./styles.css';
+    else if(path.endsWith('/app.js'))key='./app.js';
+    else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
+    else if(path.endsWith('/manifest.webmanifest'))key='./manifest.webmanifest';
+    if(key)cache.put(key,response.clone()).catch(()=>{});
+   }
    return response;
   }catch(error){
    const cache=await caches.open(CACHE);
-   return await cache.match(req)||await cache.match(url.pathname.endsWith('/employee.html')?'./employee.html':'./index.html')||Response.error();
+   if(isVersion||isUpdater)return Response.error();
+   let key=null;
+   if(req.mode==='navigate')key=path.endsWith('/employee.html')?'./employee.html':'./index.html';
+   else if(path.endsWith('/styles.css'))key='./styles.css';
+   else if(path.endsWith('/app.js'))key='./app.js';
+   else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
+   else if(path.endsWith('/manifest.webmanifest'))key='./manifest.webmanifest';
+   return key?await cache.match(key)||Response.error():Response.error();
   }
  })());
 });
