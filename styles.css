@@ -242,3 +242,17 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-office-fatiha{position:fixed;inset:0;background:#101b2bd9;display:grid;place-items:center;padding:18px;z-index:9999}.employee-office-fatiha>div{width:min(100%,420px);background:#fff;border-radius:18px;padding:25px;text-align:center;box-shadow:0 20px 70px #0005}.employee-office-fatiha h2{font-size:20px;color:#172b43;margin:0 0 10px}.employee-office-fatiha p{font-size:13px;color:#69788b;line-height:1.9;margin:0 0 18px}
 @media(max-width:700px){.employee-office-columns{grid-template-columns:1fr}.employee-office-hero-actions{gap:7px}.employee-office-hero-actions .btn{font-size:10px;padding:8px 9px}.employee-office-time-row{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.employee-office-hero-actions{align-items:flex-end;flex-direction:column}.employee-office-seal{width:45px;height:45px;flex-basis:45px}.employee-office-avatar-row img{width:65px;height:65px}}
+
+/* Employee office layout refresh 20261201-20 */
+.employee-office-hero{align-items:center;padding:22px 26px;gap:18px}
+.employee-office-hero-copy{min-width:0}
+.employee-office-hero-copy h2{font-size:23px;margin:6px 0}
+.employee-office-hero-copy p{font-size:12px;color:#d1dbe6;margin:0}
+.employee-office-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.employee-office-main-attendance{min-width:190px;min-height:48px;font-size:14px;font-weight:800}
+.employee-office-main-attendance:disabled{opacity:.68;cursor:not-allowed}
+.employee-office-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.employee-office-shortcuts button{min-height:112px;justify-content:center}
+.employee-office-avatar-row>div{gap:9px}
+@media(max-width:700px){.employee-office-hero{align-items:stretch;flex-direction:column;padding:18px}.employee-office-hero-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}.employee-office-main-attendance{min-width:0}.employee-office-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.employee-office-shortcuts button{min-height:102px}}
+@media(max-width:420px){.employee-office-hero-actions{grid-template-columns:minmax(0,1fr) auto}.employee-office-hero-actions .btn{font-size:10px;padding:9px 10px}.employee-office-main-attendance{font-size:12px}.employee-office-shortcuts button{padding:12px 10px}}
