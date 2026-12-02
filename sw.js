@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261202-25';
+const BUILD='20261202-26';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -32,7 +32,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','20261202-25');
+    freshUrl.searchParams.set('refresh','20261202-26');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
@@ -64,7 +64,7 @@ self.addEventListener('fetch',event=>{
 self.addEventListener('push',event=>{
  let data={title:'إشعار من شركة الخليفة',body:'لديك تحديث جديد من شركة الخليفة',url:'./'};
  try{if(event.data)data={...data,...event.data.json()}}catch(e){}
- event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./icon-192.png',badge:'./icon-192.png',data:{url:data.url||'./'},tag:data.tag||'khalifa-notice'}));
+ event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./khalifa-logo.jpg',badge:'./khalifa-logo.jpg',data:{url:data.url||'/khalifa-hr-system/employee.html'},tag:data.tag||'khalifa-notice'}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
