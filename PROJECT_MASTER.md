@@ -1,0 +1,88 @@
+# Khalifa HR — Project Master Reference
+Last maintained: 2026-12-02
+Repository: https://github.com/af8440653-tech/khalifa-hr-system
+Branch: main
+Live app: https://af8440653-tech.github.io/khalifa-hr-system/
+Employee portal: https://af8440653-tech.github.io/khalifa-hr-system/employee.html
+Supabase project: bhziigtzxgusicauqqkn
+Current release target: 20261202-30
+
+## Non-negotiable project rules
+- Keep the existing free architecture: GitHub Pages + GitHub Actions + Supabase Free.
+- Do not add paid services, subscriptions, paid APIs, or external infrastructure without explicit approval.
+- Preserve existing employee records, attendance, loans, permissions, notifications, avatars, authentication, and all working UI/flows.
+- Make narrow, reversible edits. Fetch the current file and SHA before every GitHub update.
+- Never put Supabase service-role keys, VAPID private keys, webhook secrets, or other secrets in frontend files or this repository.
+- Do not rewrite/minify the whole app to save conversational context. Keep source files intact; use this reference as the compact map.
+
+## Architecture map
+- `index.html`: main manager/employee application shell and asset version references.
+- `app.js`: main application logic, roles, dashboard, employee office, attendance, loans, permissions, notifications, push enable/restore, realtime updates.
+- `employee.html`: standalone employee portal with login, employee data, realtime notifications, and push enable/restore.
+- `styles.css`: visual styling.
+- `sw.js`: PWA service worker, cache lifecycle, offline shell, background Push display, notification click routing.
+- `update.js`: checks `version.json`, activates new service worker and prompts for update.
+- `version.json`: published app version.
+- `supabase-config.js`: public Supabase URL/anon key only; never put privileged secrets here.
+- `supabase/functions/send-web-push/index.ts`: authenticated device initialization and server-side Web Push delivery.
+- `supabase/migrations/`: database schema/functions/triggers history. Existing applied migrations must not be rewritten or removed.
+
+## Notification system — current intended behavior
+- Notifications are stored in `public.notifications` and tied to `employees.id`.
+- Device subscriptions are stored in `public.push_subscriptions`.
+- Users grant browser notification permission once per browser/device. Permission is controlled by the OS/browser; the app cannot override a user revoking it.
+- On later login, `app.js` / `employee.html` restore or recreate the Push subscription when permission is already granted.
+- Database trigger function `private.dispatch_employee_web_push()` sends all notification kinds for active `employee`, `admin`, and `hussein` accounts to `send-web-push`.
+- Edge Function validates the internal webhook secret, active account and allowed role; sends the stored notification title/body; removes expired endpoints (404/410).
+- Push click routes managers/Hussein to `notificationsList`, employees to `employeeOfficeNotifications`.
+- The in-page realtime notification path also displays title and body.
+
+## Notification-related database change already applied
+Migration: `20261202030000_khalifa_push_all_notification_kinds.sql`
+Purpose: dispatch every inserted notification kind, not only selected loan/permission kinds.
+It uses the Vault secret `khalifa_webpush_webhook_secret`; do not reveal or copy its value.
+VAPID public/private keys and webhook secret are held in Supabase Vault, not frontend source.
+
+## Current change in release 20261202-30
+Scope: make the actual background Push event reliably display the notification body text on the employee device when the page is closed.
+- `sw.js`: Push handler now reads JSON payloads and plain-text payloads safely; accepts body/message/text fields and nested notification payloads; passes the actual text into `showNotification`; sets Arabic direction/language and keeps click URL/tag.
+- `index.html`, `employee.html`, `version.json`: release/cache version bumped to `20261202-30` so devices fetch the updated worker and page.
+- No employee records, database rows, credentials, business rules, or unrelated UI were changed for this fix.
+- The server already sends `notification.body`; the fix is in reliable service-worker payload parsing and display.
+
+## Known limitations / items not to claim as complete
+- A real device/background Push test is still required to confirm Android/browser behavior. A successful GitHub deployment is not proof of end-to-end delivery.
+- Every separate browser/device must be subscribed once. Hussein currently needs his own device subscription if not already enrolled.
+- Automatic Push announcing every new software release is not yet connected to the deploy workflow.
+- Older Supabase advisor/security warnings were observed previously and were not changed in this notification task. Do not claim they are fixed.
+- Browser notification display/preview length is ultimately controlled by the operating system; long bodies may be visually truncated by Android even though the full text is passed to the notification API.
+
+## Safe test procedure
+1. Open the employee portal on Chrome on the employee's phone and sign in.
+2. Enable notifications once and allow the browser permission.
+3. Confirm the UI says notifications are enabled.
+4. Close the page completely; do not merely leave it in the foreground.
+5. From the manager app, create a test notification for that employee with a distinctive title and body.
+6. Confirm the phone notification shows both title and body before opening the app.
+7. Tap it and confirm it opens the employee notifications section.
+8. Repeat for Hussein and each employee device. Record actual results; do not infer success from server logs alone.
+
+## Future change protocol
+- Before editing, inspect this file and fetch the exact current source file(s) from branch `main`.
+- Change only the requested behavior; preserve IDs, data contracts, Supabase schema, routes, and unrelated UI.
+- If database schema/functions change, add a new migration; never edit an already-applied migration.
+- If the service worker changes, increment the release/cache version consistently in `sw.js`, `index.html`, `employee.html`, and `version.json`.
+- Deploy Edge Functions only when their source changes; keep `supabase/functions/` source synchronized with the deployed code.
+- Verify the GitHub Actions run and re-fetch changed files after deployment.
+- For any claimed Push fix, distinguish source/deployment checks from a real closed-page device test.
+
+## Recent preserved feature areas
+- Manager and employee role-specific workspaces.
+- Employee profiles and avatar upload/display.
+- Attendance with work-location validation and Cairo-time rules.
+- Loan and deduction records, requests, approvals/rejections.
+- Permission requests and status tracking.
+- Realtime presence/online employee status.
+- Persistent browser Push permission/subscription restoration.
+- Notification list with read/delete actions and correct deep links.
+- PWA cache/offline shell and version-aware update prompt.
