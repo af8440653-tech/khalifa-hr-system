@@ -80,6 +80,16 @@ Deno.serve(async (req: Request) => {
     if (!employeeId || !notification.id) return reply({ error: "Invalid notification payload" }, 400);
     if (!settings.public_key || !settings.private_key) return reply({ error: "Web Push keys are missing" }, 503);
 
+    const { data: employee, error: employeeError } = await admin
+      .from("employees")
+      .select("role,active")
+      .eq("id", employeeId)
+      .maybeSingle();
+    if (employeeError) throw employeeError;
+    if (!employee?.active || !["employee", "admin", "hussein"].includes(employee.role)) {
+      return reply({ error: "Recipient is not an active Khalifa account" }, 403);
+    }
+
     const { data: subscriptions, error } = await admin
       .from("push_subscriptions")
       .select("endpoint,p256dh,auth")
@@ -92,10 +102,16 @@ Deno.serve(async (req: Request) => {
       settings.public_key,
       settings.private_key,
     );
+
+    const anchor = ["admin", "hussein"].includes(employee.role)
+      ? "notificationsList"
+      : "employeeOfficeNotifications";
+    const targetUrl = "/khalifa-hr-system/?notification="
+      + encodeURIComponent(String(notification.id)) + "#" + anchor;
     const payload = JSON.stringify({
       title: notification.title || "إشعار من شركة الخليفة",
       body: notification.body || "لديك تحديث جديد من الإدارة",
-      url: "/khalifa-hr-system/employee.html",
+      url: targetUrl,
       tag: "khalifa-" + notification.id,
     });
 
@@ -106,7 +122,7 @@ Deno.serve(async (req: Request) => {
         await webpush.sendNotification({
           endpoint: subscription.endpoint,
           keys: { p256dh: subscription.p256dh, auth: subscription.auth },
-        }, payload, { TTL: 120 });
+        }, payload, { TTL: 2419200 });
         sent++;
       } catch (error: any) {
         const statusCode = Number(error?.statusCode || error?.status || 0);
