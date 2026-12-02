@@ -151,4 +151,5 @@ Scope: make the actual background Push event reliably display the notification b
 - On Friday, attendance action buttons are disabled and check-in button is labelled `إجازة أسبوعية`. The employee sees a separate dismissible notice reading `النهارده الجمعة يا غبي`.
 - The notice is shown once per employee per Friday per browser/device. Tapping it dismisses it and stores that dismissal for the date; it does not return on refresh or relogin that Friday. A new Friday gets a new notice.
 - Both check-in and check-out handlers guard against Friday in addition to disabling the UI. Weekday behavior remains unchanged.
+- The standalone portal's attendance-hours description is also aligned to 10:00 AM–3:00 PM Cairo time and explicitly states Friday is the weekly rest day.
 - Source-only staging on `main`; do not publish or change `version.json` until the user explicitly says `ارسلي آخر تحديث`.
