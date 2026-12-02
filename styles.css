@@ -332,3 +332,8 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
  #employeeOffice .employee-office-shortcuts button b{font-size:10px}
  #employeeOffice .employee-office-shortcuts button small{font-size:8px}
 }
+
+
+/* Friday weekly-rest-day attendance notice */
+.friday-attendance-notice{display:block;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid #e7c77b;border-radius:12px;background:#fff6df;color:#765315;font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.friday-attendance-notice[hidden]{display:none}
