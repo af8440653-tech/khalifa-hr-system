@@ -5,7 +5,7 @@ Branch: main
 Live app: https://af8440653-tech.github.io/khalifa-hr-system/
 Employee portal: https://af8440653-tech.github.io/khalifa-hr-system/employee.html
 Supabase project: bhziigtzxgusicauqqkn
-Current release target: 20261202-31
+Current release target: 20261202-32
 
 ## Non-negotiable project rules
 - Keep the existing free architecture: GitHub Pages + GitHub Actions + Supabase Free.
@@ -96,3 +96,14 @@ Scope: make the actual background Push event reliably display the notification b
 - Supabase migration `20261202050000_khalifa_revoke_anon_employee_rpcs.sql` revokes anonymous execution of `employee_check_in` and `record_employee_portal_login` while preserving authenticated execution. Permission checks were queried after applying it.
 - Remaining security findings at this review: leaked-password protection is disabled; three SECURITY DEFINER functions remain executable by authenticated users (two also had anon execute, now revoked for those two); `pg_net` remains in public schema. Review these deliberately before altering permissions because attendance/login/avatar workflows depend on some RPCs. All 11 current public base tables were confirmed RLS-enabled; internal `scheduled_notification_log` and `work_location_settings` intentionally have no user-facing policies.
 - No claim of a WAF/firewall or complete protection: GitHub Pages is static hosting and does not provide configurable server firewall rules. See future hardening work below.
+
+
+## Release 20261202-32 — leave requests and approval workflow
+- Employee request UI is renamed to `طلب إجازة` / `طلبات الإجازة` in the main app and standalone employee portal.
+- New leave form uses two required weekday selectors (من يوم / إلى يوم) plus a required reason.
+- Existing `permissions` table and all historical records are retained. Legacy `permission_date`, `from_time`, and `to_time` remain for old records but are nullable; new `from_day` and `to_day` carry weekday ranges with validation constraints.
+- Migration `20261202053000_khalifa_leave_requests_weekday_range_and_review.sql` updates request notifications to include `request_id` and sends employee decision notifications.
+- RPC `public.manager_decide_permission(uuid,text,uuid)` checks manager/Hussein role, locks pending requests, applies approve/reject once, and removes the manager's matching request notification. Execute is granted to authenticated and revoked from anon/public.
+- A BEFORE UPDATE trigger prevents changing request details during review and only permits pending-to-approved/rejected transitions by a manager.
+- Manager notification cards now show approve/reject actions for leave requests, using the RPC rather than direct table updates.
+- Historical leave rows render with their original date/time fields; new rows render weekday ranges. No rows were deleted.
