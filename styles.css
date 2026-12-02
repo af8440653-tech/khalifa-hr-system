@@ -341,3 +341,10 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 /* Make the employee notification opt-in obvious when this device is not connected. */
 #employeeOfficeEnableNotifications.push-attention,#enableNotifications.push-attention{background:#fff4dc!important;border:1px solid #d9ad5d!important;color:#70501b!important;box-shadow:0 0 0 3px #d9ad5d22;font-weight:900}
 #employeeOfficeNotificationPermission,#notificationPermission{line-height:1.9}
+
+/* Release 20261203-36: keep the original employee office layout and place both attendance actions side by side. */
+.employee-office-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:9px}
+.employee-office-hero-actions .employee-office-main-attendance,.employee-office-hero-actions .employee-office-checkout{width:100%;min-width:0;min-height:48px;white-space:nowrap;font-weight:800}
+.employee-office-hero-actions .employee-office-checkout{border:1px solid #ffffff38;background:#edf1f6;color:#24374f}
+.employee-office-hero-actions .employee-office-hint{grid-column:1/-1}
+@media(max-width:700px){.employee-office-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.employee-office-hero-actions .employee-office-main-attendance,.employee-office-hero-actions .employee-office-checkout{font-size:11px;padding:10px 6px}}
