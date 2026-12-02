@@ -313,3 +313,22 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 #notificationsList .loan-request-notification .notification-actions{display:flex;gap:5px;flex:0 0 auto}
 #notificationsList .loan-request-notification .notification-actions .action{padding:5px 8px;font-size:9px;min-height:27px}
 @media(max-width:600px){#notificationsList .loan-request-notification{align-items:flex-start;flex-wrap:wrap}#notificationsList .loan-request-notification .notification-content{flex:1 1 calc(100% - 18px)}#notificationsList .loan-request-notification .notification-actions{margin-right:15px}}
+
+/* Compact employee-office actions and independently scrollable request histories */
+#employeeOffice .employee-office-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#employeeOffice .employee-office-shortcuts button{min-width:0;min-height:94px;align-items:center;text-align:center;gap:6px;padding:12px 8px;box-shadow:0 5px 16px #14223808;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#employeeOffice .employee-office-shortcuts button:hover{transform:translateY(-2px);border-color:#d8aa50;box-shadow:0 9px 22px #14223812}
+#employeeOffice .employee-office-shortcuts button>span{flex:0 0 34px}
+#employeeOffice .employee-office-shortcuts button b{font-size:12px;line-height:1.5}
+#employeeOffice .employee-office-shortcuts button small{font-size:9px;line-height:1.5}
+#employeeOffice .employee-office-scroll-list{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding-inline:4px;scrollbar-width:thin;scrollbar-color:#c5ced8 #f3f5f7}
+#employeeOffice .employee-office-scroll-list::-webkit-scrollbar{width:6px}
+#employeeOffice .employee-office-scroll-list::-webkit-scrollbar-track{background:#f3f5f7;border-radius:8px}
+#employeeOffice .employee-office-scroll-list::-webkit-scrollbar-thumb{background:#c5ced8;border-radius:8px}
+@media(max-width:420px){
+ #employeeOffice .employee-office-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #employeeOffice .employee-office-shortcuts button{min-height:88px;padding:9px 5px}
+ #employeeOffice .employee-office-shortcuts button>span{width:29px;height:29px;flex-basis:29px;font-size:16px}
+ #employeeOffice .employee-office-shortcuts button b{font-size:10px}
+ #employeeOffice .employee-office-shortcuts button small{font-size:8px}
+}
