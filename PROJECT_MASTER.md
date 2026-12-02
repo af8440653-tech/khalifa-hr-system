@@ -114,3 +114,19 @@ Scope: make the actual background Push event reliably display the notification b
 - Migration `20261202060000_khalifa_permission_notification_reference.sql` updates the request trigger and decision RPC accordingly.
 - Verified the full insert → manager decision → status update path inside a rolled-back SQL transaction: a temporary leave request reached `approved` through the manager RPC; the transaction was rolled back so no test record or notification was retained.
 - Manager notification UI now matches leave notification rows by `permission_request_id`, while loan notifications continue matching by `request_id`.
+
+
+## Notification preview verification — 2026-12-02
+- Reviewed the live source in release 20261202-33: `supabase/functions/send-web-push/index.ts` sends the stored notification title and body; `sw.js` parses JSON/plain-text payloads and passes the body to `showNotification` with `visibility: 'public'`.
+- The foreground notification paths in `app.js` and `employee.html` also pass the actual `notifications.body` value to the Service Worker notification API. No frontend path intentionally replaces the notification body with a “content hidden” message.
+- Android can still hide notification previews through lock-screen/privacy settings. Web code cannot override the device owner's privacy choice. On Android, enable “Show sensitive content” / “Show all notification content” for lock-screen notifications, and ensure Chrome (or the installed Khalifa HR web app, if listed separately) is allowed to show notification content. Exact labels vary by Android version and device manufacturer.
+- The app source is confirmed to pass the text; a real-device test is still required to confirm how Android renders it. Do not claim that the OS privacy setting has been changed remotely or that the preview issue is solved until verified on the phone.
+
+## Explicit publication gate — effective 2026-12-02
+- GitHub Pages deployment is now gated in `.github/workflows/deploy.yml`.
+- Ordinary commits to `main` update the repository source but do NOT deploy to the live Pages site.
+- A live deployment happens only when the final release commit message includes the exact marker `[publish]`, or when the workflow is explicitly manually dispatched.
+- Workflow validation remains in place before deployment. For multi-file staged updates, make all requested source/documentation commits first, then make the final release commit with `[publish]`; that commit deploys the complete branch state and the existing `update.js` version prompt notifies Hussein/employees when the published `version.json` is incremented.
+- Do not increment the public app version or publish while preparing changes. Preserve the current live version `20261202-33` until the user explicitly says: “ارسلي آخر تحديث”.
+- When the user gives that exact approval, review the complete staged diff, bump version/cache references consistently if app assets changed, validate, then create the final `[publish]` commit and verify the Pages workflow succeeds. If the user has not approved, do not create a `[publish]` commit.
+- This gate applies to all future changes, including manager/Hussein pages and employee pages. Do not redesign, alter, or publish either interface unless the user explicitly requests that specific change and later approves the final update.
