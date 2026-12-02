@@ -3,5 +3,5 @@
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee checkout stays enabled until checkout is recorded"
+  "releaseNote": "Checkout remains available until a successful checkout is recorded"
 }
