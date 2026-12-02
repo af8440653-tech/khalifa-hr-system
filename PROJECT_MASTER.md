@@ -153,3 +153,12 @@ Scope: make the actual background Push event reliably display the notification b
 - Both check-in and check-out handlers guard against Friday in addition to disabling the UI. Weekday behavior remains unchanged.
 - The standalone portal's attendance-hours description is also aligned to 10:00 AM–3:00 PM Cairo time and explicitly states Friday is the weekly rest day.
 - Source-only staging on `main`; do not publish or change `version.json` until the user explicitly says `ارسلي آخر تحديث`.
+
+
+## Staged change — Hussein leave inbox cleanup, reminder, avatars, and employee notifications (2026-12-02)
+- No public release/version bump. Live Pages version remains `20261202-33`.
+- Hussein's leave-request inbox now recognizes legacy request notifications without `permission_request_id`, matching employee name and legacy date/day range. Migration `20261202070000_khalifa_cleanup_legacy_leave_notifications.sql` removes all manager-side notification rows tied to a request after approval or rejection, including matching legacy duplicates. Migration is staged only and has not been applied to Supabase.
+- Replaced the old reminder in both employee entry points with the same timed modal: heading `صلي على النبي`, subtext `اهتموا شوية بالبرنامج`; Cairo font weight and gold/navy styling updated while preserving its existing display/close behavior.
+- Employee avatar uploads in both employee interfaces now resize to a maximum 1600px edge and JPEG-compress before upload, removing the old 5MB source-file rejection while staying within the current `employee-avatars` bucket limit of 5MB. Existing one-time avatar rule and avatar RPC remain unchanged.
+- Account/device audit: all 9/9 active employee records have linked Auth accounts; 7/9 have recorded portal logins; 7/9 have at least one Push device subscription (9 subscriptions total). Two active employee accounts currently have no Push device subscription. Login restores Push automatically when browser notification permission is already granted; employees without a subscription must allow notifications once on their own device. No credentials or employee rows were changed.
+- The database notification dispatcher already covers every inserted notification kind for active employee/admin/Hussein roles. Existing automatic subscription restoration remains enabled in both employee entry points. No notification rows were changed.
