@@ -183,3 +183,5 @@ Scope: make the actual background Push event reliably display the notification b
 - Release version and service-worker cache are now `20261202-34`. On opening the app, the existing updater checks the published page and version; if a newer release is available, it displays the `تحديث جديد متاح · تحديث البرنامج` button. Tapping it activates the new service worker, clears older app-shell caches, and reloads the current page.
 - The existing `khalifa-scheduled-notifications` pg_cron job remains active on its 30-minute schedule; no duplicate cron job was created.
 - Actual device delivery still depends on each employee/Hussein having granted notification permission and an active Push subscription. A real-device notification test is required after deployment.
+
+- Update prompt behavior hardening: the updater now checks/registers the service worker on page open and shows the existing update button when a new worker is waiting. The new worker no longer skips the user confirmation automatically; pressing the button activates it and reloads the app.

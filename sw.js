@@ -8,7 +8,7 @@ self.addEventListener('install',event=>{
   await Promise.all(CORE.map(async path=>{
    try{const url=new URL(path,self.registration.scope);url.searchParams.set('v',BUILD);const res=await fetch(new Request(url.href,{cache:'reload'}));if(res.ok)await cache.put(path,res)}catch(e){console.warn('Precache skipped:',path,e)}
   }));
-  await self.skipWaiting();
+  // Keep the new worker waiting until the user confirms the in-app update.
  })());
 });
 self.addEventListener('activate',event=>{
