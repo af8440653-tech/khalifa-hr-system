@@ -103,11 +103,10 @@ Deno.serve(async (req: Request) => {
       settings.private_key,
     );
 
-    const anchor = ["admin", "hussein"].includes(employee.role)
-      ? "notificationsList"
-      : "employeeOfficeNotifications";
-    const targetUrl = "/khalifa-hr-system/?notification="
-      + encodeURIComponent(String(notification.id)) + "#" + anchor;
+    const notificationAnchor = "#notification-" + encodeURIComponent(String(notification.id));
+    const targetUrl = employee.role === "employee"
+      ? "/khalifa-hr-system/employee.html" + notificationAnchor
+      : "/khalifa-hr-system/" + notificationAnchor;
     const payload = JSON.stringify({
       title: notification.title || "إشعار من شركة الخليفة",
       body: notification.body || "لديك تحديث جديد من الإدارة",
