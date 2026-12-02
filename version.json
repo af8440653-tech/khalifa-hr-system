@@ -1,6 +1,6 @@
 {
-  "version": "20261202-25",
+  "version": "20261202-26",
   "publishedAt": "2026-12-02",
   "product": "Khalifa HR System",
-  "updateMode": "automatic"
+  "updateMode": "prompt-once"
 }
