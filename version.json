@@ -1,7 +1,7 @@
 {
-  "version": "20261202-35",
-  "publishedAt": "2026-12-02",
+  "version": "20261203-36",
+  "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee portal redesign"
+  "releaseNote": "Employee check-out button and logo cache refresh"
 }
