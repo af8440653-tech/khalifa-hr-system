@@ -5,7 +5,7 @@ Branch: main
 Live app: https://af8440653-tech.github.io/khalifa-hr-system/
 Employee portal: https://af8440653-tech.github.io/khalifa-hr-system/employee.html
 Supabase project: bhziigtzxgusicauqqkn
-Current release target: 20261202-30
+Current release target: 20261202-31
 
 ## Non-negotiable project rules
 - Keep the existing free architecture: GitHub Pages + GitHub Actions + Supabase Free.
@@ -86,3 +86,13 @@ Scope: make the actual background Push event reliably display the notification b
 - Persistent browser Push permission/subscription restoration.
 - Notification list with read/delete actions and correct deep links.
 - PWA cache/offline shell and version-aware update prompt.
+
+
+## Release 20261202-31 — notification routing and RPC hardening
+- Background notification click targets are now constrained by the Service Worker to the same origin and within its registered app path; arbitrary external notification URLs fall back to the app root.
+- Employee Push notifications now target the employee portal `employee.html`; manager/Hussein notifications target the main app. Each notification carries a fragment anchor for its matching notification card, so it opens the specific notification rather than a generic or unrelated page.
+- Employee portal realtime notifications use the same employee-portal route. Notification cards expose matching fragment IDs.
+- Service Worker cache/build version is `20261202-31`; the employee-page refresh cache-buster is aligned to the same version.
+- Supabase migration `20261202050000_khalifa_revoke_anon_employee_rpcs.sql` revokes anonymous execution of `employee_check_in` and `record_employee_portal_login` while preserving authenticated execution. Permission checks were queried after applying it.
+- Remaining security findings at this review: leaked-password protection is disabled; three SECURITY DEFINER functions remain executable by authenticated users (two also had anon execute, now revoked for those two); `pg_net` remains in public schema. Review these deliberately before altering permissions because attendance/login/avatar workflows depend on some RPCs. All 11 current public base tables were confirmed RLS-enabled; internal `scheduled_notification_log` and `work_location_settings` intentionally have no user-facing policies.
+- No claim of a WAF/firewall or complete protection: GitHub Pages is static hosting and does not provide configurable server firewall rules. See future hardening work below.
