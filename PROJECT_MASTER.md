@@ -5,7 +5,7 @@ Branch: main
 Live app: https://af8440653-tech.github.io/khalifa-hr-system/
 Employee portal: https://af8440653-tech.github.io/khalifa-hr-system/employee.html
 Supabase project: bhziigtzxgusicauqqkn
-Current release target: 20261202-32
+Current release target: 20261202-33
 
 ## Non-negotiable project rules
 - Keep the existing free architecture: GitHub Pages + GitHub Actions + Supabase Free.
@@ -107,3 +107,10 @@ Scope: make the actual background Push event reliably display the notification b
 - A BEFORE UPDATE trigger prevents changing request details during review and only permits pending-to-approved/rejected transitions by a manager.
 - Manager notification cards now show approve/reject actions for leave requests, using the RPC rather than direct table updates.
 - Historical leave rows render with their original date/time fields; new rows render weekday ranges. No rows were deleted.
+
+
+## Release 20261202-33 — dedicated leave-notification relation
+- Notifications now use a dedicated nullable `permission_request_id` FK for leave requests; the existing `request_id` foreign key remains dedicated to loans and is not repurposed.
+- Migration `20261202060000_khalifa_permission_notification_reference.sql` updates the request trigger and decision RPC accordingly.
+- Verified the full insert → manager decision → status update path inside a rolled-back SQL transaction: a temporary leave request reached `approved` through the manager RPC; the transaction was rolled back so no test record or notification was retained.
+- Manager notification UI now matches leave notification rows by `permission_request_id`, while loan notifications continue matching by `request_id`.
