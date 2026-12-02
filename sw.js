@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261202-30';
+const BUILD='20261202-31';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -32,7 +32,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','20261202-29');
+    freshUrl.searchParams.set('refresh','20261202-31');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
@@ -84,9 +84,22 @@ self.addEventListener('push',event=>{
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
- const target=new URL(event.notification.data?.url||'/khalifa-hr-system/',self.location.origin).href;
- event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{
-  for(const client of list){if('focus'in client){client.navigate(target);return client.focus()}}
-  return self.clients.openWindow(target);
+ const scope=new URL(self.registration.scope);
+ let target=scope;
+ try{
+  const requested=new URL(event.notification.data?.url||scope.href,scope);
+  if(requested.origin===scope.origin&&requested.pathname.startsWith(scope.pathname))target=requested;
+ }catch(_){target=scope}
+ event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async list=>{
+  for(const client of list){
+   try{
+    const current=new URL(client.url);
+    if(current.origin===scope.origin&&current.pathname.startsWith(scope.pathname)){
+     await client.navigate(target.href);
+     return client.focus();
+    }
+   }catch(_){}
+  }
+  return self.clients.openWindow(target.href);
  }));
 });
