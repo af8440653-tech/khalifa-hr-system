@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261202-29';
+const BUILD='20261202-30';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -62,9 +62,25 @@ self.addEventListener('fetch',event=>{
  })());
 });
 self.addEventListener('push',event=>{
- let data={title:'إشعار من شركة الخليفة',body:'لديك تحديث جديد من شركة الخليفة',url:'./'};
- try{if(event.data)data={...data,...event.data.json()}}catch(e){}
- event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./khalifa-logo.jpg',badge:'./khalifa-logo.jpg',visibility:'public',data:{url:data.url||'/khalifa-hr-system/'},tag:data.tag||'khalifa-notice'}));
+ const fallback={title:'إشعار من شركة الخليفة',body:'لديك تحديث جديد من شركة الخليفة',url:'/khalifa-hr-system/'};
+ let incoming={};
+ try{
+  if(event.data){
+   try{incoming=event.data.json()||{}}
+   catch(_){incoming={body:event.data.text()||''}}
+  }
+ }catch(error){console.warn('Push payload could not be read:',error)}
+ const payload=incoming.notification&&typeof incoming.notification==='object'?{...incoming,...incoming.notification}:incoming;
+ const title=String(payload.title||fallback.title);
+ const message=payload.body??payload.message??payload.text??fallback.body;
+ const body=typeof message==='string'?message:String(message??fallback.body);
+ const url=String(payload.url||fallback.url);
+ const tag=String(payload.tag||'khalifa-notice');
+ event.waitUntil(self.registration.showNotification(title,{
+  body,icon:'./khalifa-logo.jpg',badge:'./khalifa-logo.jpg',
+  dir:'rtl',lang:'ar',visibility:'public',renotify:true,
+  data:{url},tag
+ }));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
