@@ -303,3 +303,13 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .khalifa-update-prompt{position:fixed;z-index:99999;bottom:18px;left:18px;right:18px;margin:auto;width:max-content;max-width:calc(100vw - 36px);border:0;border-radius:999px;padding:12px 20px;background:#142238;color:#fff;box-shadow:0 8px 30px #101b2b40;font:700 12px Cairo,Arial;cursor:pointer}
 .khalifa-update-prompt:disabled{opacity:.7}
 @media(max-width:520px){.notification-item-portal,.employee-office-item.notification-employee-item{align-items:flex-start;flex-direction:column}.notification-actions{width:100%}.notification-actions .action{flex:1}}
+
+/* Compact loan request notifications without changing their actions. */
+#notificationsList .loan-request-notification{gap:7px;padding:7px 9px;align-items:center}
+#notificationsList .loan-request-notification .notification-content{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+#notificationsList .loan-request-notification .notification-content b{font-size:10px;white-space:nowrap}
+#notificationsList .loan-request-notification .notification-content p{display:inline;margin:0;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+#notificationsList .loan-request-notification .notification-content small{font-size:8px;white-space:nowrap}
+#notificationsList .loan-request-notification .notification-actions{display:flex;gap:5px;flex:0 0 auto}
+#notificationsList .loan-request-notification .notification-actions .action{padding:5px 8px;font-size:9px;min-height:27px}
+@media(max-width:600px){#notificationsList .loan-request-notification{align-items:flex-start;flex-wrap:wrap}#notificationsList .loan-request-notification .notification-content{flex:1 1 calc(100% - 18px)}#notificationsList .loan-request-notification .notification-actions{margin-right:15px}}
