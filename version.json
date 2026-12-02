@@ -1,7 +1,7 @@
 {
-  "version": "20261203-36",
+  "version": "20261203-37",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee check-out button and logo cache refresh"
+  "releaseNote": "Employee checkout stays enabled until checkout is recorded"
 }
