@@ -1,7 +1,7 @@
 {
-  "version": "20261203-45",
+  "version": "20261203-46",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee Gmail confirmation, 10-digit password setup, and Google-based password recovery"
+  "releaseNote": "Employee Google linking recovery, Gmail confirmation code, and exact 10-digit password setup"
 }
