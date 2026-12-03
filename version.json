@@ -1,7 +1,7 @@
 {
-  "version": "20261203-54",
-  "publishedAt": "2026-12-03",
+  "version": "20261204-55",
+  "publishedAt": "2026-12-04",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Restore a fresh authenticated session after password set or Gmail recovery"
+  "releaseNote": "Restore classic employee workspace and connect Gmail authentication to shared session"
 }
