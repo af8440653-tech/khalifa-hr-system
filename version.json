@@ -1,7 +1,7 @@
 {
-  "version": "20261203-41",
+  "version": "20261203-42",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee portal: Gmail linking from an existing signed-in device session, persistent sign-in, installable PWA and release update detection"
+  "releaseNote": "Employee portal: Gmail linking button moved to login page only"
 }
