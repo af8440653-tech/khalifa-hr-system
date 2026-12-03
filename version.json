@@ -1,7 +1,7 @@
 {
-  "version": "20261203-44",
+  "version": "20261203-45",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee Gmail linking: PKCE callback handling, server verification before password setup, and automatic portal redirect"
+  "releaseNote": "Employee sign-in recovery, Gmail confirmation code, and exact 10-digit password setup"
 }
