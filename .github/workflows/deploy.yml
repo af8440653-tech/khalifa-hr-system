@@ -42,7 +42,6 @@ jobs:
     needs: validate
     # Ordinary commits are staged in the repository only. Publish only when
     # the final release commit explicitly carries [publish], or on manual dispatch.
-    # Release 20261203-44 includes the finalized Google OAuth callback flow.
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publish]')
     environment:
       name: github-pages
@@ -68,7 +67,10 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          name: github-pages-${{ github.run_id }}
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}
