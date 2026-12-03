@@ -1,7 +1,7 @@
 {
-  "version": "20261203-40",
+  "version": "20261203-41",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee Google linking is available only on login; attendance controls and persistent live employee portal"
+  "releaseNote": "Employee portal: Gmail linking from an existing signed-in device session, persistent sign-in, installable PWA and release update detection"
 }
