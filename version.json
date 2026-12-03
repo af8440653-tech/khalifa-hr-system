@@ -1,7 +1,7 @@
 {
-  "version": "20261203-43",
+  "version": "20261203-44",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee Gmail linking: server-side password finalization and automatic portal redirect"
+  "releaseNote": "Employee Gmail linking: PKCE callback handling, server verification before password setup, and automatic portal redirect"
 }
