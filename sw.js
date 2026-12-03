@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261203-53';
+const BUILD='20261203-54';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -32,7 +32,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','20261203-53');
+    freshUrl.searchParams.set('refresh','20261203-54');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
