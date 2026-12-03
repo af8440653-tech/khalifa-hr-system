@@ -1,7 +1,7 @@
 {
-  "version": "20261204-55",
+  "version": "20261204-56",
   "publishedAt": "2026-12-04",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Restore classic employee workspace and connect Gmail authentication to shared session"
+  "releaseNote": "Isolate employee authentication from manager sessions and enforce employee-only workspace"
 }
