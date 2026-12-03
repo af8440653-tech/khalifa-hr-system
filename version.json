@@ -3,5 +3,5 @@
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee sign-in recovery, Gmail confirmation code, and exact 10-digit password setup"
+  "releaseNote": "Employee Gmail confirmation, 10-digit password setup, and Google-based password recovery"
 }
