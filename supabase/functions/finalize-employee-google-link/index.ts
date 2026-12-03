@@ -13,19 +13,32 @@ Deno.serve(async(req:Request)=>{
   const admin=createClient(url,service,{auth:{autoRefreshToken:false,persistSession:false}});
   const {data:employee,error:employeeError}=await admin.from("employees").select("id,role,active").eq("user_id",callerUser.id).eq("active",true).maybeSingle();
   if(employeeError||!employee||employee.role!=="employee")return json({error:"هذا الإجراء متاح لحسابات الموظفين النشطة فقط."},403);
-  const body=await req.json(),password=String(body.password??"");
-  if(password.length<12||password.length>128)return json({error:"كلمة المرور يجب أن تكون من 12 إلى 128 حرفًا."},400);
+  const body=await req.json(),action=String(body.action??"");
   const {data:userResult,error:userError}=await admin.auth.admin.getUserById(callerUser.id),user=userResult?.user;
   if(userError||!user)return json({error:"تعذر التحقق من حساب الموظف."},401);
-  if(user.app_metadata?.khalifa_google_linked===true)return json({error:"تم ربط Gmail لهذا الحساب بالفعل ولا يمكن تغييره من هذه الصفحة."},409);
   const google=(user.identities??[]).find(identity=>identity.provider==="google");
   const email=String(google?.identity_data?.email??"").trim().toLowerCase();
   if(!google||!email||google.identity_data?.email_verified!==true)return json({error:"لم يتم التحقق من Gmail عبر Google. أعد عملية الربط."},400);
-  const {data:usersData,error:usersError}=await admin.auth.admin.listUsers({page:1,perPage:1000});
-  if(usersError)return json({error:"تعذر التحقق من البريد الإلكتروني."},500);
-  if(usersData.users.some(candidate=>candidate.id!==callerUser.id&&(candidate.email??"").toLowerCase()===email))return json({error:"حساب Gmail مستخدم بالفعل في حساب آخر. استخدم Gmail مختلفًا أو تواصل مع الإدارة."},409);
-  const {error:updateError}=await admin.auth.admin.updateUserById(callerUser.id,{email,email_confirm:true,password,app_metadata:{...(user.app_metadata??{}),khalifa_google_linked:true}});
-  if(updateError){console.error("Google link finalization failed:",updateError);return json({error:"تعذر حفظ ربط Gmail وكلمة المرور. تأكد أن Gmail غير مرتبط بحساب آخر."},409);}
-  return json({success:true});
- }catch(error){console.error("Google link finalization error:",error);return json({error:"تعذر إكمال ربط Gmail حاليًا."},500);}
+  if(action==="set_email"){
+   if(user.app_metadata?.khalifa_google_linked===true)return json({error:"تم ربط Gmail لهذا الحساب بالفعل."},409);
+   const {data:usersData,error:usersError}=await admin.auth.admin.listUsers({page:1,perPage:1000});
+   if(usersError)return json({error:"تعذر التحقق من البريد الإلكتروني."},500);
+   if(usersData.users.some(candidate=>candidate.id!==callerUser.id&&(candidate.email??"").toLowerCase()===email))return json({error:"حساب Gmail مستخدم بالفعل في حساب آخر."},409);
+   if((user.email??"").toLowerCase()!==email){
+    const {error:updateError}=await admin.auth.admin.updateUserById(callerUser.id,{email,email_confirm:true,app_metadata:{...(user.app_metadata??{}),khalifa_google_email_verified:true}});
+    if(updateError){console.error("Google email update failed:",updateError);return json({error:"تعذر اعتماد Gmail على حساب الموظف."},409);}
+   }else if(user.app_metadata?.khalifa_google_email_verified!==true){
+    const {error:updateError}=await admin.auth.admin.updateUserById(callerUser.id,{app_metadata:{...(user.app_metadata??{}),khalifa_google_email_verified:true}});
+    if(updateError)return json({error:"تعذر تجهيز حساب Gmail."},409);
+   }
+   return json({success:true,stage:"email_verified"});
+  }
+  if(action==="complete"){
+   if((user.email??"").toLowerCase()!==email||!user.email_confirmed_at||user.app_metadata?.khalifa_google_email_verified!==true)return json({error:"لم يكتمل اعتماد Gmail بعد."},409);
+   const {error:updateError}=await admin.auth.admin.updateUserById(callerUser.id,{app_metadata:{...(user.app_metadata??{}),khalifa_google_linked:true,khalifa_google_email_verified:false}});
+   if(updateError)return json({error:"تعذر إنهاء ربط Gmail."},500);
+   return json({success:true,stage:"complete"});
+  }
+  return json({error:"Invalid action"},400);
+ }catch(error){console.error("Employee Google link finalization error:",error);return json({error:"تعذر إكمال ربط Gmail حاليًا."},500);}
 });
