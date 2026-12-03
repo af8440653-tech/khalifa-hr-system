@@ -1,7 +1,7 @@
 {
-  "version": "20261203-49",
+  "version": "20261203-50",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Separate first-time password setup, Gmail linking, and Google password recovery"
+  "releaseNote": "Stable employee portal release while completing separate Gmail linking and recovery flows"
 }
