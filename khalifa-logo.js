@@ -1,1 +1,1 @@
-window.KHALIFA_LOGO='./khalifa-logo.jpg?v=20261203-36';document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.company-logo').forEach(img=>{img.src=window.KHALIFA_LOGO;img.onerror=()=>{img.style.display='none'}}));
+window.KHALIFA_LOGO='./khalifa-logo.jpg?v=20261203-38';document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.company-logo,.employee-company-logo').forEach(img=>{img.src=window.KHALIFA_LOGO;img.onerror=()=>{img.onerror=null;img.src='./khalifa-logo.jpg'}}));
