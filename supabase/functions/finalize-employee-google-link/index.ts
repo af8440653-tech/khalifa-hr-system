@@ -27,8 +27,8 @@ Deno.serve(async(req:Request)=>{
    if((user.email??"").toLowerCase()!==email){
     const {error:updateError}=await admin.auth.admin.updateUserById(callerUser.id,{email,email_confirm:true,app_metadata:{...(user.app_metadata??{}),khalifa_google_email_verified:true}});
     if(updateError){console.error("Google email update failed:",updateError);return json({error:"تعذر اعتماد Gmail على حساب الموظف."},409);}
-   }else if(user.app_metadata?.khalifa_google_email_verified!==true){
-    const {error:updateError}=await admin.auth.admin.updateUserById(callerUser.id,{app_metadata:{...(user.app_metadata??{}),khalifa_google_email_verified:true}});
+   }else if(user.app_metadata?.khalifa_google_email_verified!==true||!user.email_confirmed_at){
+    const {error:updateError}=await admin.auth.admin.updateUserById(callerUser.id,{email_confirm:true,app_metadata:{...(user.app_metadata??{}),khalifa_google_email_verified:true}});
     if(updateError)return json({error:"تعذر تجهيز حساب Gmail."},409);
    }
    return json({success:true,stage:"email_verified"});
