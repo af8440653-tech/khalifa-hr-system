@@ -1,7 +1,7 @@
 {
-  "version": "20261203-38",
+  "version": "20261203-39",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Company logo fixed for employee and Hussein screens; one-time checkout enabled without prior check-in"
+  "releaseNote": "Employee Gmail linking and password recovery; automatic late attendance at 3 PM; employee login marker fix"
 }
