@@ -1,7 +1,7 @@
 {
-  "version": "20261203-39",
+  "version": "20261203-40",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee Gmail linking and password recovery; automatic late attendance at 3 PM; employee login marker fix"
+  "releaseNote": "Employee Google linking is available only on login; attendance controls and persistent live employee portal"
 }
