@@ -1,7 +1,7 @@
 {
-  "version": "20261203-37",
+  "version": "20261203-38",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Checkout remains available until a successful checkout is recorded"
+  "releaseNote": "Company logo fixed for employee and Hussein screens; one-time checkout enabled without prior check-in"
 }
