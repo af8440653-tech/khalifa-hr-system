@@ -1,7 +1,7 @@
 {
-  "version": "20261203-42",
+  "version": "20261203-43",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee portal: Gmail linking button moved to login page only"
+  "releaseNote": "Employee Gmail linking: server-side password finalization and automatic portal redirect"
 }
