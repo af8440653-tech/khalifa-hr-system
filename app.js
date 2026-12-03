@@ -164,8 +164,72 @@ async function command(){
  }catch(e){fail(e)}
 }
 function connectManagerNotifications(){if(!sb||!profile||!manager()||managerNotificationsChannel)return;managerNotificationsChannel=sb.channel('khalifa-manager-inbox-'+profile.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'employee_id=eq.'+profile.id},payload=>{const n=payload.new||{};if(n.id){toast('وصل إشعار جديد إلى صندوق حسين');void showSystemNotification(n);void loadNotifications()}}).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Manager inbox realtime:',status)})}
-async function showApp(user){try{const p=await rows(sb.from('employees').select('*').eq('user_id',user.id).eq('active',true).limit(1));profile=p[0];if(!profile)throw Error('الحساب غير مربوط بملف موظف نشط. تواصل مع الإدارة.');role=profile.role;if(role==='employee'){try{const loginMark=await sb.rpc('record_employee_portal_login');if(loginMark.error)console.warn('Employee login marker:',loginMark.error)}catch(markError){console.warn('Employee login marker:',markError)}}connectEmployeePresence();if(manager()){void ensureWebPushConfig();connectManagerNotifications();void loadNotifications()}document.querySelectorAll('.company-logo').forEach(img=>{if(window.KHALIFA_LOGO)img.src=window.KHALIFA_LOGO});$('sideName').textContent=profile.name;$('sideRole').textContent=({admin:'مدير النظام',hussein:'مشرف الإدارة',employee:'موظف'}[role]||'موظف');const initial=esc((profile.name||'خ').trim().charAt(0)||'خ');const avatarMarkup=profile.avatar_url?'<img src="'+esc(profile.avatar_url)+'" alt="صورة '+esc(profile.name)+'">':initial;$('avatar').innerHTML=avatarMarkup;$('topAvatar').innerHTML=avatarMarkup;document.querySelectorAll('.manager-only').forEach(x=>x.classList.toggle('hidden',!manager()));document.querySelectorAll('.employee-only').forEach(x=>x.classList.toggle('hidden',manager()));$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Africa/Cairo'});go(manager()?'dashboard':'employeeOffice');const notificationAnchor=location.hash.slice(1);if(['notificationsList','employeeOfficeNotifications'].includes(notificationAnchor))setTimeout(()=>$(notificationAnchor)?.scrollIntoView({behavior:'smooth',block:'center'}),650);void showMissedSystemNotifications();void restorePushDeviceSubscription(profile.id,manager());if(!manager()){connectEmployeeNotifications();showEmployeeOfficeFatiha()}}catch(e){$('loginError').textContent=e.message;console.error(e)}}
-async function init(){if(!window.KHALIFA_SUPABASE_URL||!window.KHALIFA_SUPABASE_ANON_KEY||window.KHALIFA_SUPABASE_URL.includes('YOUR_PROJECT')){$('loginError').textContent='إعدادات الاتصال السحابي غير مكتملة.';return}try{sb=window.supabase.createClient(window.KHALIFA_SUPABASE_URL,window.KHALIFA_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});$('loginError').textContent='';$('username').value='';$('password').value='';sb.auth.onAuthStateChange((_event,session)=>{if(session){setTimeout(()=>{void showApp(session.user)},0)}else{if(presenceChannel){sb.removeChannel(presenceChannel);presenceChannel=null;onlineEmployees.clear()}if(employeeNotificationsChannel){sb.removeChannel(employeeNotificationsChannel);employeeNotificationsChannel=null}if(managerNotificationsChannel){sb.removeChannel(managerNotificationsChannel);managerNotificationsChannel=null}$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden')}})}catch(e){console.error('Supabase connection check failed',e);$('loginError').textContent='السيرفر غير متصل حاليًا: '+(e.message||'تعذر الوصول إلى قاعدة البيانات')}}
+let employeeGoogleSetupBusy=false;
+async function finalizeEmployeeGoogleLink(action){
+ const {data,error}=await sb.functions.invoke('finalize-employee-google-link',{body:{action}});
+ if(error||!data?.success)throw error||new Error(data?.error||'تعذر إكمال ربط Gmail.');
+ return data;
+}
+function employeeGoogleSetupMessage(message){const node=$('employeeGoogleSetupStatus');if(node)node.textContent=message||''}
+function showEmployeeGooglePasswordStep(){
+ $('linkEmployeeGoogle').classList.add('hidden');
+ $('employeeGooglePasswordForm').classList.remove('hidden');
+ $('employeeGoogleSetupIntro').textContent='تم التحقق من حساب Google. اختر كلمة مرور جديدة لا تقل عن 12 حرفًا وأكدها.';
+ employeeGoogleSetupMessage('');
+}
+async function ensureEmployeeGoogleLink(user){
+ if(role!=='employee')return false;
+ const linked=user?.app_metadata?.khalifa_google_linked===true;
+ if(linked){try{localStorage.removeItem('khalifa-google-migration-release')}catch{}$('employeeGoogleSetup').classList.add('hidden');return false}
+ $('loginScreen').classList.add('hidden');$('app').classList.add('hidden');$('employeeGoogleSetup').classList.remove('hidden');
+ const identity=(user?.identities||[]).find(item=>item.provider==='google');
+ if(identity)showEmployeeGooglePasswordStep();
+ else{
+  $('linkEmployeeGoogle').classList.remove('hidden');
+  $('employeeGooglePasswordForm').classList.add('hidden');
+  $('employeeGoogleSetupIntro').textContent='للحفاظ على حسابك وسجلاتك القديمة، اربط Gmail بحساب الموظف الحالي أولًا. لن يتم إنشاء حساب جديد.';
+ }
+ return true;
+}
+$('linkEmployeeGoogle').addEventListener('click',async()=>{
+ if(employeeGoogleSetupBusy)return;
+ employeeGoogleSetupBusy=true;$('linkEmployeeGoogle').disabled=true;employeeGoogleSetupMessage('جارٍ فتح صفحة Google الآمنة...');
+ try{
+  const redirectTo=location.origin+location.pathname+'?google_link=1';
+  const {error}=await sb.auth.linkIdentity({provider:'google',options:{redirectTo,scopes:'openid email profile'}});
+  if(error)throw error;
+ }catch(error){console.error('Google identity linking failed:',error);employeeGoogleSetupMessage('تعذر بدء ربط Gmail. تأكد الإدارة من تفعيل Google في إعدادات تسجيل الدخول، ثم حاول مرة أخرى.')}
+ finally{employeeGoogleSetupBusy=false;$('linkEmployeeGoogle').disabled=false}
+});
+$('employeeGooglePasswordForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(employeeGoogleSetupBusy)return;
+ const password=$('employeeGoogleNewPassword').value,confirmPassword=$('employeeGoogleConfirmPassword').value;
+ if(password.length<12){employeeGoogleSetupMessage('كلمة المرور لازم تكون 12 حرفًا على الأقل.');return}
+ if(password!==confirmPassword){employeeGoogleSetupMessage('كلمتا المرور غير متطابقتين.');return}
+ employeeGoogleSetupBusy=true;const button=$('saveEmployeeGooglePassword');button.disabled=true;button.textContent='جارٍ حفظ بيانات الحساب...';employeeGoogleSetupMessage('');
+ try{
+  await finalizeEmployeeGoogleLink('set_email');
+  const {error:passwordError}=await sb.auth.updateUser({password});
+  if(passwordError)throw passwordError;
+  await finalizeEmployeeGoogleLink('complete');
+  try{localStorage.removeItem('khalifa-google-migration-release')}catch{}
+  $('employeeGooglePasswordForm').reset();$('employeeGoogleSetup').classList.add('hidden');
+  const {data,error}=await sb.auth.getUser();if(error||!data?.user)throw error||new Error('تعذر إعادة تحميل الحساب');
+  await showApp(data.user);
+ }catch(error){console.error('Employee Google setup failed:',error);employeeGoogleSetupMessage(error?.message||'تعذر إكمال إعداد الحساب. حاول مرة أخرى.')}
+ finally{employeeGoogleSetupBusy=false;button.disabled=false;button.textContent='حفظ كلمة المرور وإنهاء الربط'}
+});
+async function showApp(user){try{const p=await rows(sb.from('employees').select('*').eq('user_id',user.id).eq('active',true).limit(1));profile=p[0];if(!profile)throw Error('الحساب غير مربوط بملف موظف نشط. تواصل مع الإدارة.');role=profile.role;if(role==='employee'&&await ensureEmployeeGoogleLink(user))return;if(role==='employee'){try{const loginMark=await sb.rpc('record_employee_portal_login');if(loginMark.error)console.warn('Employee login marker:',loginMark.error)}catch(markError){console.warn('Employee login marker:',markError)}}connectEmployeePresence();if(manager()){void ensureWebPushConfig();connectManagerNotifications();void loadNotifications()}document.querySelectorAll('.company-logo').forEach(img=>{if(window.KHALIFA_LOGO)img.src=window.KHALIFA_LOGO});$('sideName').textContent=profile.name;$('sideRole').textContent=({admin:'مدير النظام',hussein:'مشرف الإدارة',employee:'موظف'}[role]||'موظف');const initial=esc((profile.name||'خ').trim().charAt(0)||'خ');const avatarMarkup=profile.avatar_url?'<img src="'+esc(profile.avatar_url)+'" alt="صورة '+esc(profile.name)+'">':initial;$('avatar').innerHTML=avatarMarkup;$('topAvatar').innerHTML=avatarMarkup;document.querySelectorAll('.manager-only').forEach(x=>x.classList.toggle('hidden',!manager()));document.querySelectorAll('.employee-only').forEach(x=>x.classList.toggle('hidden',manager()));$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Africa/Cairo'});go(manager()?'dashboard':'employeeOffice');const notificationAnchor=location.hash.slice(1);if(['notificationsList','employeeOfficeNotifications'].includes(notificationAnchor))setTimeout(()=>$(notificationAnchor)?.scrollIntoView({behavior:'smooth',block:'center'}),650);void showMissedSystemNotifications();void restorePushDeviceSubscription(profile.id,manager());if(!manager()){connectEmployeeNotifications();showEmployeeOfficeFatiha()}}catch(e){$('loginError').textContent=e.message;console.error(e)}}
+window.khalifaBeforeUpdate=async release=>{
+ try{localStorage.setItem('khalifa-google-migration-release',String(release||''))}catch{}
+ if(!sb)return;
+ try{
+  const {data,error}=await sb.auth.getUser();if(error||!data?.user)return;
+  const employee=await rows(sb.from('employees').select('role').eq('user_id',data.user.id).eq('active',true).limit(1));
+  if(employee[0]?.role==='employee')await sb.auth.signOut();
+ }catch(error){console.warn('Employee one-time update sign-out:',error)}
+};
+async function init(){if(!window.KHALIFA_SUPABASE_URL||!window.KHALIFA_SUPABASE_ANON_KEY||window.KHALIFA_SUPABASE_URL.includes('YOUR_PROJECT')){$('loginError').textContent='إعدادات الاتصال السحابي غير مكتملة.';return}try{sb=window.supabase.createClient(window.KHALIFA_SUPABASE_URL,window.KHALIFA_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});$('loginError').textContent='';$('username').value='';$('password').value='';sb.auth.onAuthStateChange((_event,session)=>{if(session){setTimeout(()=>{void showApp(session.user)},0)}else{if(presenceChannel){sb.removeChannel(presenceChannel);presenceChannel=null;onlineEmployees.clear()}if(employeeNotificationsChannel){sb.removeChannel(employeeNotificationsChannel);employeeNotificationsChannel=null}if(managerNotificationsChannel){sb.removeChannel(managerNotificationsChannel);managerNotificationsChannel=null}$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden')}})}catch(e){console.error('Supabase connection check failed',e);$('loginError').textContent='السيرفر غير متصل حاليًا: '+(e.message||'تعذر الوصول إلى قاعدة البيانات')}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb){$('loginError').textContent='لم يكتمل إعداد الاتصال السحابي.';return}const button=$('loginForm').querySelector('button[type="submit"]');const username=$('username').value.trim().toLowerCase();const password=$('password').value;$('loginError').textContent='';button.disabled=true;button.textContent='جارٍ تسجيل الدخول...';try{if(username.includes('@')){const {error}=await sb.auth.signInWithPassword({email:username,password});if(error)throw error}else{const {data,error}=await sb.functions.invoke('login-by-username',{body:{username,password}});if(error||!data?.access_token||!data?.refresh_token)throw error||new Error('تعذر تسجيل الدخول');const {error:sessionError}=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(sessionError)throw sessionError}}catch(error){console.error('Login failed:',error);$('loginError').textContent='تعذر تسجيل الدخول. راجع البريد الإلكتروني أو كلمة المرور، أو جرّب اسم المستخدم الخاص بالحساب.'}finally{button.disabled=false;button.innerHTML='دخول إلى حسابي <span>←</span>'}});
 $('logout').onclick=()=>sb?.auth.signOut();$('navigation').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 document.addEventListener('click',async e=>{const emp=e.target.closest('[data-employee]');if(emp){openEmployeeDetail(emp.dataset.employee);return}const del=e.target.closest('[data-notification-delete]');if(del){await deleteNotification(del.dataset.notificationDelete);return}const nr=e.target.closest('[data-notification-read]');if(nr){try{const {error}=await sb.from('notifications').update({read_at:new Date().toISOString()}).eq('id',nr.dataset.notificationRead).eq('employee_id',profile.id);if(error)throw error;await loadNotifications()}catch(x){fail(x)}}const j=e.target.closest('[data-jump]');if(j)go(j.dataset.jump);const officeScroll=e.target.closest('[data-office-scroll]');if(officeScroll){$(officeScroll.dataset.officeScroll)?.scrollIntoView({behavior:'smooth',block:'center'});return}const r=e.target.closest('[data-review]');if(r){const decision=r.dataset.status||'approved';if(['loan','permission'].includes(r.dataset.review)&&!confirm(decision==='approved'?'تأكيد الموافقة على طلب '+(r.dataset.review==='loan'?'السلفة':'الإجازة')+'؟':'تأكيد رفض طلب '+(r.dataset.review==='loan'?'السلفة':'الإجازة')+'؟'))return;review(r.dataset.review,r.dataset.id,decision,r.dataset.notificationId)}});

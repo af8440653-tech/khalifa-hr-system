@@ -348,3 +348,14 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-office-hero-actions .employee-office-checkout{border:1px solid #ffffff38;background:#edf1f6;color:#24374f}
 .employee-office-hero-actions .employee-office-hint{grid-column:1/-1}
 @media(max-width:700px){.employee-office-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.employee-office-hero-actions .employee-office-main-attendance,.employee-office-hero-actions .employee-office-checkout{font-size:11px;padding:10px 6px}}
+
+/* Employee Gmail migration setup — isolated from the existing workspace UI */
+.employee-google-setup{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px;background:#101b2beF}
+.employee-google-setup-card{width:min(100%,440px);padding:26px;border:1px solid #e7ebf1;border-radius:18px;background:#fff;box-shadow:0 24px 70px #0005;text-align:right}
+.employee-google-setup-card h2{margin:10px 0 8px;color:#1c2b40;font-size:21px}
+.employee-google-setup-card>p{margin:0 0 16px;color:#69778a;font-size:12px;line-height:1.9}
+.employee-google-setup-card .error{min-height:0;margin:8px 0;color:#b42318;font-size:11px;line-height:1.8}
+.employee-google-password-form{display:grid;gap:12px;margin:14px 0}
+.employee-google-password-form label{display:grid;gap:6px;color:#536174;font-size:12px}
+.employee-google-password-form input{width:100%;padding:12px;border:1px solid #dce2e9;border-radius:9px;background:#fff;direction:ltr;text-align:left}
+.employee-google-setup-card .muted{display:block;margin-top:14px;line-height:1.8;color:#7d8998;font-size:10px}
