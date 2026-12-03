@@ -1,7 +1,7 @@
 {
-  "version": "20261203-53",
+  "version": "20261203-54",
   "publishedAt": "2026-12-03",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Employee Gmail relinking and cloud account registry; secure password status tracking"
+  "releaseNote": "Restore a fresh authenticated session after password set or Gmail recovery"
 }
