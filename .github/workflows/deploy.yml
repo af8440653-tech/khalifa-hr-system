@@ -58,6 +58,10 @@ jobs:
           cp index.html styles.css app.js employee.html employee-preview.html sw.js manifest.webmanifest employee-manifest.webmanifest update.js version.json khalifa-logo.jpg dist/
           cp demo/hussein.html demo/hussein-mobile.html demo/employee-portal.html dist/demo/
           cp supabase-config.js dist/supabase-config.js
+          # Add an isolated V1 test portal without replacing the live root site.
+          git fetch origin V1 --depth=1
+          mkdir -p dist/preview
+          git archive FETCH_HEAD | tar -x -C dist/preview
           touch dist/.nojekyll
 
       - name: Setup Pages
