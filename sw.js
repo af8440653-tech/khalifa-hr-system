@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1';
+const BUILD='V1.1';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -78,7 +78,7 @@ self.addEventListener('push',event=>{
  const tag=String(payload.tag||'khalifa-notice');
  event.waitUntil(self.registration.showNotification(title,{
   body,icon:'./khalifa-logo.jpg',badge:'./khalifa-logo.jpg',
-  dir:'rtl',lang:'ar',visibility:'public',renotify:true,
+  dir:'rtl',lang:'ar',visibility:'public',renotify:false,
   data:{url},tag
  }));
 });
