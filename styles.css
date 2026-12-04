@@ -348,3 +348,6 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-office-hero-actions .employee-office-checkout{border:1px solid #ffffff38;background:#edf1f6;color:#24374f}
 .employee-office-hero-actions .employee-office-hint{grid-column:1/-1}
 @media(max-width:700px){.employee-office-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.employee-office-hero-actions .employee-office-main-attendance,.employee-office-hero-actions .employee-office-checkout{font-size:11px;padding:10px 6px}}
+
+/* Single unified employee sign-in and Gmail linking card */
+#loginForm{display:flex;flex-direction:column;gap:14px}#employeeAuthPanel{width:100%;display:flex;flex-direction:column;gap:14px}#employeeAuthPanel.hidden{display:none!important}
