@@ -205,7 +205,7 @@ async function startEmployeeGoogleRecovery(){
   const {data:userData,error:userError}=await sb.auth.getUser();if(userError)throw userError;
   const hasGoogle=(userData.user?.identities||[]).some(x=>x.provider==='google');
   if(!hasGoogle)throw Error('هذا الحساب لم يربط Gmail بعد. سجّل بالبيانات القديمة أولاً.');
-  if(userData.user.app_metadata?.khalifa_google_linked!==true&&userData.user.app_metadata?.khalifa_google_email_verified!==true)throw Error('لم يكتمل ربط Gmail لهذا الحساب.');
+  const {data:registry}=await sb.from('employee_account_registry').select('link_status').eq('user_id',userData.user.id).maybeSingle();if(userData.user.app_metadata?.khalifa_google_linked!==true&&userData.user.app_metadata?.khalifa_google_email_verified!==true&&registry?.link_status!=='linked')throw Error('لم يكتمل ربط Gmail لهذا الحساب.');
   showEmployeeAuthPanel('employeeResetPasswordPanel','تم التحقق من Gmail. أدخل كلمة مرور جديدة من 10 أرقام.');return;
  }
  const callback=new URL('./',location.href);callback.search='?google_recover=1';callback.hash='';
@@ -234,7 +234,7 @@ async function handleEmployeeGoogleCallback(){
    const hasGoogle=(userData.user?.identities||[]).some(x=>x.provider==='google');if(!hasGoogle)throw Error('حساب Google غير مرتبط بهذا الموظف.');
    const {data:person,error:personError}=await sb.from('employees').select('id,role,active').eq('user_id',userData.user.id).eq('active',true).maybeSingle();
    if(personError||!person||person.role!=='employee')throw Error('استعادة الدخول متاحة للموظفين النشطين فقط.');
-   const eligible=userData.user.app_metadata?.khalifa_google_linked===true||userData.user.app_metadata?.khalifa_google_email_verified===true;
+   const {data:registry}=await sb.from('employee_account_registry').select('link_status').eq('user_id',userData.user.id).maybeSingle();const eligible=userData.user.app_metadata?.khalifa_google_linked===true||userData.user.app_metadata?.khalifa_google_email_verified===true||registry?.link_status==='linked';
    if(eligible)showEmployeeAuthPanel('employeeResetPasswordPanel','تم التحقق من Gmail. أدخل كلمة مرور جديدة من 10 أرقام.');
    else await continueEmployeeGoogleLink();
   }catch(e){showEmployeeAuthPanel('employeeRecoveryStep',e.message||'تعذر استعادة الحساب.')}
