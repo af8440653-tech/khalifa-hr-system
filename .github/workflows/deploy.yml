@@ -30,8 +30,8 @@ jobs:
 
       - name: Verify required application files
         run: |
-          test -s index.html
           test -s employee.html
+          test -s index.html
           test -s styles.css
           test -s app.js
           test -s sw.js
