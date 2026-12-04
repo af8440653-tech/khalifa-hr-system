@@ -1,0 +1,362 @@
+:root{--navy:#101b2b;--navy2:#18283e;--gold:#d8aa50;--gold2:#f2d79c;--ink:#1c2b40;--muted:#8490a1;--line:#e9edf2;--paper:#f5f6f8;font-family:Cairo,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Cairo,Arial}button,input,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.login-screen{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#fff}.login-art{background:radial-gradient(circle at 80% 20%,#304966 0,#192b42 38%,#101b2b 78%);color:white;padding:9vh 9%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;overflow:hidden}.login-art:after{content:"خ";position:absolute;font-size:390px;line-height:1;color:#ffffff08;left:2%;bottom:-17%;font-weight:800}.brand-seal{width:70px;height:70px;border:1px solid #d8aa5088;color:var(--gold2);border-radius:22px;display:grid;place-items:center;font-size:42px;font-weight:800;margin-bottom:25px;box-shadow:0 12px 40px #0002}.login-art>span{color:var(--gold2);font-size:14px}.login-art h1{font-size:clamp(36px,5vw,64px);line-height:1.35;margin:18px 0}.login-art p{color:#bac5d2}.login-bottom{position:absolute;bottom:28px;letter-spacing:3px;font-size:10px;color:#8d9bad}.login-card{width:min(420px,85%);margin:auto;display:flex;flex-direction:column;gap:14px}.mini-brand{font-size:20px;font-weight:800;margin-bottom:22px}.mini-brand i{font-size:11px;color:#a57b2e;background:#f6eddb;border-radius:6px;padding:4px 7px;font-style:normal}.login-card h2{margin:0;font-size:28px}.login-card p{margin:0 0 15px;color:var(--muted);font-size:13px}.login-card label,.form-grid label{display:grid;gap:7px;font-size:13px;font-weight:700}.login-card input,.form-grid input,.form-grid select,.search{border:1px solid #dfe4eb;background:#fff;padding:12px;border-radius:10px;outline:none;min-width:0}.login-card input:focus,.form-grid input:focus,.form-grid select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8aa5020}.btn{border-radius:10px;padding:11px 17px;font-weight:700}.gold{background:var(--gold);color:#172437}.gold:hover{background:#c99a3e}.full{width:100%;margin-top:12px;display:flex;justify-content:space-between}.pale{background:#edf1f5;color:#34445a}.error{font-size:12px;color:#bb3434;min-height:18px}.muted{font-size:12px;color:var(--muted)}.app{min-height:100vh;display:flex}.sidebar{width:250px;background:var(--navy);color:white;display:flex;flex-direction:column;padding:22px 15px;flex-shrink:0}.side-brand{display:flex;gap:12px;align-items:center;padding:4px 8px 34px}.side-brand b{display:block;font-size:20px}.side-brand small{color:#93a1b4;font-size:11px}.small-seal{width:43px;height:43px;margin:0;border-radius:13px;font-size:25px}.side-caption{font-size:10px;color:#728197;padding:0 12px 10px}.sidebar nav{display:grid;gap:6px}.nav{padding:12px 13px;text-align:right;border-radius:9px;color:#b9c4d1;background:transparent;font-size:13px}.nav span{display:inline-block;width:28px;color:#d5aa5d;font-size:17px}.nav:hover,.nav.active{background:#25374e;color:white}.nav.active{box-shadow:inset -3px 0 var(--gold)}.side-footer{margin-top:auto}.user-chip{display:flex;align-items:center;gap:10px;padding:14px 5px;border-top:1px solid #ffffff17}.avatar,.top-avatar{width:37px;height:37px;border-radius:12px;background:#31445d;color:var(--gold2);display:grid;place-items:center;font-weight:800}.user-chip b{display:block;font-size:12px}.user-chip small{font-size:10px;color:#98a6b8}.logout{width:100%;text-align:right;background:#24354b;color:#c9d2de;padding:10px;border-radius:9px;font-size:12px}.main{width:100%;max-width:1600px;margin:auto;padding:28px 34px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.crumb{font-size:11px;color:#99a3b0}.crumb span{margin:0 5px;color:#c3a46c}.topbar h1{font-size:25px;margin:6px 0 0}.topbar p{font-size:12px;color:var(--muted);margin:2px 0}.top-actions{display:flex;align-items:center;gap:13px}.date-chip{font-size:11px;color:#667487;background:white;border:1px solid var(--line);padding:9px 13px;border-radius:10px}.top-avatar{background:var(--navy);width:40px;height:40px}.hero{border-radius:17px;padding:27px 30px;background:linear-gradient(110deg,#18283e,#314a66);color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff13;border-radius:50%;left:17%;top:-120px}.eyebrow{font-size:9px;letter-spacing:2px;color:#dfbd79}.hero h2{font-size:24px;margin:8px 0}.hero p{margin:0;color:#c1ccd8;font-size:12px}.hero-mark{width:65px;height:65px;border:1px solid #e1bd7777;border-radius:20px;display:grid;place-items:center;font-size:39px;color:var(--gold2)}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:17px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.stat span{font-size:12px;color:#7f8b9c}.stat b{display:block;font-size:27px;margin:7px 0 0}.stat small{font-size:10px;color:#a0a9b5}.dashboard-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:15px}.panel{margin-bottom:15px}.panel h3{font-size:16px;margin:0 0 4px}.panel-head,.page-intro,.profile-strip,.check-panel{display:flex;justify-content:space-between;align-items:center;gap:15px}.panel-head p,.page-intro p,.profile-strip p{font-size:11px;color:var(--muted);margin:3px 0 0}.link-btn{background:none;color:#9a722c;font-size:11px}.quick{display:flex;align-items:center;width:100%;gap:12px;padding:13px 0;background:white;text-align:right;border-bottom:1px solid #f0f2f5;color:var(--ink)}.quick>span{width:37px;height:37px;border-radius:11px;background:#f7f1e5;color:#a47b32;display:grid;place-items:center;font-size:18px}.quick div{flex:1}.quick b,.quick small{display:block}.quick b{font-size:12px}.quick small{font-size:10px;color:var(--muted)}.quick i{font-style:normal;color:#9aa5b2}.profile-strip{margin-top:15px}.profile-meta{text-align:left}.profile-meta span,.profile-meta b{display:block}.profile-meta span{font-size:11px;color:var(--muted)}.profile-meta b{font-size:13px}.empty{text-align:center;padding:25px;color:#9aa4b1;font-size:12px}.line{display:flex;justify-content:space-between;gap:12px;padding:11px 3px;border-bottom:1px solid #f0f2f5;font-size:11px}.line b{font-weight:700}.page-intro{margin-bottom:15px}.page-intro h2{font-size:19px;margin:0}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.span-two{grid-column:span 2}.form-actions{display:flex;gap:8px;align-items:end}.notice{background:#faf6ec;color:#86682d;border-radius:8px;padding:10px 12px;font-size:11px;margin:14px 0 0}.credentials{background:#eff8f1;border:1px solid #cde8d2;padding:13px;border-radius:10px;margin-top:12px;font-size:12px}.credentials button{margin-right:10px}.search{max-width:220px;font-size:11px;padding:9px}.table-wrap{overflow:auto;margin-top:13px}table{border-collapse:collapse;width:100%;min-width:650px;font-size:11px}th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #eff1f4;white-space:nowrap}th{color:#8490a0;background:#fafbfc;font-weight:600}.attendance-hero{display:flex;align-items:center;justify-content:space-between;background:#192b42;color:white}.attendance-hero h2{margin:6px 0}.attendance-hero p{font-size:11px;color:#bac5d2}.live-clock{font-size:30px;font-weight:800;color:var(--gold2);direction:ltr}.check-panel{padding:22px}.check-panel h2{margin:5px 0;font-size:20px}.check-panel p{font-size:11px;color:var(--muted)}.big-btn{min-width:180px}.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff4d9;color:#906a1f;font-size:10px}.status.approved{background:#e8f6ec;color:#287343}.status.rejected{background:#fdecec;color:#a23b3b}.action{padding:6px 9px;border-radius:7px;background:#edf1f5;font-size:10px;margin-left:4px}#toast{position:fixed;bottom:20px;left:20px;background:#17263a;color:#fff;border-radius:10px;padding:12px 17px;font-size:12px;display:none;z-index:20}@media(max-width:950px){.sidebar{width:205px}.main{padding:22px}.stat-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.login-screen{grid-template-columns:1fr}.login-art{display:none}.login-card{padding:25px 0}.app{display:block}.sidebar{width:100%;padding:10px 12px}.side-brand{padding:0 5px 10px}.small-seal{width:36px;height:36px;font-size:21px}.side-caption{display:none}.sidebar nav{display:flex;overflow:auto;gap:4px}.nav{white-space:nowrap;padding:9px;font-size:11px}.nav span{width:auto;margin-left:5px}.side-footer{display:flex;align-items:center;justify-content:space-between}.user-chip{border:0;padding:8px 0}.logout{width:auto}.main{padding:14px}.topbar h1{font-size:20px}.date-chip{display:none}.hero{padding:20px}.hero h2{font-size:18px}.hero-mark{width:48px;height:48px;font-size:28px}.dashboard-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.span-two{grid-column:auto}.page-intro{align-items:flex-start}.stat-grid{gap:8px}.stat{padding:13px}.stat b{font-size:23px}.check-panel{align-items:flex-start;flex-direction:column}.big-btn{width:100%}.live-clock{font-size:22px}.search{max-width:145px}}@media print{.sidebar,.topbar,.btn{display:none!important}.main{padding:0}.page{display:none!important}#reports{display:block!important}}
+/* Khalifa Office premium refinement */
+:root{--navy:#111d2e;--navy2:#1b2d45;--gold:#d9ad5d;--gold2:#f1d9a8;--paper:#f3f5f8;--ink:#17263a;--muted:#7f8da0;--line:#e6ebf1}
+body{background:linear-gradient(135deg,#f5f7fa 0%,#eef1f5 100%);color:var(--ink)}
+.sidebar{background:linear-gradient(180deg,#142238 0%,#0e1929 100%);box-shadow:8px 0 30px #10203312}
+.side-brand{border-bottom:1px solid #ffffff12;margin-bottom:20px}
+.brand-seal{background:linear-gradient(145deg,#243b57,#132238);box-shadow:inset 0 1px #ffffff20,0 10px 28px #0003}
+.nav{transition:background .18s ease,transform .18s ease}
+.nav:hover{transform:translateX(-2px)}
+.main{padding:32px 38px}
+.topbar{padding:0 2px 18px;border-bottom:1px solid #e3e8ef;margin-bottom:22px}
+.topbar h1{font-size:27px;font-weight:800;letter-spacing:-.5px}
+.date-chip{box-shadow:0 5px 16px #14223808}
+.hero{background:radial-gradient(circle at 15% 110%,#415a76 0,transparent 38%),linear-gradient(115deg,#142238,#263d59);box-shadow:0 14px 34px #1422381c;border:1px solid #ffffff12}
+.hero-mark{box-shadow:inset 0 0 0 7px #ffffff08,0 8px 24px #0002}
+.stat,.panel{border-color:#e8edf3;box-shadow:0 7px 22px #17263a08;transition:transform .18s ease,box-shadow .18s ease}
+.stat:hover,.panel:hover{box-shadow:0 12px 28px #17263a10}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--gold),#f1d9a8);opacity:.85}
+.stat b{color:#17263a;font-weight:800}
+.panel{border-radius:16px}
+.panel-head{margin-bottom:8px}
+.quick{transition:background .15s ease;padding:14px 8px;border-radius:10px}
+.quick:hover{background:#faf7f0}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 15px #17263a14}
+.gold{background:linear-gradient(135deg,#e2bd77,#d1a14a)}
+input,select{transition:border-color .15s ease,box-shadow .15s ease}
+table{border-spacing:0}
+th{background:#f6f8fa;color:#637187;font-weight:700}
+tbody tr:hover{background:#fcfaf5}
+td{color:#334257}
+.status{font-weight:700}
+.status.pending{background:#fff4dc;color:#926c26}
+.status.approved{background:#e8f6ed;color:#267445}
+.status.rejected{background:#fceced;color:#a33e45}
+.attendance-hero{box-shadow:0 12px 28px #14223818}
+.check-panel{border-right:3px solid var(--gold)}
+#toast{box-shadow:0 10px 28px #0e192944}
+@media(max-width:950px){.main{padding:22px}}
+@media(max-width:650px){.main{padding:14px}.sidebar{box-shadow:0 6px 18px #10203318}.side-brand{border:0;margin:0;padding-bottom:9px}.side-footer{border-top:1px solid #ffffff14}.nav{border-radius:8px}.nav.active{box-shadow:inset 0 -2px var(--gold)}.topbar{padding-bottom:12px}.topbar h1{font-size:21px}.hero{box-shadow:0 8px 20px #14223818}}
+
+/* Virtual office home */
+.office-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:23px 26px;border-radius:18px;background:linear-gradient(120deg,#14243a,#263e59);color:#fff;position:relative;overflow:hidden}
+.office-head:after{content:"خ";position:absolute;left:7%;top:-45px;font-size:170px;font-weight:800;color:#ffffff09;pointer-events:none}
+.office-head h2{font-size:25px;margin:5px 0}.office-head p{margin:0;color:#c2cedb;font-size:12px}
+.office-live{position:relative;z-index:1;background:#ffffff14;border:1px solid #ffffff24;border-radius:30px;padding:9px 14px;font-size:11px;white-space:nowrap}
+.office-live span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#75d49a;margin-left:7px;box-shadow:0 0 0 4px #75d49a20}
+.office-leads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.office-desk{min-height:150px;padding:17px 19px;border-radius:16px;background:#fff;border:1px solid #e5e9ef;box-shadow:0 8px 24px #18283e08;position:relative;overflow:hidden}
+.office-desk:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;left:-35px;bottom:-70px;background:#d8aa5010}
+.hussein-desk{border-top:4px solid #d8aa50}.razan-desk{border-top:4px solid #7896b7}
+.desk-top{display:flex;align-items:center;justify-content:space-between}
+.desk-icon{width:43px;height:43px;border-radius:13px;background:#f7f0e2;color:#8c672b;display:grid;place-items:center;font-size:23px;font-weight:800}
+.razan-desk .desk-icon{background:#edf3f8;color:#476887}
+.desk-state{font-size:10px;color:#8793a2;background:#f5f7f9;padding:6px 10px;border-radius:20px}
+.office-desk h3{font-size:18px;margin:10px 0 0}.office-desk p{font-size:11px;color:#7f8b9a;margin:2px 0}
+.desk-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:9px;border-top:1px solid #f0f2f5;color:#8b96a4;font-size:10px}
+.desk-bottom b{color:#b28a43;font-size:12px}
+.staff-area{background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:19px;margin-bottom:18px}
+.staff-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.staff-heading h3{margin:0;font-size:16px}.staff-heading p{margin:3px 0 0;color:#8b96a4;font-size:11px}
+.staff-count{font-size:10px;color:#8a6a31;background:#f8f2e6;padding:6px 10px;border-radius:20px}
+.staff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.staff-seat{min-width:0;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #edf0f4;border-radius:12px;background:#fbfcfd}
+.seat-number{font-size:10px;color:#9ba5b2;width:20px;text-align:center}
+.seat-avatar{width:37px;height:37px;flex:0 0 37px;border-radius:11px;background:#eaf0f5;color:#425c76;display:grid;place-items:center;font-size:11px;font-weight:800}
+.staff-seat>div{min-width:0;flex:1}.staff-seat b,.staff-seat small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.staff-seat b{font-size:11px}.staff-seat small{font-size:9px;color:#9aa4b1;margin-top:3px}
+.seat-status{font-size:9px;color:#7e9a84}
+.add-seat{min-height:63px;border:1px dashed #d7bd89;border-radius:12px;background:#fdfaf4;color:#89692f;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;padding:8px}
+.add-seat>span{font-size:19px;line-height:1}.add-seat b{font-size:10px}.add-seat small{font-size:9px;color:#a99a7d}
+.office-command{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:15px;background:#17283e;color:white;box-shadow:0 12px 35px #14243a30}
+.command-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#d8aa50;color:#17283e;display:grid;place-items:center;font-weight:800;font-size:20px}
+.command-copy{min-width:150px}.command-copy b,.command-copy small{display:block}.command-copy b{font-size:11px}.command-copy small{font-size:9px;color:#aebccc;margin-top:3px}
+.office-command input{flex:1;min-width:0;border:1px solid #ffffff20;border-radius:9px;background:#ffffff0c;color:#fff;padding:10px;font:inherit;font-size:11px}
+.office-command input::placeholder{color:#aebccc}.office-command button{border-radius:9px;padding:10px 15px;background:#d8aa50;color:#17283e;font:inherit;font-size:11px;font-weight:800}
+@media(max-width:800px){.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.office-head{padding:18px}.office-head h2{font-size:21px}}
+@media(max-width:560px){.office-leads{gap:9px}.office-desk{padding:12px;min-height:140px}.office-desk h3{font-size:16px}.desk-state{font-size:8px}.staff-area{padding:12px}.staff-grid{grid-template-columns:1fr 1fr;gap:7px}.staff-seat{padding:9px 7px;gap:6px}.seat-number{display:none}.seat-avatar{width:31px;height:31px;flex-basis:31px}.staff-seat b{font-size:9px}.staff-seat small{font-size:8px}.office-command{gap:7px;padding:9px}.command-copy{min-width:0}.command-copy small{max-width:120px}.office-command input{font-size:10px}.office-command button{padding:9px}}
+
+.notification-panel{margin-top:18px}.notification-list{display:grid;gap:8px}.notification-item{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #edf0f4;border-radius:10px;background:#fbfcfd}.notification-item.unread{background:#fffaf0;border-color:#f0dfbd}.notification-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#d4a84f}.notification-item.read .notification-dot{background:#b9c2cc}.notification-content{min-width:0;flex:1}.notification-content b{font-size:11px}.notification-content p{font-size:10px;color:#687789;margin:3px 0}.notification-content small{font-size:9px;color:#9aa4b1}.notification-item .action{white-space:nowrap}
+
+/* employee and manager separation */
+#dashboard .office-command{margin:16px 0 18px}
+#dashboard .office-head{margin-bottom:0}
+#dashboard .manager-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){#dashboard .manager-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.office-command{position:sticky;bottom:8px}}
+
+.employee-row{cursor:pointer}.employee-row:hover{background:rgba(198,158,91,.08)}.employee-name-link{border:0;background:none;color:var(--gold,#b88b45);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:4px}.employee-detail{margin-top:18px;scroll-margin-top:20px}.detail-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 24px}.detail-stat{background:var(--surface-soft,#f5f2eb);border:1px solid var(--border,#e5e0d7);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}.detail-stat span{color:var(--muted,#777);font-size:13px}.detail-stat b{font-size:19px}.week-switch{display:flex;gap:6px;flex-wrap:wrap}@media(max-width:650px){.detail-summary{grid-template-columns:1fr}.week-switch{width:100%}.week-switch button{flex:1;font-size:11px;padding:7px 4px}.employee-detail .table-wrap{overflow-x:auto}}
+
+.razan-panel{display:flex;align-items:center;gap:13px;border:1px solid #e8dfce;background:#fcfaf5}.razan-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#eee4d0;color:#8a682e;font-size:22px;font-weight:800}.razan-panel>div:nth-child(2){flex:1}.razan-panel b{font-size:13px}.razan-panel p{font-size:11px;color:#7b8490;margin:4px 0 0;line-height:1.8}.razan-state{font-size:10px;color:#8a682e;background:#f1eadc;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.employee-detail .panel-head{gap:12px}
+@media(max-width:600px){.razan-panel{align-items:flex-start;flex-wrap:wrap}.razan-state{margin-right:55px}}
+
+
+/* Khalifa Creative Cladding identity: graphite, copper-orange, teal and warm white */
+:root{--navy:#202b35;--navy2:#2b3944;--gold:#e87532;--gold2:#ffc18f;--ink:#202b35;--muted:#74818a;--line:#e5e8e8;--paper:#f5f4f0}
+body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
+.sidebar{background:linear-gradient(180deg,#263640 0%,#18252d 100%)}
+.nav span{color:#e87532}.nav.active{box-shadow:inset -3px 0 #e87532}
+.login-art{background:radial-gradient(circle at 82% 20%,#42646a 0,#273e47 38%,#1b2931 78%)}
+.brand-seal,.small-seal{border-color:#e8753288;color:#ffc18f}
+.hero,.office-head,.attendance-hero{background:radial-gradient(circle at 12% 110%,#287d80 0,transparent 38%),linear-gradient(115deg,#202f38,#36535b)}
+.hero-mark{color:#ffc18f;border-color:#e8753277}
+.eyebrow{color:#ffc18f}
+.btn.gold,.gold{background:linear-gradient(135deg,#f08a4c,#d85f25);color:#fff}
+.office-command button{background:#e87532;color:#fff}
+.command-avatar,.desk-icon{background:#f8e9df;color:#b64f21}
+.razan-desk{border-top-color:#268b8b}.hussein-desk{border-top-color:#e87532}
+.razan-mark{background:#e2f0ed;color:#247c78}
+.staff-count{background:#f8e9df;color:#a94e22}
+.quick>span{background:#e5f0ee;color:#267e7a}
+.stat:after{background:linear-gradient(#e87532,#268b8b)}
+.status.pending{background:#fff0e4;color:#a95625}
+#toast{background:#202f38}
+
+/* Employee directory cards: three seats per row */
+.employee-cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.employee-card{position:relative;min-height:168px;border:1px solid #e4e8e8;border-radius:16px;background:linear-gradient(155deg,#fff,#f7f8f7);box-shadow:0 7px 20px #2436420b;padding:18px 12px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#263640;font:inherit;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.employee-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #24364218;border-color:#e87532}
+.employee-card-number{position:absolute;top:10px;right:12px;color:#aab3b6;font-size:10px;font-weight:800;letter-spacing:1px}
+.employee-card-icon{width:54px;height:54px;border-radius:17px;background:#eaf0f1;color:#435e65;display:grid;place-items:center;font-size:28px}
+.employee-card-name{font-size:15px;font-weight:800;text-align:center}.employee-card-job{font-size:11px;color:#879398;text-align:center}
+.employee-link-state{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;margin-top:4px}
+.employee-link-state i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px currentColor;opacity:.95}
+.employee-link-state.is-linked{color:#16834b}.employee-link-state.is-unlinked{color:#d33b3b}
+.employee-link-state.is-linked i{background:#20c66a}.employee-link-state.is-unlinked i{background:#e34444}
+.add-employee-card{border:1.5px dashed #e87532;background:#fffaf6;color:#b95727}.add-employee-plus{width:54px;height:54px;border-radius:17px;background:#fae9df;color:#c65d2c;display:grid;place-items:center;font-size:30px;font-weight:400}
+@media(max-width:560px){.employee-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.employee-card{min-height:126px;padding:14px 5px 10px;border-radius:11px;gap:5px}.employee-card-icon,.add-employee-plus{width:39px;height:39px;border-radius:12px;font-size:22px}.employee-card-name{font-size:10px}.employee-card-job,.employee-link-state{font-size:8px}.employee-card-number{top:5px;right:6px;font-size:8px}.employee-link-state i{width:7px;height:7px;box-shadow:0 0 0 2px currentColor}}
+
+/* Virtual office desk cards */
+.employee-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:18px;border-radius:20px;background:linear-gradient(145deg,#e8eceb,#f8f7f3);border:1px solid #dce3e1}.employee-card{min-height:205px;border:1px solid #d9e0df;border-radius:18px;background:linear-gradient(160deg,#fff,#f2f5f3);box-shadow:0 10px 20px #20323b12;overflow:hidden}.employee-card-icon{width:104px;height:104px;border-radius:25px;border:4px solid #fff;box-shadow:0 5px 18px #26364020;overflow:hidden}.employee-card-icon img{width:100%;height:100%;object-fit:cover}.employee-photo-editor{display:flex;align-items:center;gap:16px;padding:16px;background:#f8faf9;border:1px solid var(--line);border-radius:15px;margin:15px 0}.employee-photo-editor img{width:92px;height:92px;border-radius:20px;object-fit:cover;background:#e7eeee}.employee-photo-editor small{display:block;color:var(--muted);font-size:11px}@media(max-width:560px){.employee-cards-grid{gap:8px;padding:9px}.employee-card{min-height:145px}.employee-card-icon{width:65px;height:65px;border-radius:17px}.employee-photo-editor img{width:72px;height:72px}}
+
+/* Dashboard hierarchy: greeting, then large Hussein command bar */
+#dashboard>.hero{margin:0 0 18px;min-height:124px}#dashboard>.office-command{display:grid;grid-template-columns:auto minmax(180px,240px) minmax(240px,1fr) auto;align-items:center;gap:16px;padding:20px 22px;margin:0 0 22px;border:1px solid #d7dfdc;border-radius:18px;background:linear-gradient(110deg,#182e36,#264a4b);box-shadow:0 12px 26px #172d351c}#dashboard .command-copy b{font-size:15px;color:#fff}#dashboard .command-copy small{color:#c2d2ce}#dashboard #husseinCommand{height:54px;min-width:0;width:100%;font-size:16px;padding:0 18px;border-radius:12px;border:1px solid #708785;background:#fff;color:#192f35}#dashboard #husseinSend{height:54px;min-width:105px;border-radius:12px;background:#e87937;color:white;font-weight:800;border:0}.razan-launch-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 18px}.razan-mini-button{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #d9e1de;border-radius:12px;background:#fff;color:#30464b;font-weight:700;font-size:12px;cursor:pointer}.razan-mini-button .razan-mark{width:25px;height:25px;font-size:13px;border-radius:8px}.razan-launch-wrap .razan-panel{max-width:580px;width:100%}@media(max-width:700px){#dashboard>.office-command{grid-template-columns:auto 1fr;gap:10px;padding:14px}#dashboard .command-copy{grid-column:2}#dashboard #husseinCommand{grid-column:1/-1}#dashboard #husseinSend{grid-column:1/-1;width:100%}}
+
+
+/* Employee cards reflect account-link state with clear green/red buttons */
+.employee-card.is-linked{border:2px solid #159447;background:linear-gradient(155deg,#f0fff5,#e2f8e9);color:#125b32;box-shadow:0 6px 18px #15944718}
+.employee-card.is-linked:hover{border-color:#087a38;box-shadow:0 9px 24px #15944728}
+.employee-card.is-unlinked{border:2px solid #d94b4b;background:linear-gradient(155deg,#fff7f7,#fff0f0)}
+.employee-card.is-linked .employee-card-icon{background:#d3f6df;color:#087a38}
+.employee-card.is-linked .employee-link-state{background:#d4f7df;color:#087a38;border-radius:20px;padding:5px 10px}
+.employee-card.is-unlinked .employee-link-state{background:#ffe1e1;color:#b42323;border-radius:20px;padding:5px 10px}
+
+.employee-photo-editor{display:flex;justify-content:center;padding:12px}.employee-photo-editor img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #dce9e5}.employee-card-icon{display:grid;place-items:center;font-size:38px}
+
+/* Virtual employee desks: keep three desks per row, with photo and warm wood desktop */
+.employee-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:8px 2px 18px}
+.employee-card{min-height:230px;justify-content:flex-start;gap:6px;padding:18px 12px 24px;border-radius:18px;background:linear-gradient(145deg,#142c46 0%,#203c5d 58%,#172a3b 100%);border:2px solid #71869a;color:#fff;box-shadow:0 7px 0 #9a633a,0 11px 20px #182d3b30;overflow:hidden}
+.employee-card:before{content:"";position:absolute;top:0;right:0;width:7px;height:100%;background:linear-gradient(#159ed2,#f18b35)}
+.employee-card:after{content:"";position:absolute;bottom:0;left:0;right:0;height:13px;background:linear-gradient(90deg,#b77b49,#e0ad70,#9c6239);box-shadow:0 -2px 5px #07182770}
+.employee-card:hover{transform:translateY(-4px);border-color:#f1a04d}
+.employee-card-icon{width:96px;height:96px;border-radius:50%;border:4px solid #f2e8d8;background:#dce9e8;box-shadow:0 5px 15px #0005;overflow:hidden;margin:4px 0 3px}
+.employee-card-icon img{width:100%;height:100%;object-fit:cover}
+.employee-card-number{color:#c4d5e4}.employee-card-name{font-size:17px;color:#fff}.employee-card-job{font-size:12px;color:#d0dce6}
+.employee-link-state{padding:5px 12px;border-radius:18px;background:#193b2d;color:#72e39b}
+.employee-card.is-unlinked .employee-link-state{background:#522b2b;color:#ff9999}
+.employee-card.is-linked{background:linear-gradient(145deg,#123b35,#1d4e4a 58%,#183d43);border-color:#20a65b}
+.employee-card.is-unlinked{background:linear-gradient(145deg,#142c46,#203c5d 58%,#172a3b);border-color:#cf5555}
+.employee-desk-base{display:flex;gap:12px;justify-content:center;position:absolute;bottom:7px;z-index:1}
+.employee-desk-base i{width:5px;height:5px;border-radius:50%;background:#f4d2a5;opacity:.85}
+.employee-photo-editor{justify-content:center}
+.employee-photo-editor img{border-radius:50%;border:4px solid #e6d3b8}
+.employee-avatar-panel{display:grid;gap:12px}
+@media(max-width:650px){.employee-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.employee-card{min-height:205px}.employee-card-icon{width:76px;height:76px}}
+@media(max-width:390px){.employee-cards-grid{grid-template-columns:1fr}}
+
+/* Realistic office desk look for employee workstations */
+.employee-cards-grid{gap:24px;padding:24px;background:linear-gradient(180deg,#e5e9e7,#f7f4ed);border:1px solid #d1d8d4;box-shadow:inset 0 2px 12px #24342b12}
+.employee-card{isolation:isolate;min-height:238px;padding:18px 12px 30px;border:1px solid #a66e43;border-radius:13px;background:linear-gradient(165deg,#f4d6ad 0%,#d9a16a 42%,#bd7e4c 44%,#a9653c 100%);box-shadow:0 9px 0 #75462d,0 14px 24px #182b2a30,inset 0 2px 4px #fff8;gap:7px;color:#27343a}
+.employee-card:before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:34px;background:linear-gradient(180deg,#a9693e,#75472f);border-top:3px solid #e4b17c;box-shadow:inset 0 4px 8px #47281740}
+.employee-card:after{content:"";position:absolute;z-index:-2;bottom:-17px;left:16%;width:68%;height:20px;background:linear-gradient(90deg,#563724,#95613c,#563724);border-radius:0 0 5px 5px;box-shadow:0 4px 6px #0003}
+.employee-card-icon{width:92px;height:92px;border-radius:50%;background:linear-gradient(#f3f0e8,#c7d7d4);border:5px solid #f8ead5;box-shadow:0 5px 12px #38271c55;overflow:hidden}
+.employee-card-icon img{width:100%;height:100%;object-fit:cover}
+.employee-card-name{color:#2d2924;font-size:16px;text-shadow:0 1px #fff8}
+.employee-card-job{color:#584331;font-weight:700}
+.employee-card-number{color:#6f472d}
+.employee-link-state{position:relative;z-index:2;background:#fff9;padding:5px 12px;border-radius:20px}
+.employee-card.is-linked{border-color:#16834b;box-shadow:0 9px 0 #75462d,0 0 0 3px #1baf6540,0 14px 24px #182b2a30}
+.employee-card.is-unlinked{border-color:#c73535;box-shadow:0 9px 0 #75462d,0 0 0 3px #e3444440,0 14px 24px #182b2a30}
+.employee-card.is-linked .employee-link-state{color:#08763c}
+.employee-card.is-unlinked .employee-link-state{color:#bd2020}
+.add-employee-card{background:linear-gradient(165deg,#f6e5d1,#d7b18b 43%,#b8a08a 44%,#967c67);border:2px dashed #a96a40}
+@media(max-width:650px){.employee-cards-grid{gap:12px;padding:12px}.employee-card{min-height:212px;padding:12px 6px 27px}.employee-card-icon{width:70px;height:70px}.employee-card-name{font-size:12px}.employee-link-state{font-size:9px;padding:4px 6px}}
+
+/* Presence indicator beside each employee name */
+.employee-card-name{display:flex;align-items:center;justify-content:center;gap:9px}.employee-presence-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px #ffffff99,0 1px 4px #0003}.employee-presence-dot.is-linked{background:#19bd61}.employee-presence-dot.is-unlinked{background:#e33d3d}.employee-link-state{font-weight:800}
+
+/* Khalifa virtual office: compact white employee desks with 3D gel avatar */
+.employee-cards-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;padding:16px;background:linear-gradient(145deg,#e9eeeb,#f5f3ec);border:1px solid #dce3df;border-radius:16px;box-shadow:inset 0 2px 12px #20352a0c}
+.employee-card{position:relative;isolation:isolate;min-height:154px;height:154px;padding:11px 7px 9px;border:1px solid #e0e6eb;border-radius:12px;background:#fff;box-shadow:0 4px 12px #1a2c4010,inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;color:#24344a;transition:transform .18s,box-shadow .18s}
+.employee-card:before,.employee-card:after{display:none}
+.employee-card:hover{transform:translateY(-3px);box-shadow:0 9px 20px #1a2c4020}
+.employee-card-icon{width:78px;height:78px;flex:0 0 78px;border-radius:12px;background:#fff;border:1px solid #e8edf1;box-shadow:inset 0 2px 7px #24384b0b;display:grid;place-items:center;overflow:hidden}
+.employee-card-icon img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.employee-card-name{width:100%;min-height:20px;color:#1c2b40;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none}
+.employee-card-job{font-size:9px;color:#778497;font-weight:600;line-height:1.2}
+.employee-link-state{font-size:9px;font-weight:800;background:#f5f7f9;padding:3px 7px;border-radius:20px;line-height:1.4}
+.employee-card.is-linked,.employee-card.is-unlinked{border-color:#e0e6eb;box-shadow:0 4px 12px #1a2c4010}
+.employee-card.is-linked .employee-link-state{color:#08763c;background:#eaf8ef}
+.employee-card.is-unlinked .employee-link-state{color:#bd3030;background:#fff0f0}
+.employee-presence-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px #fff,0 1px 3px #0002}
+.employee-presence-dot.is-linked{background:#18b85b}.employee-presence-dot.is-unlinked{background:#e33d3d}
+.add-employee-card{background:#fbfcfd;border:1px dashed #b9c5d0}.add-employee-card .employee-card-icon{font-size:30px;color:#9a7844;background:#faf7f0;border-style:dashed}
+@media(max-width:650px){.employee-cards-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px;padding:10px}.employee-card{height:146px;min-height:146px;padding:9px 5px}.employee-card-icon{width:70px;height:70px;flex-basis:70px}.employee-card-name{font-size:11px}.employee-link-state{font-size:8px}}
+
+/* Improve employee name contrast on the white virtual-office cards */
+.employee-card-name{color:#fff!important;background:linear-gradient(135deg,#18334d,#2b506d);border-radius:7px;padding:4px 7px;text-shadow:0 1px 2px #0005;box-shadow:0 2px 5px #142b4026}
+
+/* Employee virtual office: scoped to employee page only; manager workspace remains unchanged */
+#employeeOffice{max-width:1180px}
+.employee-office-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 28px;margin-bottom:16px;border-radius:18px;background:radial-gradient(circle at 12% 110%,#405a77,transparent 40%),linear-gradient(110deg,#142238,#304b6b);color:#fff;box-shadow:0 12px 28px #14223818}
+.employee-office-eyebrow{font-size:9px;letter-spacing:1.5px;color:#edcf92}
+.employee-office-hero h2{font-size:24px;margin:5px 0}.employee-office-hero p{font-size:12px;color:#c7d2df;margin:0}
+.employee-office-seal{width:62px;height:62px;flex:0 0 62px;border:1px solid #d9ad5d88;border-radius:17px;display:grid;place-items:center;color:#f0d49a;font-size:34px}
+.employee-office-greeting{display:flex;align-items:center;gap:14px;padding:15px 18px;margin-bottom:15px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.employee-office-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:15px;background:linear-gradient(145deg,#243b57,#132238);color:#f1d9a8;display:grid;place-items:center;font-size:25px;font-weight:800}
+.employee-office-welcome{flex:1;min-width:0}.employee-office-welcome h2{font-size:18px;margin:0 0 3px}.employee-office-welcome p{font-size:11px;color:var(--muted);margin:0}
+.employee-office-live{font-size:10px;color:#16834b;background:#eaf8ef;border-radius:20px;padding:7px 10px;white-space:nowrap}.employee-office-live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#19bd61;margin-left:5px}
+.employee-office-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.employee-office-stat{padding:15px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,#fff,#fafbfd);box-shadow:0 5px 16px #14223808}
+.employee-office-stat small{display:block;font-size:10px;color:var(--muted)}.employee-office-stat b{display:block;font-size:18px;margin-top:6px;color:var(--ink)}
+.employee-office-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.employee-office-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:15px;border:1px solid #e5eaf0;border-radius:13px;background:#fff;color:var(--ink);text-align:right;box-shadow:0 5px 16px #14223808}
+.employee-office-shortcuts button>span{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#f7f0e2;color:#a47b32;font-size:19px}
+.employee-office-shortcuts button b{font-size:12px}.employee-office-shortcuts button small{font-size:10px;color:var(--muted)}
+.employee-office-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.employee-office-columns .panel{margin:0;min-width:0}
+.employee-office-list{display:grid;gap:0}.employee-office-item{display:flex;flex-direction:column;gap:4px;padding:10px 2px;border-bottom:1px solid #eff1f4;font-size:11px;line-height:1.7}
+.employee-office-item:last-child{border-bottom:0}.employee-office-item b{font-size:11px;color:var(--ink)}.employee-office-item span,.employee-office-item small{font-size:10px;color:var(--muted)}
+@media(max-width:700px){#employeeOffice{max-width:none}.employee-office-hero{padding:18px}.employee-office-hero h2{font-size:19px}.employee-office-seal{width:50px;height:50px;flex-basis:50px}.employee-office-stats{gap:8px}.employee-office-stat{padding:11px}.employee-office-stat b{font-size:15px}.employee-office-columns{grid-template-columns:1fr}.employee-office-shortcuts{gap:8px}.employee-office-shortcuts button{padding:11px 9px}.employee-office-shortcuts button b{font-size:10px}.employee-office-shortcuts button small{font-size:9px}}
+@media(max-width:420px){.employee-office-live{font-size:9px;padding:6px 7px}.employee-office-greeting{padding:12px}.employee-office-avatar{width:43px;height:43px;flex-basis:43px}.employee-office-shortcuts button>span{width:29px;height:29px}}
+
+/* Complete employee-office feature set, isolated from the manager interface */
+.employee-office-hero-actions{display:flex;align-items:center;gap:12px}.employee-office-hero-actions .btn{white-space:nowrap}
+.employee-office-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.employee-office-columns .panel{margin:0;min-width:0}
+.employee-office-avatar-row{display:flex;align-items:center;gap:15px}.employee-office-avatar-row img{width:78px;height:78px;object-fit:cover;border-radius:18px;background:#eaf0f1;border:3px solid #f1f4f7;box-shadow:0 4px 14px #14223816}
+.employee-office-avatar-row>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.employee-office-avatar-row small{font-size:10px;color:var(--muted)}
+.employee-office-form{display:grid;gap:8px;margin:8px 0 12px}.employee-office-form label{display:grid;gap:5px;font-size:11px;color:var(--muted);margin:0}.employee-office-form input{width:100%;border:1px solid var(--line);background:#fff;padding:10px;border-radius:9px;min-width:0}
+.employee-office-time-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.employee-office-form button{justify-self:start}
+.employee-office-hint{font-size:10px;line-height:1.8;color:var(--muted);margin:9px 0 0}.employee-office-attendance .btn{min-width:150px}
+.employee-office-fatiha{position:fixed;inset:0;background:#101b2bd9;display:grid;place-items:center;padding:18px;z-index:9999}.employee-office-fatiha>div{width:min(100%,420px);background:#fff;border-radius:18px;padding:25px;text-align:center;box-shadow:0 20px 70px #0005}.employee-office-fatiha h2{font-family:'Cairo',sans-serif;font-size:23px;font-weight:900;color:#b48736;margin:0 0 10px}.employee-office-fatiha p{font-family:'Cairo',sans-serif;font-size:18px;font-weight:800;color:#172b43;line-height:2;margin:0 0 18px}
+@media(max-width:700px){.employee-office-columns{grid-template-columns:1fr}.employee-office-hero-actions{gap:7px}.employee-office-hero-actions .btn{font-size:10px;padding:8px 9px}.employee-office-time-row{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.employee-office-hero-actions{align-items:flex-end;flex-direction:column}.employee-office-seal{width:45px;height:45px;flex-basis:45px}.employee-office-avatar-row img{width:65px;height:65px}}
+
+/* Employee office layout refresh 20261201-20 */
+.employee-office-hero{align-items:center;padding:22px 26px;gap:18px}
+.employee-office-hero-copy{min-width:0}
+.employee-office-hero-copy h2{font-size:23px;margin:6px 0}
+.employee-office-hero-copy p{font-size:12px;color:#d1dbe6;margin:0}
+.employee-office-hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.employee-office-main-attendance{min-width:190px;min-height:48px;font-size:14px;font-weight:800}
+.employee-office-main-attendance:disabled{opacity:.68;cursor:not-allowed}
+.employee-office-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.employee-office-shortcuts button{min-height:112px;justify-content:center}
+.employee-office-avatar-row>div{gap:9px}
+@media(max-width:700px){.employee-office-hero{align-items:stretch;flex-direction:column;padding:18px}.employee-office-hero-actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}.employee-office-main-attendance{min-width:0}.employee-office-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.employee-office-shortcuts button{min-height:102px}}
+@media(max-width:420px){.employee-office-hero-actions{grid-template-columns:minmax(0,1fr) auto}.employee-office-hero-actions .btn{font-size:10px;padding:9px 10px}.employee-office-main-attendance{font-size:12px}.employee-office-shortcuts button{padding:12px 10px}}
+
+/* Attendance guidance stays with the main action in the hero */
+.employee-office-hero-actions .employee-office-hint{width:100%;margin:0;text-align:center;color:#d1dbe6;grid-column:1/-1}
+
+/* Khalifa company mark and employee avatar/countdown refinements */
+.brand-seal .company-logo,.hero-mark .company-logo{width:82%;height:82%;object-fit:contain;border-radius:8px;background:#fff;padding:2px}
+.brand-seal .company-logo{width:100%;height:100%;padding:5px}
+.hero-mark .company-logo{width:100%;height:100%;padding:4px}
+.employee-office-avatar{overflow:hidden}
+.employee-office-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.attendance-countdown-panel{align-items:center}
+.attendance-countdown{min-width:220px;text-align:center;padding:13px 18px;border:1px solid #e7ebf1;border-radius:13px;background:linear-gradient(180deg,#fff,#f7f9fb)}
+.attendance-countdown span,.attendance-countdown small{display:block;color:var(--muted);font-size:11px}
+.attendance-countdown strong{display:block;color:var(--ink);font-size:25px;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:5px 0}
+@media(max-width:600px){.attendance-countdown-panel{align-items:stretch;flex-direction:column}.attendance-countdown{min-width:0}.attendance-countdown strong{font-size:22px}}
+
+/* Version 20261201-23: compact brand mark, persistent profile photo, integrated countdown */
+.brand-seal,.brand-seal.small-seal,.hero-mark{position:relative;overflow:hidden;isolation:isolate}
+.brand-seal.small-seal{width:42px!important;height:42px!important;min-width:42px;max-width:42px;flex:0 0 42px;border-radius:11px;margin:0;padding:3px;background:#fff}
+.brand-seal.small-seal .company-logo{display:block;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain;padding:0!important;border-radius:7px}
+.brand-seal:not(.small-seal) .company-logo,.hero-mark .company-logo{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.top-avatar img,.avatar img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:inherit}
+.attendance-hero{gap:20px;min-height:190px;padding:24px 28px}
+.attendance-hero-copy{flex:1;min-width:0}
+.attendance-status-inline{margin-top:15px;display:grid;gap:4px}
+.attendance-status-inline b{font-size:13px;color:#fff}
+.attendance-status-inline small{font-size:10px;color:#c1ccd8;line-height:1.7}
+.attendance-countdown-inline{flex:0 0 auto;min-width:190px;padding:12px 16px;text-align:center;border:1px solid #ffffff30;border-radius:13px;background:#ffffff0b}
+.attendance-countdown-inline span,.attendance-countdown-inline small{display:block;color:#d3dce5;font-size:10px}
+.attendance-countdown-inline strong{display:block;color:var(--gold2);font-size:28px;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:6px 0;direction:ltr}
+@media(max-width:600px){.attendance-hero{align-items:stretch;flex-direction:column;gap:15px;padding:19px}.attendance-countdown-inline{min-width:0;width:100%}.attendance-countdown-inline strong{font-size:27px}}
+
+/* Loan approval and notification controls · 20261202-26 */
+.notification-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.notification-actions .action,.notification-delete{font-size:10px;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.approve-action{background:#e7f5ed!important;color:#176b3a!important;border:1px solid #bfe4cd!important}
+.reject-action{background:#fff0ef!important;color:#a42d27!important;border:1px solid #f0c7c3!important}
+.employee-office-item.notification-employee-item{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.employee-office-item.notification-employee-item>div{min-width:0;display:grid;gap:4px}
+.notification-item-portal{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notification-item-portal>div{min-width:0}
+#notificationsList .loan-request-notification{align-items:flex-start}
+#notificationsList .loan-request-notification .notification-content{flex:1}
+#notificationsList .notification-actions{flex:0 0 auto}
+.khalifa-update-prompt{position:fixed;z-index:99999;bottom:18px;left:18px;right:18px;margin:auto;width:max-content;max-width:calc(100vw - 36px);border:0;border-radius:999px;padding:12px 20px;background:#142238;color:#fff;box-shadow:0 8px 30px #101b2b40;font:700 12px Cairo,Arial;cursor:pointer}
+.khalifa-update-prompt:disabled{opacity:.7}
+@media(max-width:520px){.notification-item-portal,.employee-office-item.notification-employee-item{align-items:flex-start;flex-direction:column}.notification-actions{width:100%}.notification-actions .action{flex:1}}
+
+/* Compact loan request notifications without changing their actions. */
+#notificationsList .loan-request-notification{gap:7px;padding:7px 9px;align-items:center}
+#notificationsList .loan-request-notification .notification-content{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+#notificationsList .loan-request-notification .notification-content b{font-size:10px;white-space:nowrap}
+#notificationsList .loan-request-notification .notification-content p{display:inline;margin:0;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+#notificationsList .loan-request-notification .notification-content small{font-size:8px;white-space:nowrap}
+#notificationsList .loan-request-notification .notification-actions{display:flex;gap:5px;flex:0 0 auto}
+#notificationsList .loan-request-notification .notification-actions .action{padding:5px 8px;font-size:9px;min-height:27px}
+@media(max-width:600px){#notificationsList .loan-request-notification{align-items:flex-start;flex-wrap:wrap}#notificationsList .loan-request-notification .notification-content{flex:1 1 calc(100% - 18px)}#notificationsList .loan-request-notification .notification-actions{margin-right:15px}}
+
+/* Compact employee-office actions and independently scrollable request histories */
+#employeeOffice .employee-office-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#employeeOffice .employee-office-shortcuts button{min-width:0;min-height:94px;align-items:center;text-align:center;gap:6px;padding:12px 8px;box-shadow:0 5px 16px #14223808;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#employeeOffice .employee-office-shortcuts button:hover{transform:translateY(-2px);border-color:#d8aa50;box-shadow:0 9px 22px #14223812}
+#employeeOffice .employee-office-shortcuts button>span{flex:0 0 34px}
+#employeeOffice .employee-office-shortcuts button b{font-size:12px;line-height:1.5}
+#employeeOffice .employee-office-shortcuts button small{font-size:9px;line-height:1.5}
+#employeeOffice .employee-office-scroll-list{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding-inline:4px;scrollbar-width:thin;scrollbar-color:#c5ced8 #f3f5f7}
+#employeeOffice .employee-office-scroll-list::-webkit-scrollbar{width:6px}
+#employeeOffice .employee-office-scroll-list::-webkit-scrollbar-track{background:#f3f5f7;border-radius:8px}
+#employeeOffice .employee-office-scroll-list::-webkit-scrollbar-thumb{background:#c5ced8;border-radius:8px}
+@media(max-width:420px){
+ #employeeOffice .employee-office-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #employeeOffice .employee-office-shortcuts button{min-height:88px;padding:9px 5px}
+ #employeeOffice .employee-office-shortcuts button>span{width:29px;height:29px;flex-basis:29px;font-size:16px}
+ #employeeOffice .employee-office-shortcuts button b{font-size:10px}
+ #employeeOffice .employee-office-shortcuts button small{font-size:8px}
+}
+
+
+/* Friday weekly-rest-day attendance notice */
+.friday-attendance-notice{display:block;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid #e7c77b;border-radius:12px;background:#fff6df;color:#765315;font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.friday-attendance-notice[hidden]{display:none}
+
+/* Make the employee notification opt-in obvious when this device is not connected. */
+#employeeOfficeEnableNotifications.push-attention,#enableNotifications.push-attention{background:#fff4dc!important;border:1px solid #d9ad5d!important;color:#70501b!important;box-shadow:0 0 0 3px #d9ad5d22;font-weight:900}
+#employeeOfficeNotificationPermission,#notificationPermission{line-height:1.9}
+
+/* Release 20261203-36: keep the original employee office layout and place both attendance actions side by side. */
+.employee-office-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:9px}
+.employee-office-hero-actions .employee-office-main-attendance,.employee-office-hero-actions .employee-office-checkout{width:100%;min-width:0;min-height:48px;white-space:nowrap;font-weight:800}
+.employee-office-hero-actions .employee-office-checkout{border:1px solid #ffffff38;background:#edf1f6;color:#24374f}
+.employee-office-hero-actions .employee-office-hint{grid-column:1/-1}
+@media(max-width:700px){.employee-office-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.employee-office-hero-actions .employee-office-main-attendance,.employee-office-hero-actions .employee-office-checkout{font-size:11px;padding:10px 6px}}
+
+/* Single unified employee sign-in and Gmail linking card */
+#loginForm{display:flex;flex-direction:column;gap:14px}#employeeAuthPanel{width:100%;display:flex;flex-direction:column;gap:14px}#employeeAuthPanel.hidden{display:none!important}
+
+
+/* Hussein dashboard: calm team identity banner replacing employee-account action */
+.khalifa-team-banner{min-height:58px;min-width:min(100%,260px);padding:12px 24px;display:flex;align-items:center;justify-content:center;gap:16px;border:1px solid rgba(190,151,83,.34);border-radius:16px;background:linear-gradient(135deg,#17283b 0%,#20364b 55%,#263b4c 100%);box-shadow:0 8px 22px rgba(16,27,43,.09),inset 0 1px 0 rgba(255,255,255,.07);color:#f4e7c9;font-family:"Cairo",sans-serif;font-size:clamp(18px,2.2vw,23px);font-weight:800;letter-spacing:.2px;text-align:center}
+.khalifa-team-banner-mark{color:#d4b477;font-size:15px;line-height:1;opacity:.9}
+@media(max-width:600px){.khalifa-team-banner{width:100%;min-height:54px;padding:10px 16px}}
+
+/* B1: حسين يراجع ملفات الفريق دون أدوات إنشاء الحسابات أو تغيير كلمات المرور. */
+#employeeDetailPanel .account-panel{display:none!important}
