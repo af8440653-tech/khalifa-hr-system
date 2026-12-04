@@ -26,11 +26,25 @@ jobs:
           node --check app.js
           node --check sw.js
           node --check update.js
+          node --check hussein/app.js
+          node --check hussein/sw.js
+          node --check hussein/update.js
           node -e "const fs=require('fs');const h=fs.readFileSync('employee.html','utf8');const s=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(0)?.[1];if(!s)throw new Error('employee portal script missing');new Function(s);"
 
       - name: Verify required application files
         run: |
           test -s employee.html
+          test -s hussein/index.html
+          test -s hussein/app.js
+          test -s hussein/styles.css
+          test -s hussein/sw.js
+          test -s hussein/update.js
+          test -s hussein/version.json
+          grep -q 'content="B1"' hussein/index.html
+          grep -q "role!=='hussein'" hussein/app.js
+          grep -q 'khalifa-hussein-shell-' hussein/sw.js
+          grep -q 'رجالة الخليفة' hussein/index.html
+          grep -q 'data-notification-delete' hussein/app.js
           test -s index.html
           test -s styles.css
           test -s app.js
@@ -55,9 +69,10 @@ jobs:
       - name: Prepare static site
         shell: bash
         run: |
-          mkdir -p dist/demo
+          mkdir -p dist/demo dist/hussein
           cp index.html styles.css app.js employee.html employee-preview.html sw.js manifest.webmanifest employee-manifest.webmanifest update.js version.json khalifa-logo.jpg dist/
           cp demo/hussein.html demo/hussein-mobile.html demo/employee-portal.html dist/demo/
+          cp -R hussein/. dist/hussein/
           cp supabase-config.js dist/supabase-config.js
           touch dist/.nojekyll
 
