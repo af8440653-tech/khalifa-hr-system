@@ -1,0 +1,12 @@
+{
+  "name": "شركة الخليفة | مساحة حسين",
+  "short_name": "الخليفة B1",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#263640",
+  "description": "نسخة حسين المستقلة B1 من نظام الخليفة HR"
+}
