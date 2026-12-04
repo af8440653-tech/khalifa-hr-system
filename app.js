@@ -92,9 +92,16 @@ async function employees(){if(!manager())return;try{const a=await rows(sb.from('
 function updateAttendanceCountdown(startTime){
  const out=$('attendanceCountdown'),label=$('attendanceCountdownTarget');if(!out)return;
  const [hh,mm]=(String(startTime||'10:00').slice(0,5)).split(':').map(Number);
+ const cairoWeekday=d=>new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:'Africa/Cairo'}).format(d);
  const tick=()=>{
-  const now=new Date(),target=new Date(now);target.setHours(hh||0,mm||0,0,0);
-  if(target<=now)target.setDate(target.getDate()+1);
+  const now=new Date(),todayName=cairoWeekday(now),target=new Date(now);target.setHours(hh||0,mm||0,0,0);
+  // Thursday from 00:00 and all Friday count down to Saturday's configured start time.
+  if(todayName==='Thursday')target.setDate(target.getDate()+2);
+  else if(todayName==='Friday')target.setDate(target.getDate()+1);
+  else{
+   if(target<=now)target.setDate(target.getDate()+1);
+   if(cairoWeekday(target)==='Friday')target.setDate(target.getDate()+1);
+  }
   const ms=Math.max(0,target-now),total=Math.floor(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
   out.textContent=(days?days+' يوم ':'')+[hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(':');
   if(label)label.textContent='موعد الحضور القادم · '+target.toLocaleString('ar-EG',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'});
@@ -261,5 +268,5 @@ if($('attendanceAction'))$('attendanceAction').onclick=()=>performEmployeeAttend
 $('loanForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.amount=Number(d.amount);d.employee_id=profile.id;const {error}=await sb.from('loans').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب السلفة');loans()}catch(x){fail(x)}};$('employeeOfficeLoanForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.amount=Number(d.amount);d.employee_id=profile.id;d.status='pending';const {error}=await sb.from('loans').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب السلفة');await Promise.all([loans(),employeeOffice()])}catch(x){fail(x)}};
 $('permissionForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.employee_id=profile.id;const {error}=await sb.from('permissions').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب الإجازة');permissions()}catch(x){fail(x)}};$('employeeOfficePermissionForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.employee_id=profile.id;d.status='pending';const {error}=await sb.from('permissions').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب الإجازة');await Promise.all([permissions(),employeeOffice()])}catch(x){fail(x)}};
 $('husseinSend').onclick=command;$('razanToggle').onclick=()=>{const panel=$('razanPanel');panel.classList.toggle('hidden');$('razanToggle').setAttribute('aria-expanded',String(!panel.classList.contains('hidden')))};$('husseinCommand').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();command()}});
-$('employeeOfficeAvatarUpload').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{await uploadEmployeeOfficeAvatar(file)}catch(err){fail(err);e.target.value=''}};$('employeeOfficeEnableNotifications').onclick=enableEmployeeOfficeNotifications;if($('enableManagerNotifications'))$('enableManagerNotifications').onclick=enableManagerNotifications;$('employeeOfficeManualUpdate').onclick=()=>{if(window.khalifaManualUpdate)window.khalifaManualUpdate();else location.reload()};if($('printReport'))$('printReport').onclick=()=>window.print();setInterval(()=>{const c=$('clock');if(c)c.textContent=new Date().toLocaleTimeString('ar-EG',{hour12:false,timeZone:'Africa/Cairo'})},1000);init();
+$('employeeOfficeAvatarUpload').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{await uploadEmployeeOfficeAvatar(file)}catch(err){fail(err);e.target.value=''}};$('employeeOfficeEnableNotifications').onclick=enableEmployeeOfficeNotifications;if($('enableManagerNotifications'))$('enableManagerNotifications').onclick=enableManagerNotifications;$('employeeOfficeManualUpdate').onclick=()=>{if(window.khalifaManualUpdate)window.khalifaManualUpdate();else location.reload()};if($('printReport'))$('printReport').onclick=()=>window.print();setInterval(()=>{const c=$('clock');if(c)c.textContent=new Date().toLocaleTimeString('ar-EG',{hour12:false,timeZone:'Africa/Cairo'})},1000);setInterval(()=>{if(profile&&!manager())updateFridayAttendanceNotice('employeeOfficeFridayNotice',profile.id)},60000);init();
 })();
