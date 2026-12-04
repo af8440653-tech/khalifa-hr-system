@@ -25,7 +25,7 @@ self.addEventListener('fetch',event=>{
  const url=new URL(req.url);
  if(url.origin!==self.location.origin)return;
  const path=url.pathname;
- // The employee V1.5 worker must never intercept Hussein B1 assets or navigations.
+ // The employee V1.5 worker must never intercept Hussein B1 assets or navigations. // Publish the scoped isolation fix.
  const husseinPath=new URL('hussein/',self.registration.scope).pathname;
  if(path===husseinPath.slice(0,-1)||path.startsWith(husseinPath))return;
  const isVersion=path.endsWith('/version.json');
