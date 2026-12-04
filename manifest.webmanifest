@@ -3,7 +3,7 @@
   "short_name": "الخليفة",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./employee.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f4f0",
