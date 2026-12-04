@@ -1,7 +1,7 @@
 {
-  "version": "20261204-61",
+  "version": "V1",
   "publishedAt": "2026-12-04",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Unify employee sign-in and Gmail verification on the main HR login page; preserve the employee workspace."
+  "releaseNote": "V1 baseline copied from the complete 20261204-61 release; subsequent changes will build on this baseline."
 }
