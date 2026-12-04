@@ -1,7 +1,7 @@
 {
-  "version": "V1",
+  "version": "V1.1",
   "publishedAt": "2026-12-04",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "V1 baseline copied from the complete 20261204-61 release; subsequent changes will build on this baseline."
+  "releaseNote": "V1.1: removed the extra Friday wording and made system notification alerts one-time per notification; employee data and existing workflows are preserved."
 }
