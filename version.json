@@ -1,7 +1,7 @@
 {
-  "version": "V1.2",
+  "version": "V1.3",
   "publishedAt": "2026-12-04",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "V1.2: restored the company logo on employee and manager views, limited the Friday notice to Friday, and updated the attendance countdown to skip Friday and target Saturday from Thursday 00:00. Existing workflows and data are preserved."
+  "releaseNote": "V1.3: replaced the employee-account management button on Hussein’s employee page with a calm branded “رجالة الخليفة” banner. Employee greetings and all other workflows remain unchanged."
 }
