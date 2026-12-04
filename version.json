@@ -1,7 +1,7 @@
 {
-  "version": "V1.3",
+  "version": "V1.4",
   "publishedAt": "2026-12-04",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "V1.3: replaced the employee-account management button on Hussein’s employee page with a calm branded “رجالة الخليفة” banner. Employee greetings and all other workflows remain unchanged."
+  "releaseNote": "V1.4: Hussein can delete individual inbox messages; deletion is stored in the notifications table so removed messages do not return after refresh. Employee notification deletion and all request approval/rejection actions remain unchanged."
 }
