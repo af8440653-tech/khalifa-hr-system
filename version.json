@@ -1,7 +1,7 @@
 {
-  "version": "20261204-57",
+  "version": "20261204-59",
   "publishedAt": "2026-12-04",
   "product": "Khalifa HR System",
   "updateMode": "prompt-once",
-  "releaseNote": "Add first-time Gmail activation before employee login, retain verified employee identity, and use respectful Friday notice"
+  "releaseNote": "Unify employee sign-in and Gmail verification on the main HR login page; preserve the employee workspace."
 }
