@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.5';
+const BUILD='V1.5-gmailfix1';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
