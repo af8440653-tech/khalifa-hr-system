@@ -58,12 +58,6 @@ Deno.serve(async(req:Request)=>{
    const linked=hasGoogle&&(user.app_metadata?.khalifa_google_linked===true||registry?.link_status==="linked");
    const linkPending=hasGoogle&&!linked&&["pending","verified"].includes(String(registry?.link_status??""));return json({success:true,google_linked:linked,has_google_identity:hasGoogle,link_pending:linkPending,initial_password_set:user.app_metadata?.khalifa_initial_password_set===true});
   }
-   const {data:registry,error:registryErr}=await admin.from("employee_account_registry").select("link_status").eq("employee_id",employee.id).maybeSingle();
-   if(registryErr)return json({error:"تعذر قراءة حالة ربط Gmail."},500);
-   const hasGoogle=(user.identities??[]).some(i=>i.provider==="google");
-   const linked=hasGoogle&&(user.app_metadata?.khalifa_google_linked===true||registry?.link_status==="linked");
-   return json({success:true,google_linked:linked,has_google_identity:hasGoogle});
-  }
   const google=(user.identities??[]).find(i=>i.provider==="google");
   const email=String(google?.identity_data?.email??"").trim().toLowerCase();
   if(!google||!email||google.identity_data?.email_verified!==true)return json({error:"لم يتم التحقق من حساب Google. اختر Gmail ووافق على الربط أولاً."},400);
