@@ -318,6 +318,7 @@
     const diffBtns = document.querySelectorAll('.difficulty-selector .control-btn');
 
     let board = ['', '', '', '', '', '', '', '', ''];
+    const nextRoundRequests=new Set();
     let currentPlayer = 'X';
     let gameActive = true;
     let gameMode = 'ai'; // 'ai' or 'pvp'
@@ -557,6 +558,7 @@
     }
 
     restartBtn.addEventListener('click', restartGame);
+    restartBtn.addEventListener('click',e=>{if(gameMode!=='pvp')return;e.preventDefault();e.stopImmediatePropagation();if(spectatorMode){statusText.textContent='أنت في وضع المشاهدة فقط.';return;}if(currentRemoteGame&&['finished','draw'].includes(currentRemoteGame.status))void maybeContinueRound();else statusText.textContent='الجولة الحالية لم تنتهِ بعد.';},true);
     resetScoreBtn.addEventListener('click', () => {
         resetScores();
         restartGame();
@@ -572,7 +574,7 @@
         const {data:{session}}=await gameClient.auth.getSession();
         if(!session){statusText.textContent='سجّل الدخول إلى حساب الموظف أولاً.';setTimeout(initGameRoom,3000);return;}
         myEmployee=await xoRpc('xo_my_profile');
-        if(!gameRealtime)gameRealtime=gameClient.channel('khalifa-xo-room').on('postgres_changes',{event:'*',schema:'public',table:'xo_games'},()=>{void refreshGameRoom();if(currentRemoteGame)void openRemoteGame(currentRemoteGame.id)}).subscribe();
+        if(!gameRealtime)gameRealtime=gameClient.channel('khalifa-xo-room').on('postgres_changes',{event:'*',schema:'public',table:'xo_games'},payload=>{void refreshGameRoom();const changed=payload?.new;if(currentRemoteGame&&(changed?.id===currentRemoteGame.id||changed?.id===currentRemoteGame.next_game_id))void openRemoteGame(changed.id);}).subscribe();
         await refreshGameRoom();
       }catch(e){console.error(e);statusText.textContent=e.message||'تعذر الاتصال بغرفة الألعاب.';setTimeout(initGameRoom,5000)}
     }
@@ -580,18 +582,19 @@
       if(!myEmployee)return;
       try{
         const [people,invites,games]=await Promise.all([xoRpc('xo_list_employees'),xoRpc('xo_list_invites'),xoRpc('xo_list_games')]);
-        employeeSelect.innerHTML='<option value="">اختار الموظف</option>'+people.map(p=>'<option value="'+escHtml(p.id)+'">'+escHtml(p.name)+'</option>').join('');
+        employeeSelect.innerHTML='<option value="">اختار الموظف</option>'+people.map(p=>'<option value="'+escHtml(p.id)+'" '+(p.is_playing?'disabled':'')+'>'+escHtml(p.name)+(p.is_playing?' · بيلعب الآن':'')+'</option>').join('');
         inviteList.innerHTML=invites.length?invites.map(g=>'<div style="padding:8px;background:#1e293b;margin:5px 0;border-radius:8px">دعوة من '+escHtml(g.player_x_name)+' <button data-accept="'+g.id+'">قبول</button> <button data-reject="'+g.id+'">رفض</button></div>').join(''):'لا توجد دعوات واردة.';
-        liveGamesList.innerHTML=games.length?games.map(g=>'<div style="padding:8px;background:#1e293b;margin:5px 0;border-radius:8px">'+escHtml(g.player_x_name)+' × '+escHtml(g.player_o_name)+' <button data-watch="'+g.id+'">مشاهدة</button></div>').join(''):'لا توجد مباريات جارية.';
+        liveGamesList.innerHTML=games.length?games.map(g=>'<div style="padding:8px;background:#1e293b;margin:5px 0;border-radius:8px">'+escHtml(g.player_x_name)+' × '+escHtml(g.player_o_name)+' <button data-watch="'+g.id+'">مشاهدة اللعب</button></div>').join(''):'لا توجد مباريات جارية.';
+        const myLive=games.find(g=>g.player_x_id===myEmployee.id||g.player_o_id===myEmployee.id);if(myLive&&!currentRemoteGame)await openRemoteGame(myLive.id);
       }catch(e){console.warn(e)}
     }
     async function openRemoteGame(id){
-      try{currentRemoteGame=await xoRpc('xo_get_game',{p_game_id:id});spectatorMode=myEmployee.id!==currentRemoteGame.player_x_id&&myEmployee.id!==currentRemoteGame.player_o_id;renderRemoteGame()}
+      try{gameMode='pvp';modeBtns.forEach(b=>b.classList.toggle('active',b.dataset.mode==='pvp'));difficultyBox.classList.add('hidden');friendPanel.classList.remove('hidden');currentRemoteGame=await xoRpc('xo_get_game',{p_game_id:id});spectatorMode=myEmployee.id!==currentRemoteGame.player_x_id&&myEmployee.id!==currentRemoteGame.player_o_id;renderRemoteGame();await maybeContinueRound()}
       catch(e){statusText.textContent=e.message||'تعذر فتح المباراة.'}
     }
     function renderRemoteGame(){
       const g=currentRemoteGame,b=g.board||['','','','','','','','',''];board=b.slice();gameActive=g.status==='active';
-      cells.forEach((c,i)=>{c.textContent=b[i]||'';c.className='cell'+(b[i]?' taken '+b[i].toLowerCase():'')});
+      cells.forEach((c,i)=>{c.textContent=b[i]||'';c.className='cell'+(b[i]?' taken '+b[i].toLowerCase():'');c.style.pointerEvents=spectatorMode?'none':'';c.style.opacity=spectatorMode?'.88':'';});
       document.getElementById('labelX').textContent=g.player_x_name+' (X)';document.getElementById('labelO').textContent=g.player_o_name+' (O)';
       playersLabel.textContent='اللاعبان: '+g.player_x_name+' و '+g.player_o_name+(spectatorMode?' · مشاهدة':'');
       if(g.status==='invited')statusText.textContent='في انتظار قبول الدعوة من '+g.player_o_name;
@@ -601,6 +604,7 @@
       else statusText.textContent=spectatorMode?'مشاهدة مباشرة':g.current_turn===myEmployee.id?'دورك الآن':'دور '+(g.current_turn===g.player_x_id?g.player_x_name:g.player_o_name);
       scores.X=g.status==='finished'&&g.winner_id===g.player_x_id?1:0;scores.O=g.status==='finished'&&g.winner_id===g.player_o_id?1:0;scores.draw=g.status==='draw'?1:0;updateScoreboard();
     }
+    async function maybeContinueRound(){const g=currentRemoteGame;if(!g||!['finished','draw'].includes(g.status))return;if(g.next_game_id){await openRemoteGame(g.next_game_id);return;}if(spectatorMode||nextRoundRequests.has(g.id))return;nextRoundRequests.add(g.id);try{const next=await xoRpc('xo_next_round',{p_game_id:g.id});if(next)await openRemoteGame(next)}catch(e){console.warn('Next XO round:',e)}finally{nextRoundRequests.delete(g.id)}}
     async function makeRemoteMove(i){
       const g=currentRemoteGame;if(!g||spectatorMode||g.status!=='active'||g.current_turn!==myEmployee?.id||board[i])return;
       try{await xoRpc('xo_make_move',{p_game_id:g.id,p_cell_index:i});await openRemoteGame(g.id);await refreshGameRoom()}
@@ -609,7 +613,7 @@
     inviteButton.addEventListener('click',async()=>{if(!employeeSelect.value){statusText.textContent='اختار موظف الأول.';return}try{await xoRpc('xo_create_invite',{p_opponent_id:employeeSelect.value});statusText.textContent='تم إرسال الدعوة.';await refreshGameRoom()}catch(e){statusText.textContent=e.message||'تعذر إرسال الدعوة.'}});
     document.addEventListener('click',async e=>{const a=e.target.closest('[data-accept]'),r=e.target.closest('[data-reject]'),w=e.target.closest('[data-watch]');try{if(a){await xoRpc('xo_respond_invite',{p_game_id:a.dataset.accept,p_accept:true});await openRemoteGame(a.dataset.accept);await refreshGameRoom()}if(r){await xoRpc('xo_respond_invite',{p_game_id:r.dataset.reject,p_accept:false});await refreshGameRoom()}if(w){gameMode='pvp';modeBtns.forEach(b=>b.classList.toggle('active',b.dataset.mode==='pvp'));difficultyBox.classList.add('hidden');friendPanel.classList.remove('hidden');await openRemoteGame(w.dataset.watch)}}catch(err){statusText.textContent=err.message||'تعذر تنفيذ الطلب.'}});
     window.addEventListener('storage',e=>{if(e.key==='sb-bhziigtzxgusicauqqkn-auth-token'&&!myEmployee)initGameRoom()});
-    window.addEventListener('focus',()=>{if(!myEmployee)initGameRoom()});
+    window.addEventListener('focus',()=>{if(!myEmployee)initGameRoom();else void refreshGameRoom()});
     setInterval(()=>{if(myEmployee)refreshGameRoom()},6000);
     initGameRoom();
 </script>
