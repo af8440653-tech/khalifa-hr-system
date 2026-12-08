@@ -589,7 +589,7 @@
       }catch(e){console.warn(e)}
     }
     async function openRemoteGame(id){
-      try{currentRemoteGame=await xoRpc('xo_get_game',{p_game_id:id});spectatorMode=myEmployee.id!==currentRemoteGame.player_x_id&&myEmployee.id!==currentRemoteGame.player_o_id;renderRemoteGame();await maybeContinueRound()}
+      try{gameMode='pvp';modeBtns.forEach(b=>b.classList.toggle('active',b.dataset.mode==='pvp'));difficultyBox.classList.add('hidden');friendPanel.classList.remove('hidden');currentRemoteGame=await xoRpc('xo_get_game',{p_game_id:id});spectatorMode=myEmployee.id!==currentRemoteGame.player_x_id&&myEmployee.id!==currentRemoteGame.player_o_id;renderRemoteGame();await maybeContinueRound()}
       catch(e){statusText.textContent=e.message||'تعذر فتح المباراة.'}
     }
     function renderRemoteGame(){
