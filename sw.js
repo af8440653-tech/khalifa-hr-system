@@ -1,7 +1,7 @@
 'use strict';
-const BUILD='V1.5-gmail-code-first';
+const BUILD='V1.6-xo-room-checkout';
 const CACHE='khalifa-shell-'+BUILD;
-const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
+const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
@@ -35,7 +35,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','V1.5');
+    freshUrl.searchParams.set('refresh','V1.6');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
@@ -46,6 +46,7 @@ self.addEventListener('fetch',event=>{
     if(req.mode==='navigate')key=path.endsWith('/employee.html')?'./employee.html':'./index.html';
     else if(path.endsWith('/styles.css'))key='./styles.css';
     else if(path.endsWith('/app.js'))key='./app.js';
+    else if(path.endsWith('/games/xo.html'))key='./games/xo.html';
     else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
     else if(path.endsWith('/manifest.webmanifest'))key='./manifest.webmanifest';
     if(key)cache.put(key,response.clone()).catch(()=>{});
@@ -58,6 +59,7 @@ self.addEventListener('fetch',event=>{
    if(req.mode==='navigate')key=path.endsWith('/employee.html')?'./employee.html':'./index.html';
    else if(path.endsWith('/styles.css'))key='./styles.css';
    else if(path.endsWith('/app.js'))key='./app.js';
+    else if(path.endsWith('/games/xo.html'))key='./games/xo.html';
    else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
    else if(path.endsWith('/manifest.webmanifest'))key='./manifest.webmanifest';
    return key?await cache.match(key)||Response.error():Response.error();
