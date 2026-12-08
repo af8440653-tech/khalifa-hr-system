@@ -34,6 +34,7 @@ jobs:
       - name: Verify required application files
         run: |
           test -s employee.html
+          test -s games/xo.html
           test -s hussein/index.html
           test -s hussein/app.js
           test -s hussein/styles.css
@@ -73,6 +74,8 @@ jobs:
           cp index.html styles.css app.js employee.html employee-preview.html sw.js manifest.webmanifest employee-manifest.webmanifest update.js version.json khalifa-logo.jpg dist/
           cp demo/hussein.html demo/hussein-mobile.html demo/employee-portal.html dist/demo/
           cp -R hussein/. dist/hussein/
+          mkdir -p dist/games
+          cp games/xo.html dist/games/xo.html
           # Hussein B1 is served from its own subpath with a separate app cache and version.
           cp supabase-config.js dist/supabase-config.js
           touch dist/.nojekyll

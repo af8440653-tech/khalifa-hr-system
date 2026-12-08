@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>غرفة الألعاب | الخليفة HR</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-config.js"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --cell-bg: #334155;
+            --cell-hover: #475569;
+            --x-color: #38bdf8;
+            --o-color: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --win-bg: rgba(34, 197, 94, 0.25);
+            --win-border: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 28px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to left, var(--x-color), var(--o-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sound-btn {
+            background: var(--cell-bg);
+            border: none;
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .sound-btn:hover {
+            background: var(--cell-hover);
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mode-selector, .difficulty-selector {
+            display: flex;
+            background: #0f172a;
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+
+        .control-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .control-btn.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+        }
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .score-box {
+            background: #0f172a;
+            padding: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .score-value {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .score-x .score-value { color: var(--x-color); }
+        .score-o .score-value { color: var(--o-color); }
+        .score-draw .score-value { color: var(--text-main); }
+
+        .status {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            min-height: 28px;
+            color: var(--text-main);
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+            aspect-ratio: 1 / 1;
+        }
+
+        .cell {
+            background: var(--cell-bg);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .cell:hover:not(.taken) {
+            background: var(--cell-hover);
+            transform: translateY(-2px);
+        }
+
+        .cell.x {
+            color: var(--x-color);
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            animation: popIn 0.25s ease-out;
+        }
+
+        .cell.o {
+            color: var(--o-color);
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.4);
+            animation: popIn 0.25s ease-out;
+        }
+
+        .cell.win {
+            background: var(--win-bg);
+            border-color: var(--win-border);
+            transform: scale(1.03);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-restart {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-restart:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-reset-score {
+            background: var(--cell-bg);
+            color: var(--text-muted);
+        }
+
+        .btn-reset-score:hover {
+            background: var(--cell-hover);
+            color: var(--text-main);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>لعبة X O</h1>
+        <button class="sound-btn" id="soundToggle" title="تبديل الصوت">🔊</button>
+    </header>
+
+    <div class="controls">
+        <div class="mode-selector">
+            <button class="control-btn active" data-mode="ai">ضد الكمبيوتر 🤖</button>
+            <button class="control-btn" data-mode="pvp">العب مع موظف 👥</button>
+        </div>
+        <div class="difficulty-selector" id="difficultyBox">
+            <button class="control-btn" data-diff="easy">سهل</button>
+            <button class="control-btn active" data-diff="medium">متوسط</button>
+            <button class="control-btn" data-diff="hard">مستحيل</button>
+        </div>
+        <section id="friendPanel" class="hidden" style="background:#0f172a;border-radius:14px;padding:14px;text-align:right">
+          <h3>العب مع موظف من الخليفة</h3>
+          <div style="display:flex;gap:8px;margin:8px 0"><select id="employeeSelect" style="flex:1;padding:10px;border-radius:9px"><option>تحميل الموظفين...</option></select><button id="inviteButton" class="control-btn active">دعوة</button></div>
+          <div id="inviteList">لا توجد دعوات.</div><h3 style="margin-top:12px">المباريات الجارية</h3><div id="liveGamesList">لا توجد مباريات.</div>
+        </section>
+    </div>
+
+    <div class="scoreboard">
+        <div class="score-box score-x">
+            <div class="score-label" id="labelX">أنت (X)</div>
+            <div class="score-value" id="scoreX">0</div>
+        </div>
+        <div class="score-box score-draw">
+            <div class="score-label">تعادل</div>
+            <div class="score-value" id="scoreDraw">0</div>
+        </div>
+        <div class="score-box score-o">
+            <div class="score-label" id="labelO">الكمبيوتر (O)</div>
+            <div class="score-value" id="scoreO">0</div>
+        </div>
+    </div>
+
+    <div class="status" id="statusText">دور اللاعب X</div>
+
+    <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+    </div>
+
+    <div class="actions">
+        <button class="action-btn btn-restart" id="restartBtn">جولة جديدة</button>
+        <button class="action-btn btn-reset-score" id="resetScoreBtn">تصفير النتائج</button>
+    </div>
+</div>
+
+<script>
+    const cells = document.querySelectorAll('.cell');
+    const statusText = document.getElementById('statusText');
+    const restartBtn = document.getElementById('restartBtn');
+    const resetScoreBtn = document.getElementById('resetScoreBtn');
+    const soundToggle = document.getElementById('soundToggle');
+    const difficultyBox = document.getElementById('difficultyBox');
+    const modeBtns = document.querySelectorAll('.mode-selector .control-btn');
+    const diffBtns = document.querySelectorAll('.difficulty-selector .control-btn');
+
+    let board = ['', '', '', '', '', '', '', '', ''];
+    let currentPlayer = 'X';
+    let gameActive = true;
+    let gameMode = 'ai'; // 'ai' or 'pvp'
+    let difficulty = 'medium'; // 'easy', 'medium', 'hard'
+    let soundEnabled = true;
+    let scores = { X: 0, O: 0, draw: 0 };
+    let gameClient=null,myEmployee=null,currentRemoteGame=null,spectatorMode=false,gameRealtime=null;
+
+    const winConditions = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ];
+
+    // Web Audio API Synthesizer for sound effects
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(type) {
+        if (!soundEnabled) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'X') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.1);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        } else if (type === 'O') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(300, now + 0.12);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+            osc.start(now);
+            osc.stop(now + 0.14);
+        } else if (type === 'win') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(554.37, now + 0.1);
+            osc.frequency.setValueAtTime(659.25, now + 0.2);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.start(now);
+            osc.stop(now + 0.4);
+        } else if (type === 'draw') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(250, now);
+            osc.frequency.linearRampToValueAtTime(200, now + 0.25);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+        }
+    }
+
+    soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            modeBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            gameMode = btn.dataset.mode;
+            difficultyBox.classList.toggle('hidden', gameMode === 'pvp');
+            document.getElementById('labelX').textContent = gameMode === 'ai' ? 'أنت (X)' : 'اللاعب 1 (X)';
+            document.getElementById('labelO').textContent = gameMode === 'ai' ? 'الكمبيوتر (O)' : 'اللاعب 2 (O)';
+            resetScores();
+            restartGame();
+            document.getElementById('friendPanel').classList.toggle('hidden',gameMode!=='pvp');
+            if(gameMode==='pvp'){statusText.textContent='اختار موظف وابعث له دعوة أو شاهد مباراة.';void refreshGameRoom();}
+        });
+    });
+
+    diffBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            diffBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            difficulty = btn.dataset.diff;
+            restartGame();
+        });
+    });
+
+    cells.forEach(cell => {
+        cell.addEventListener('click', () => handleCellClick(cell));
+    });
+
+    function handleCellClick(cell) {
+        const index = cell.dataset.index;
+        if(gameMode==='pvp'){void makeRemoteMove(Number(index));return;}
+        if (board[index] !== '' || !gameActive) return;
+        if (gameMode === 'ai' && currentPlayer === 'O') return;
+
+        makeMove(index, currentPlayer);
+
+        if (gameActive && gameMode === 'ai' && currentPlayer === 'O') {
+            statusText.textContent = 'الكمبيوتر يفكر...';
+            setTimeout(() => {
+                if (!gameActive) return;
+                const aiIndex = getBestMove();
+                makeMove(aiIndex, 'O');
+            }, 350);
+        }
+    }
+
+    function makeMove(index, player) {
+        board[index] = player;
+        const cell = cells[index];
+        cell.textContent = player;
+        cell.classList.add('taken', player.toLowerCase());
+        playSound(player);
+
+        if (checkWin(board, player)) {
+            highlightWin(player);
+            scores[player]++;
+            updateScoreboard();
+            const winnerName = gameMode === 'ai'
+                ? (player === 'X' ? 'مبروك! فزت 🎉' : 'فاز الكمبيوتر 🤖')
+                : `فاز اللاعب ${player} 🎉`;
+            statusText.textContent = winnerName;
+            gameActive = false;
+            playSound('win');
+            return;
+        }
+
+        if (!board.includes('')) {
+            scores.draw++;
+            updateScoreboard();
+            statusText.textContent = 'تعادل! 🤝';
+            gameActive = false;
+            playSound('draw');
+            return;
+        }
+
+        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+        statusText.textContent = gameMode === 'ai' && currentPlayer === 'X'
+            ? 'دورك (X)'
+            : `دور اللاعب ${currentPlayer}`;
+    }
+
+    function checkWin(currentBoard, player) {
+        return winConditions.some(cond => cond.every(i => currentBoard[i] === player));
+    }
+
+    function highlightWin(player) {
+        winConditions.forEach(cond => {
+            if (cond.every(i => board[i] === player)) {
+                cond.forEach(i => cells[i].classList.add('win'));
+            }
+        });
+    }
+
+    function getBestMove() {
+        const available = board.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+        if (difficulty === 'easy') {
+            return available[Math.floor(Math.random() * available.length)];
+        }
+        if (difficulty === 'medium') {
+            return Math.random() < 0.5
+                ? available[Math.floor(Math.random() * available.length)]
+                : minimax(board.slice(), 'O').index;
+        }
+        return minimax(board.slice(), 'O').index;
+    }
+
+    function minimax(newBoard, player) {
+        const availSpots = newBoard.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+
+        if (checkWin(newBoard, 'X')) return { score: -10 };
+        if (checkWin(newBoard, 'O')) return { score: 10 };
+        if (availSpots.length === 0) return { score: 0 };
+
+        const moves = [];
+        for (let i = 0; i < availSpots.length; i++) {
+            const move = {};
+            move.index = availSpots[i];
+            newBoard[availSpots[i]] = player;
+
+            if (player === 'O') {
+                move.score = minimax(newBoard, 'X').score;
+            } else {
+                move.score = minimax(newBoard, 'O').score;
+            }
+
+            newBoard[availSpots[i]] = '';
+            moves.push(move);
+        }
+
+        let bestMove;
+        if (player === 'O') {
+            let bestScore = -10000;
+            for (let i = 0; i < moves.length; i++) {
+                if (moves[i].score > bestScore) {
+                    bestScore = moves[i].score;
+                    bestMove = i;
+                }
+            }
+        } else {
+            let bestScore = 10000;
+            for (let i = 0; i < moves.length; i++) {
+                if (moves[i].score < bestScore) {
+                    bestScore = moves[i].score;
+                    bestMove = i;
+                }
+            }
+        }
+        return moves[bestMove];
+    }
+
+    function updateScoreboard() {
+        document.getElementById('scoreX').textContent = scores.X;
+        document.getElementById('scoreO').textContent = scores.O;
+        document.getElementById('scoreDraw').textContent = scores.draw;
+    }
+
+    function restartGame() {
+        board = ['', '', '', '', '', '', '', '', ''];
+        currentPlayer = 'X';
+        gameActive = true;
+        statusText.textContent = gameMode === 'ai' ? 'دورك (X)' : 'دور اللاعب X';
+        cells.forEach(cell => {
+            cell.textContent = '';
+            cell.className = 'cell';
+        });
+    }
+
+    function resetScores() {
+        scores = { X: 0, O: 0, draw: 0 };
+        updateScoreboard();
+    }
+
+    restartBtn.addEventListener('click', restartGame);
+    resetScoreBtn.addEventListener('click', () => {
+        resetScores();
+        restartGame();
+    });
+    const friendPanel=document.getElementById('friendPanel'),employeeSelect=document.getElementById('employeeSelect'),inviteList=document.getElementById('inviteList'),liveGamesList=document.getElementById('liveGamesList'),inviteButton=document.getElementById('inviteButton');
+    const playersLabel=document.createElement('div');playersLabel.style.cssText='font-size:.85rem;color:#cbd5e1;margin:-8px 0 12px;min-height:20px';document.getElementById('statusText').after(playersLabel);
+    const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function xoRpc(n,a={}){const {data,error}=await gameClient.rpc(n,a);if(error)throw error;return data}
+    async function initGameRoom(){
+      try{
+        if(!window.supabase||!window.KHALIFA_SUPABASE_URL||!window.KHALIFA_SUPABASE_ANON_KEY)throw Error('إعداد الاتصال السحابي غير مكتمل.');
+        if(!gameClient)gameClient=window.supabase.createClient(window.KHALIFA_SUPABASE_URL,window.KHALIFA_SUPABASE_ANON_KEY,{auth:{storageKey:'sb-bhziigtzxgusicauqqkn-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+        const {data:{session}}=await gameClient.auth.getSession();
+        if(!session){statusText.textContent='سجّل الدخول إلى حساب الموظف أولاً.';setTimeout(initGameRoom,3000);return;}
+        myEmployee=await xoRpc('xo_my_profile');
+        if(!gameRealtime)gameRealtime=gameClient.channel('khalifa-xo-room').on('postgres_changes',{event:'*',schema:'public',table:'xo_games'},()=>{void refreshGameRoom();if(currentRemoteGame)void openRemoteGame(currentRemoteGame.id)}).subscribe();
+        await refreshGameRoom();
+      }catch(e){console.error(e);statusText.textContent=e.message||'تعذر الاتصال بغرفة الألعاب.';setTimeout(initGameRoom,5000)}
+    }
+    async function refreshGameRoom(){
+      if(!myEmployee)return;
+      try{
+        const [people,invites,games]=await Promise.all([xoRpc('xo_list_employees'),xoRpc('xo_list_invites'),xoRpc('xo_list_games')]);
+        employeeSelect.innerHTML='<option value="">اختار الموظف</option>'+people.map(p=>'<option value="'+escHtml(p.id)+'">'+escHtml(p.name)+'</option>').join('');
+        inviteList.innerHTML=invites.length?invites.map(g=>'<div style="padding:8px;background:#1e293b;margin:5px 0;border-radius:8px">دعوة من '+escHtml(g.player_x_name)+' <button data-accept="'+g.id+'">قبول</button> <button data-reject="'+g.id+'">رفض</button></div>').join(''):'لا توجد دعوات واردة.';
+        liveGamesList.innerHTML=games.length?games.map(g=>'<div style="padding:8px;background:#1e293b;margin:5px 0;border-radius:8px">'+escHtml(g.player_x_name)+' × '+escHtml(g.player_o_name)+' <button data-watch="'+g.id+'">مشاهدة</button></div>').join(''):'لا توجد مباريات جارية.';
+      }catch(e){console.warn(e)}
+    }
+    async function openRemoteGame(id){
+      try{currentRemoteGame=await xoRpc('xo_get_game',{p_game_id:id});spectatorMode=myEmployee.id!==currentRemoteGame.player_x_id&&myEmployee.id!==currentRemoteGame.player_o_id;renderRemoteGame()}
+      catch(e){statusText.textContent=e.message||'تعذر فتح المباراة.'}
+    }
+    function renderRemoteGame(){
+      const g=currentRemoteGame,b=g.board||['','','','','','','','',''];board=b.slice();gameActive=g.status==='active';
+      cells.forEach((c,i)=>{c.textContent=b[i]||'';c.className='cell'+(b[i]?' taken '+b[i].toLowerCase():'')});
+      document.getElementById('labelX').textContent=g.player_x_name+' (X)';document.getElementById('labelO').textContent=g.player_o_name+' (O)';
+      playersLabel.textContent='اللاعبان: '+g.player_x_name+' و '+g.player_o_name+(spectatorMode?' · مشاهدة':'');
+      if(g.status==='invited')statusText.textContent='في انتظار قبول الدعوة من '+g.player_o_name;
+      else if(g.status==='finished')statusText.textContent='فاز '+(g.winner_name||'اللاعب');
+      else if(g.status==='draw')statusText.textContent='تعادل';
+      else if(g.status==='rejected')statusText.textContent='تم رفض الدعوة';
+      else statusText.textContent=spectatorMode?'مشاهدة مباشرة':g.current_turn===myEmployee.id?'دورك الآن':'دور '+(g.current_turn===g.player_x_id?g.player_x_name:g.player_o_name);
+      scores.X=g.status==='finished'&&g.winner_id===g.player_x_id?1:0;scores.O=g.status==='finished'&&g.winner_id===g.player_o_id?1:0;scores.draw=g.status==='draw'?1:0;updateScoreboard();
+    }
+    async function makeRemoteMove(i){
+      const g=currentRemoteGame;if(!g||spectatorMode||g.status!=='active'||g.current_turn!==myEmployee?.id||board[i])return;
+      try{await xoRpc('xo_make_move',{p_game_id:g.id,p_cell_index:i});await openRemoteGame(g.id);await refreshGameRoom()}
+      catch(e){statusText.textContent=e.message||'تعذر تسجيل الحركة.'}
+    }
+    inviteButton.addEventListener('click',async()=>{if(!employeeSelect.value){statusText.textContent='اختار موظف الأول.';return}try{await xoRpc('xo_create_invite',{p_opponent_id:employeeSelect.value});statusText.textContent='تم إرسال الدعوة.';await refreshGameRoom()}catch(e){statusText.textContent=e.message||'تعذر إرسال الدعوة.'}});
+    document.addEventListener('click',async e=>{const a=e.target.closest('[data-accept]'),r=e.target.closest('[data-reject]'),w=e.target.closest('[data-watch]');try{if(a){await xoRpc('xo_respond_invite',{p_game_id:a.dataset.accept,p_accept:true});await openRemoteGame(a.dataset.accept);await refreshGameRoom()}if(r){await xoRpc('xo_respond_invite',{p_game_id:r.dataset.reject,p_accept:false});await refreshGameRoom()}if(w){gameMode='pvp';modeBtns.forEach(b=>b.classList.toggle('active',b.dataset.mode==='pvp'));difficultyBox.classList.add('hidden');friendPanel.classList.remove('hidden');await openRemoteGame(w.dataset.watch)}}catch(err){statusText.textContent=err.message||'تعذر تنفيذ الطلب.'}});
+    window.addEventListener('storage',e=>{if(e.key==='sb-bhziigtzxgusicauqqkn-auth-token'&&!myEmployee)initGameRoom()});
+    window.addEventListener('focus',()=>{if(!myEmployee)initGameRoom()});
+    setInterval(()=>{if(myEmployee)refreshGameRoom()},6000);
+    initGameRoom();
+</script>
+</body>
+</html>
