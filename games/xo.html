@@ -565,7 +565,11 @@
         restartGame();
     });
     const friendPanel=document.getElementById('friendPanel'),employeeSelect=document.getElementById('employeeSelect'),inviteList=document.getElementById('inviteList'),liveGamesList=document.getElementById('liveGamesList'),inviteButton=document.getElementById('inviteButton');
-    const playersLabel=document.createElement('div');playersLabel.style.cssText='font-size:.85rem;color:#cbd5e1;margin:-8px 0 12px;min-height:20px';document.getElementById('statusText').after(playersLabel);
+    const playersLabel=document.createElement('div');playersLabel.style.cssText='font-size:.85rem;color:#cbd5e1;margin:-8px 0 8px;min-height:20px';document.getElementById('statusText').after(playersLabel);
+    const matchTimerLabel=document.createElement('div');matchTimerLabel.style.cssText='font-size:1rem;font-weight:900;color:#fbbf24;background:#0f172a;border:1px solid #475569;border-radius:12px;padding:9px 14px;margin:0 auto 12px;width:max-content;max-width:100%;font-variant-numeric:tabular-nums';matchTimerLabel.textContent='مدة المباراة: 00:00';
+    playersLabel.after(matchTimerLabel);
+    const exitMatchButton=document.createElement('button');exitMatchButton.type='button';exitMatchButton.textContent='إنهاء المباراة والخروج';exitMatchButton.className='control-btn';exitMatchButton.style.cssText='display:none;margin:0 auto 12px;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 16px;font-weight:800';
+    matchTimerLabel.after(exitMatchButton);
     const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     async function xoRpc(n,a={}){const {data,error}=await gameClient.rpc(n,a);if(error)throw error;return data}
     async function initGameRoom(){
@@ -601,13 +605,39 @@
       cells.forEach((c,i)=>{c.textContent=b[i]||'';c.className='cell'+(b[i]?' taken '+b[i].toLowerCase():'');c.style.pointerEvents=spectatorMode?'none':'';c.style.opacity=spectatorMode?'.88':'';});
       document.getElementById('labelX').textContent=g.player_x_name+' (X) · '+Number(g.player_x_wins||0)+' فوز';document.getElementById('labelO').textContent=g.player_o_name+' (O) · '+Number(g.player_o_wins||0)+' فوز';
       playersLabel.textContent='اللاعبان: '+g.player_x_name+' و '+g.player_o_name+(spectatorMode?' · مشاهدة':'');
+      exitMatchButton.style.display=(!spectatorMode&&g.status==='active')?'block':'none';
+      updateMatchTimer();
       if(g.status==='invited')statusText.textContent='في انتظار قبول الدعوة من '+g.player_o_name;
       else if(g.status==='finished')statusText.textContent='فاز '+(g.winner_name||'اللاعب');
       else if(g.status==='draw')statusText.textContent='تعادل';
       else if(g.status==='rejected')statusText.textContent='تم رفض الدعوة';
+      else if(g.status==='abandoned')statusText.textContent='انتهت المباراة تلقائيًا لأن أحد اللاعبين خرج.';
       else statusText.textContent=spectatorMode?'مشاهدة مباشرة':g.current_turn===myEmployee.id?'دورك الآن':'دور '+(g.current_turn===g.player_x_id?g.player_x_name:g.player_o_name);
       scores.X=g.status==='finished'&&g.winner_id===g.player_x_id?1:0;scores.O=g.status==='finished'&&g.winner_id===g.player_o_id?1:0;scores.draw=g.status==='draw'?1:0;updateScoreboard();
     }
+    function updateMatchTimer(){
+      const g=currentRemoteGame;
+      if(!g?.match_started_at){matchTimerLabel.textContent='مدة المباراة: 00:00';return;}
+      const start=Date.parse(g.match_started_at);
+      const end=g.match_ended_at?Date.parse(g.match_ended_at):Date.now();
+      const total=Math.max(0,Math.floor((end-start)/1000));
+      const mm=String(Math.floor(total/60)).padStart(2,'0');
+      const ss=String(total%60).padStart(2,'0');
+      matchTimerLabel.textContent='مدة المباراة: '+mm+':'+ss+(g.status==='abandoned'?' · متوقفة':'');
+    }
+    async function leaveCurrentMatch(){
+      const g=currentRemoteGame;
+      if(!g||spectatorMode||g.status!=='active')return;
+      try{await xoRpc('xo_leave_game',{p_game_id:g.id});await openRemoteGame(g.id);await refreshGameRoom()}
+      catch(e){statusText.textContent=e.message||'تعذر إنهاء المباراة.'}
+    }
+    exitMatchButton.addEventListener('click',leaveCurrentMatch);
+    window.addEventListener('pagehide',()=>{
+      const g=currentRemoteGame;
+      if(g&&myEmployee&&!spectatorMode&&g.status==='active'&&gameClient){
+        try{void gameClient.rpc('xo_leave_game',{p_game_id:g.id})}catch(_){}
+      }
+    });
     async function maybeContinueRound(){const g=currentRemoteGame;if(!g||!['finished','draw'].includes(g.status))return;if(g.status==='finished'){try{myEmployee=await xoRpc('xo_my_profile');updateEmployeeWinCount()}catch(e){console.warn('XO wins refresh:',e)}}if(g.next_game_id){await openRemoteGame(g.next_game_id);return;}if(spectatorMode||nextRoundRequests.has(g.id))return;nextRoundRequests.add(g.id);try{const next=await xoRpc('xo_next_round',{p_game_id:g.id});if(next)await openRemoteGame(next)}catch(e){console.warn('Next XO round:',e)}finally{nextRoundRequests.delete(g.id)}}
     async function makeRemoteMove(i){
       const g=currentRemoteGame;if(!g||spectatorMode||g.status!=='active'||g.current_turn!==myEmployee?.id||board[i])return;
@@ -619,6 +649,13 @@
     window.addEventListener('storage',e=>{if(e.key==='sb-bhziigtzxgusicauqqkn-auth-token'&&!myEmployee)initGameRoom()});
     window.addEventListener('focus',()=>{if(!myEmployee)initGameRoom();else void refreshGameRoom()});
     setInterval(()=>{if(myEmployee)refreshGameRoom()},6000);
+    setInterval(()=>{updateMatchTimer()},1000);
+    setInterval(async()=>{
+      const g=currentRemoteGame;
+      if(!g||spectatorMode||g.status!=='active'||!myEmployee)return;
+      try{const alive=await xoRpc('xo_ping_game',{p_game_id:g.id});if(!alive){await openRemoteGame(g.id);await refreshGameRoom()}}
+      catch(e){console.warn('XO presence heartbeat:',e)}
+    },10000);
     initGameRoom();
 </script>
 </body>
