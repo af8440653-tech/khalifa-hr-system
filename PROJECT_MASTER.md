@@ -216,3 +216,11 @@ Scope: make the actual background Push event reliably display the notification b
 - No employee credentials, attendance records, Hussein B1 page, or XO database/game rules were changed.
 
 - GitHub Actions validation passed for V1.6.4 before publication. Supabase migration `khalifa_razan_notification_expiry_24h` is applied; the active cron job `khalifa-expire-razan-notifications` runs every 30 minutes. Initial cleanup removed 378 expired Razan notifications; verification found zero expired Razan rows remaining. `send-web-push` Edge Function deployed as version 7 with `created_at` included in push payloads.
+
+
+## Release 2026-12-10 — V1.6.5 Sayed Gmail confirmation restart
+- Diagnosed Sayed's existing employee record and Google identity: the employee account remains active and the Gmail-link flow is pending confirmation. No duplicate account was created and no employee record, password, or attendance data was deleted.
+- Improved the Gmail confirmation screen to show the masked destination email returned by `finalize-employee-google-link`, focus the code field, and clearly state the 10-minute validity.
+- Updated the resend action to explicitly restart the pending confirmation by requesting a fresh code (`action: set_email`), clear the old entered code, show the masked destination, and focus the six-digit input. Only the newest code is valid.
+- Added Android-friendly one-time-code autocomplete, numeric input mode, LTR formatting, and a centered six-digit code field.
+- Scope: employee Gmail confirmation UI and cache version only. No changes to Hussein B1, employee roster, attendance, payroll, or other employee credentials.
