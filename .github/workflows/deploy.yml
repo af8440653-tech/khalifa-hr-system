@@ -30,6 +30,7 @@ jobs:
           node --check hussein/sw.js
           node --check hussein/update.js
           node -e "const fs=require('fs');const h=fs.readFileSync('employee.html','utf8');const s=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(0)?.[1];if(!s)throw new Error('employee portal script missing');new Function(s);"
+          node -e "const fs=require('fs');const h=fs.readFileSync('games/xo.html','utf8');const s=[...h.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1)?.[1];if(!s)throw new Error('XO game script missing');new Function(s);"
 
       - name: Verify required application files
         run: |
