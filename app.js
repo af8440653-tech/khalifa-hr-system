@@ -49,7 +49,7 @@ async function loadNotifications(){
 async function dashboard(){try{await loadNotifications();$('welcomeTitle').textContent='أهلاً بيك، '+profile.name;$('profileJob').textContent=profile.job_title||'موظف';
  if(manager()){const e=await rows(sb.from('employees').select('id').eq('active',true));$('statEmployees').textContent=e.length;document.querySelector('.manager-stats')?.classList.remove('hidden');document.querySelectorAll('.employee-only').forEach(x=>x.classList.add('hidden'));}else{document.querySelector('.manager-stats')?.classList.add('hidden');document.querySelectorAll('.employee-only').forEach(x=>x.classList.remove('hidden'));}
  }catch(e){fail(e)}}
-async function employeeOffice(){if(manager())return;try{
+async function employeeOffice(){if(manager())return;try{if('serviceWorker'in navigator)navigator.serviceWorker.ready.then(reg=>reg.active?.postMessage('CLEAN_EXPIRED_RAZAN_NOTIFICATIONS')).catch(()=>{});
  const [a,l,p,n]=await Promise.all([
   rows(sb.from('attendance').select('*').eq('employee_id',profile.id).order('work_date',{ascending:false}).limit(30)),
   rows(sb.from('loans').select('amount,reason,status,created_at,transaction_type').eq('employee_id',profile.id).order('created_at',{ascending:false}).limit(20)),
