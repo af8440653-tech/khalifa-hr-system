@@ -233,3 +233,69 @@ revoke all on function public.xo_make_move(uuid, integer) from public, anon;
 grant execute on function public.xo_my_profile() to authenticated;
 grant execute on function public.xo_create_invite(uuid) to authenticated;
 grant execute on function public.xo_make_move(uuid, integer) to authenticated;
+
+
+create or replace function public.xo_get_game(p_game_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+declare
+  v_employee_id uuid;
+  v_result jsonb;
+begin
+  if auth.uid() is null then
+    raise exception 'يجب تسجيل الدخول أولاً';
+  end if;
+
+  select id into v_employee_id
+  from public.employees
+  where user_id = auth.uid()
+    and role = 'employee'
+    and active = true
+  limit 1;
+
+  if v_employee_id is null then
+    raise exception 'حساب موظف نشط غير موجود';
+  end if;
+
+  select jsonb_build_object(
+    'id', g.id,
+    'player_x_id', g.player_x_id,
+    'player_o_id', g.player_o_id,
+    'player_x_name', x.name,
+    'player_o_name', o.name,
+    'player_x_wins', coalesce(sx.wins, 0),
+    'player_o_wins', coalesce(so.wins, 0),
+    'board', to_jsonb(g.board),
+    'current_turn', g.current_turn,
+    'status', g.status,
+    'winner_id', g.winner_id,
+    'winner_name', w.name,
+    'next_game_id', g.next_game_id
+  )
+  into v_result
+  from public.xo_games g
+  join public.employees x on x.id = g.player_x_id
+  join public.employees o on o.id = g.player_o_id
+  left join public.employees w on w.id = g.winner_id
+  left join public.xo_player_stats sx on sx.employee_id = g.player_x_id
+  left join public.xo_player_stats so on so.employee_id = g.player_o_id
+  where g.id = p_game_id
+    and (
+      g.status in ('active', 'finished', 'draw')
+      or g.player_x_id = v_employee_id
+      or g.player_o_id = v_employee_id
+    );
+
+  if v_result is null then
+    raise exception 'المباراة غير موجودة أو لا تملك صلاحية مشاهدتها';
+  end if;
+
+  return v_result;
+end;
+$function$;
+
+revoke all on function public.xo_get_game(uuid) from public, anon;
+grant execute on function public.xo_get_game(uuid) to authenticated;
