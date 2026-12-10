@@ -195,3 +195,13 @@ Scope: make the actual background Push event reliably display the notification b
 - Added invitation safeguards against inviting while already playing, and staged secure win accounting in `xo_player_stats`; the winning move increments exactly once in the same database transaction as the game result.
 - Automatic next-round continuation remains idempotent through `next_game_id`; database move authorization still rejects any non-player, including spectators.
 - Source-only staging: no version bump, no publication, and no Supabase migration application yet. Apply `20261210120000_khalifa_xo_persistent_wins_and_player_routing.sql` before releasing the updated page.
+
+
+## Release 2026-12-10 — V1.6.3 XO persistent wins, shared timer, and automatic exit
+- Applied Supabase migrations `khalifa_xo_persistent_wins_and_player_routing` and `khalifa_xo_shared_timer_and_auto_exit` to project `bhziigtzxgusicauqqkn`.
+- Persistent employee win totals are stored in `public.xo_player_stats`; the authenticated profile and both scoreboard player labels read the database totals. Winning move and counter increment commit atomically.
+- Added a server-timestamped shared match start time, carried through each automatic next round. Both players and spectators see the same elapsed match duration.
+- Added authenticated player heartbeats and an explicit leave RPC. A player leaving the game page sends a best-effort leave request; the other player's heartbeat detects a disconnected opponent after 60 seconds and closes the match. A manual `إنهاء المباراة والخروج` action closes it immediately. Spectators cannot ping, move, or close a match.
+- Added automatic stale-match cleanup when the live-games list is loaded. Closed matches are removed from the live spectator list.
+- The XO page's inline JavaScript is now validated in the GitHub Pages deployment workflow. No changes were made to employee attendance, employee login/Gmail, Hussein B1, or the employee V1 page.
+- Release cache/version updated to V1.6.3. Publish is gated by the `[publish]` commit marker; the next release commit will trigger the Pages deployment workflow.
