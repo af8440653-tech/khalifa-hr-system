@@ -205,3 +205,12 @@ Scope: make the actual background Push event reliably display the notification b
 - Added automatic stale-match cleanup when the live-games list is loaded. Closed matches are removed from the live spectator list.
 - The XO page's inline JavaScript is now validated in the GitHub Pages deployment workflow. No changes were made to employee attendance, employee login/Gmail, Hussein B1, or the employee V1 page.
 - Release cache/version updated to V1.6.3. Publish is gated by the `[publish]` commit marker; the next release commit will trigger the Pages deployment workflow.
+
+
+## Release 2026-12-10 — V1.6.4 Razan notification expiry and game launcher
+- Employee-facing device notifications use the Khalifa company logo as icon, badge, and image; push payloads include the database creation timestamp so stale Razan notifications can be recognized.
+- Razan scheduled notifications (titles beginning `رزان:` and `رسالة تحفيزية من رزان`) are removed from the employee notification history after 24 hours. A Supabase cron job runs every 30 minutes and deletes only those Razan notification rows older than 24 hours; other management/request notifications are not affected.
+- The service worker closes expired Razan notifications when it activates, receives a push, or receives the cleanup message from the employee office. Exact-time removal while Android/browser is fully asleep is not guaranteed by the platform.
+- The final attendance panel in `مكتبي` now shows only today's attendance row; historical attendance records remain available in the employee attendance sheet and database.
+- The employee game room now opens with a dedicated XO launch button and a disabled `انتظر لعبة ليدو` placeholder. XO opens the existing game page; Ludo is visual-only and has no game implementation yet.
+- No employee credentials, attendance records, Hussein B1 page, or XO database/game rules were changed.
