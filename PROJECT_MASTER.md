@@ -224,3 +224,5 @@ Scope: make the actual background Push event reliably display the notification b
 - Updated the resend action to explicitly restart the pending confirmation by requesting a fresh code (`action: set_email`), clear the old entered code, show the masked destination, and focus the six-digit input. Only the newest code is valid.
 - Added Android-friendly one-time-code autocomplete, numeric input mode, LTR formatting, and a centered six-digit code field.
 - Scope: employee Gmail confirmation UI and cache version only. No changes to Hussein B1, employee roster, attendance, payroll, or other employee credentials.
+
+- V1.6.5 application JavaScript validation is expected to run in GitHub Actions; publication is explicitly triggered by the release commit tagged `[publish]`.
