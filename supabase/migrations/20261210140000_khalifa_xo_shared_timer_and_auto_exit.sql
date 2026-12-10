@@ -211,7 +211,7 @@ begin
   left join public.xo_player_stats sx on sx.employee_id=g.player_x_id
   left join public.xo_player_stats so on so.employee_id=g.player_o_id
   where g.id=p_game_id
-    and (g.status in ('active','finished','draw') or g.player_x_id=v_employee_id or g.player_o_id=v_employee_id);
+    and (g.status in ('active','finished','draw','abandoned') or g.player_x_id=v_employee_id or g.player_o_id=v_employee_id);
 
   if v_result is null then
     raise exception 'المباراة غير موجودة أو لا تملك صلاحية مشاهدتها';
