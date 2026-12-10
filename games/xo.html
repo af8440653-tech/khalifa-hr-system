@@ -599,7 +599,7 @@
     function renderRemoteGame(){
       const g=currentRemoteGame,b=g.board||['','','','','','','','',''];board=b.slice();gameActive=g.status==='active';
       cells.forEach((c,i)=>{c.textContent=b[i]||'';c.className='cell'+(b[i]?' taken '+b[i].toLowerCase():'');c.style.pointerEvents=spectatorMode?'none':'';c.style.opacity=spectatorMode?'.88':'';});
-      document.getElementById('labelX').textContent=g.player_x_name+' (X)';document.getElementById('labelO').textContent=g.player_o_name+' (O)';
+      document.getElementById('labelX').textContent=g.player_x_name+' (X) · '+Number(g.player_x_wins||0)+' فوز';document.getElementById('labelO').textContent=g.player_o_name+' (O) · '+Number(g.player_o_wins||0)+' فوز';
       playersLabel.textContent='اللاعبان: '+g.player_x_name+' و '+g.player_o_name+(spectatorMode?' · مشاهدة':'');
       if(g.status==='invited')statusText.textContent='في انتظار قبول الدعوة من '+g.player_o_name;
       else if(g.status==='finished')statusText.textContent='فاز '+(g.winner_name||'اللاعب');
