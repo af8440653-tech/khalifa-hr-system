@@ -185,3 +185,13 @@ Scope: make the actual background Push event reliably display the notification b
 - Actual device delivery still depends on each employee/Hussein having granted notification permission and an active Push subscription. A real-device notification test is required after deployment.
 
 - Update prompt behavior hardening: the updater now checks/registers the service worker on page open and shows the existing update button when a new worker is waiting. The new worker no longer skips the user confirmation automatically; pressing the button activates it and reloads the app.
+
+
+## Staged change — XO persistent wins and player/spectator routing (2026-12-10)
+- Reviewed `games/xo.html` and the applied XO database functions/migrations. Existing round continuation was present, but the page only showed a per-round local score and did not persist each employee's wins.
+- Updated the game page to show each employee's saved win total and refresh it after a completed win.
+- The live-games list now contains only matches available for third-party spectators. A player is routed directly into their own active match and is not shown a watch button for that match.
+- Realtime/polling refresh now switches the inviter into the newly accepted match even if another spectator view was previously open. Accepting the invite opens the shared game immediately for the invited employee.
+- Added invitation safeguards against inviting while already playing, and staged secure win accounting in `xo_player_stats`; the winning move increments exactly once in the same database transaction as the game result.
+- Automatic next-round continuation remains idempotent through `next_game_id`; database move authorization still rejects any non-player, including spectators.
+- Source-only staging: no version bump, no publication, and no Supabase migration application yet. Apply `20261210120000_khalifa_xo_persistent_wins_and_player_routing.sql` before releasing the updated page.
