@@ -214,3 +214,5 @@ Scope: make the actual background Push event reliably display the notification b
 - The final attendance panel in `مكتبي` now shows only today's attendance row; historical attendance records remain available in the employee attendance sheet and database.
 - The employee game room now opens with a dedicated XO launch button and a disabled `انتظر لعبة ليدو` placeholder. XO opens the existing game page; Ludo is visual-only and has no game implementation yet.
 - No employee credentials, attendance records, Hussein B1 page, or XO database/game rules were changed.
+
+- GitHub Actions validation passed for V1.6.4 before publication. Supabase migration `khalifa_razan_notification_expiry_24h` is applied; the active cron job `khalifa-expire-razan-notifications` runs every 30 minutes. Initial cleanup removed 378 expired Razan notifications; verification found zero expired Razan rows remaining. `send-web-push` Edge Function deployed as version 7 with `created_at` included in push payloads.
