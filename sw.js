@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.6.3-xo-match-timer';
+const BUILD='V1.6.4-razan-expiry-games-launcher';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -11,14 +11,23 @@ self.addEventListener('install',event=>{
   // Keep the new worker waiting until the user confirms the in-app update.
  })());
 });
+async function closeExpiredRazanNotifications(){
+ const cutoff=Date.now()-86400000;
+ const notices=await self.registration.getNotifications();
+ for(const notice of notices){
+  const isRazan=(notice.title||'').startsWith('رزان:')||(notice.title||'')==='رسالة تحفيزية من رزان';
+  if(isRazan&&Number(notice.timestamp||0)>0&&notice.timestamp<cutoff)notice.close();
+ }
+}
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
+  await closeExpiredRazanNotifications();
   const keys=await caches.keys();
   await Promise.all(keys.filter(key=>key.startsWith('khalifa-shell-')&&key!==CACHE).map(key=>caches.delete(key)));
   await self.clients.claim();
  })());
 });
-self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});
+self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();if(event.data==='CLEAN_EXPIRED_RAZAN_NOTIFICATIONS')event.waitUntil(closeExpiredRazanNotifications())});
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
@@ -81,11 +90,16 @@ self.addEventListener('push',event=>{
  const body=typeof message==='string'?message:String(message??fallback.body);
  const url=String(payload.url||fallback.url);
  const tag=String(payload.tag||'khalifa-notice');
- event.waitUntil(self.registration.showNotification(title,{
-  body,icon:'./khalifa-logo.jpg',badge:'./khalifa-logo.jpg',
-  dir:'rtl',lang:'ar',visibility:'public',renotify:false,
-  data:{url},tag
- }));
+ event.waitUntil((async()=>{
+  await closeExpiredRazanNotifications();
+  const logo=new URL('khalifa-logo.jpg',self.registration.scope).href;
+  await self.registration.showNotification(title,{
+   body,icon:logo,badge:logo,image:logo,
+   timestamp:Date.parse(payload.created_at)||Date.now(),
+   dir:'rtl',lang:'ar',visibility:'public',renotify:false,
+   data:{url,createdAt:payload.created_at||null},tag
+  });
+ })());
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
