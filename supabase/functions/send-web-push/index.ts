@@ -110,6 +110,7 @@ Deno.serve(async (req: Request) => {
     const payload = JSON.stringify({
       title: notification.title || "إشعار من شركة الخليفة",
       body: notification.body || "لديك تحديث جديد من الإدارة",
+      created_at: notification.created_at || new Date().toISOString(),
       url: targetUrl,
       tag: "khalifa-" + notification.id,
     });
