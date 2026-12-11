@@ -552,3 +552,23 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
  #employeeOffice #employeeOfficeAttendanceAction,#employeeOffice #employeeOfficeCheckoutAction{padding-inline:40px 6px!important;font-size:11px!important}
  #employeeOffice #employeeOfficeAttendanceAction::before,#employeeOffice #employeeOfficeCheckoutAction::before{left:9px!important;width:24px!important;height:24px!important}
 }
+
+
+/* V1.7.6: keep fingerprint in a dedicated left-side lane; RTL-safe spacing. */
+#employeeOffice #employeeOfficeAttendanceAction,
+#employeeOffice #employeeOfficeCheckoutAction{
+ box-sizing:border-box!important;padding-left:56px!important;padding-right:14px!important;
+ text-align:center!important;justify-content:center!important;
+}
+#employeeOffice #employeeOfficeAttendanceAction::before,
+#employeeOffice #employeeOfficeCheckoutAction::before{
+ left:14px!important;right:auto!important;width:25px!important;height:25px!important;
+}
+@media(max-width:700px){
+ #employeeOffice #employeeOfficeAttendanceAction,#employeeOffice #employeeOfficeCheckoutAction{
+  padding-left:48px!important;padding-right:8px!important;font-size:11px!important;
+ }
+ #employeeOffice #employeeOfficeAttendanceAction::before,#employeeOffice #employeeOfficeCheckoutAction::before{
+  left:10px!important;width:23px!important;height:23px!important;
+ }
+}
