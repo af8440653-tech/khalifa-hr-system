@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.6.6-sayed-gmail-relink';
+const BUILD='V1.6.7-hussein-staff-cleanup';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -44,7 +44,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','V1.6.6');
+    freshUrl.searchParams.set('refresh','V1.6.7');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
