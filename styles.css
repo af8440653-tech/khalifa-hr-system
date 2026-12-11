@@ -434,3 +434,87 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
  #employees .employee-link-state{font-size:12px}
  #employees .add-employee-card{grid-column:1;height:72px;min-height:72px}
 }
+
+
+/* V1.7.4 — employee portal blue / white / gold identity; layout and behavior untouched */
+.app:has(.nav.employee-only.active){
+  --navy:#082b60;--navy2:#104b8d;--gold:#e6b94f;--gold2:#ffe6a0;
+  --ink:#102d59;--muted:#657d9e;--line:#d9e6f7;--paper:#f1f6ff;
+  background:linear-gradient(135deg,#f7faff 0%,#eaf2ff 55%,#f8fbff 100%);
+}
+.app:has(.nav.employee-only.active) .sidebar{
+  background:linear-gradient(180deg,#0a3975 0%,#061e45 100%);
+  box-shadow:8px 0 30px #082b6018;
+}
+.app:has(.nav.employee-only.active) .nav span{color:#f0c75f}
+.app:has(.nav.employee-only.active) .nav:hover,
+.app:has(.nav.employee-only.active) .nav.active{background:linear-gradient(100deg,#174f91,#103765);color:#fff}
+.app:has(.nav.employee-only.active) .nav.active{box-shadow:inset -3px 0 #f0c75f}
+.app:has(.nav.employee-only.active) .main{background:transparent}
+.app:has(.nav.employee-only.active) .topbar{border-bottom-color:#d9e6f7}
+.app:has(.nav.employee-only.active) .date-chip,
+.app:has(.nav.employee-only.active) .panel,
+.app:has(.nav.employee-only.active) .stat,
+.app:has(.nav.employee-only.active) .employee-office-greeting,
+.app:has(.nav.employee-only.active) .employee-office-shortcuts button{
+  border-color:#dce8f8;box-shadow:0 7px 22px #0c39700d;
+}
+.app:has(.nav.employee-only.active) .hero,
+.app:has(.nav.employee-only.active) .attendance-hero,
+.app:has(.nav.employee-only.active) .employee-office-hero{
+  background:radial-gradient(circle at 12% 110%,#2469b5 0,transparent 42%),linear-gradient(112deg,#082b60 0%,#14549a 72%,#1b6bb2 100%);
+  border:1px solid #e6bd5a66;
+}
+.app:has(.nav.employee-only.active) .employee-office-eyebrow,
+.app:has(.nav.employee-only.active) .eyebrow{color:#ffe19a}
+.app:has(.nav.employee-only.active) .employee-office-shortcuts button>span,
+.app:has(.nav.employee-only.active) .quick>span{
+  background:#eaf2ff;color:#14549a;border:1px solid #d7e6fb;
+}
+.app:has(.nav.employee-only.active) .btn.gold,
+.app:has(.nav.employee-only.active) .gold{
+  background:linear-gradient(135deg,#145da8 0%,#07336f 100%);
+  color:#fff;border:1px solid #e7c15f;
+  box-shadow:0 5px 14px #0b39772b,inset 0 1px #ffffff55;
+}
+.app:has(.nav.employee-only.active) .btn.pale{
+  background:linear-gradient(135deg,#fff 0%,#eaf2ff 100%);
+  color:#123b70;border:1px solid #cbdcf2;
+}
+.app:has(.nav.employee-only.active) .employee-office-avatar{
+  background:linear-gradient(145deg,#145da8,#082b60);color:#ffe6a0;
+}
+.app:has(.nav.employee-only.active) .employee-office-main-attendance,
+.app:has(.nav.employee-only.active) .employee-office-checkout{
+  position:relative;overflow:hidden;isolation:isolate;
+  min-height:48px;border-radius:13px;font-weight:900;
+  padding-inline-start:48px;
+  box-shadow:0 7px 16px #092d602b,inset 0 1px #ffffff70;
+  transition:filter .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.app:has(.nav.employee-only.active) .employee-office-main-attendance{
+  color:#fff;background:linear-gradient(135deg,#17b95c 0%,#07833b 100%);
+  border:1px solid #8ce5ad;
+}
+.app:has(.nav.employee-only.active) .employee-office-checkout{
+  color:#fff;background:linear-gradient(135deg,#ff5260 0%,#c90d2b 100%);
+  border:1px solid #ffb0b7;
+}
+.app:has(.nav.employee-only.active) .employee-office-main-attendance::before,
+.app:has(.nav.employee-only.active) .employee-office-checkout::before{
+  content:"";position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:25px;height:25px;opacity:.98;pointer-events:none;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M16 3.5c-6.1 0-11 4.9-11 11M16 7c-4.2 0-7.5 3.3-7.5 7.5M16 10.5c-2.3 0-4 1.8-4 4 0 5.4-1.1 9.3-3.1 12M16 14c-.4 0-.7.3-.7.7 0 5.2-.7 9.2-2.4 13M19.8 5.1c4.9 1.6 8.2 6.1 8.2 11.4 0 4.2-.7 7.8-2 10.9M22.6 9.2c2 2 3.1 4.6 3.1 7.4 0 3.2-.5 6.1-1.4 8.8M19.7 13.3c.6.9.9 2 .9 3.2 0 3.8-.3 7.2-1.1 10.1'/%3E%3C/svg%3E");
+}
+.app:has(.nav.employee-only.active) .employee-office-main-attendance:hover,
+.app:has(.nav.employee-only.active) .employee-office-checkout:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.app:has(.nav.employee-only.active) .employee-office-main-attendance:disabled,
+.app:has(.nav.employee-only.active) .employee-office-checkout:disabled{filter:saturate(.55);opacity:.72;box-shadow:none}
+.app:has(.nav.employee-only.active) .employee-office-hint{color:#e2edff}
+@media(max-width:700px){
+ .app:has(.nav.employee-only.active) .employee-office-main-attendance,
+ .app:has(.nav.employee-only.active) .employee-office-checkout{padding-inline:38px 6px;font-size:11px}
+ .app:has(.nav.employee-only.active) .employee-office-main-attendance::before,
+ .app:has(.nav.employee-only.active) .employee-office-checkout::before{left:8px;width:22px;height:22px}
+}
