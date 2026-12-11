@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.7.0-hussein-blue-team-cards';
+const BUILD='V1.7.1-hussein-gmail-link-status';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -44,7 +44,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','V1.7.0');
+    freshUrl.searchParams.set('refresh','V1.7.1');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
