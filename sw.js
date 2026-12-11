@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.7.9-employee-heading-only';
+const BUILD='V1.8.0-employee-role-label';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
