@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.7.6-employee-fingerprint-spacing';
+const BUILD='V1.7.7-employee-home-icon';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -58,6 +58,7 @@ self.addEventListener('fetch',event=>{
     else if(path.endsWith('/games/xo.html'))key='./games/xo.html';
     else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
     else if(path.endsWith('/manifest.webmanifest'))key='./manifest.webmanifest';
+    else if(path.endsWith('/employee-manifest.webmanifest'))key='./employee-manifest.webmanifest';
     if(key)cache.put(key,response.clone()).catch(()=>{});
    }
    return response;
