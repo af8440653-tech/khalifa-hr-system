@@ -572,9 +572,3 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
   left:10px!important;width:23px!important;height:23px!important;
  }
 }
-
-
-/* V1.7.8 employee-only cleanup: remove the personal-office banner copy and photo-upload panel. */
-#employeeOffice .employee-office-profile{display:none!important}
-#employeeOffice .employee-office-greeting{margin-top:0}
-#employeeOffice .employee-office-hero{margin-top:0}
