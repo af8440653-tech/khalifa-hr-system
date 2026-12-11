@@ -518,3 +518,37 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
  .app:has(.nav.employee-only.active) .employee-office-main-attendance::before,
  .app:has(.nav.employee-only.active) .employee-office-checkout::before{left:8px;width:22px;height:22px}
 }
+
+/* V1.7.5 FIX: target the actual employee-office buttons directly; visual-only. */
+
+#employeeOffice #employeeOfficeAttendanceAction,
+#employeeOffice #employeeOfficeCheckoutAction{
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;isolation:isolate!important;min-height:52px!important;
+ padding-inline:48px 14px!important;border-radius:14px!important;
+ color:#fff!important;font-weight:900!important;letter-spacing:.1px;
+ box-shadow:0 6px 16px #071b3433,inset 0 1px 0 #ffffff70!important;
+ text-shadow:0 1px 2px #0003;
+}
+#employeeOffice #employeeOfficeAttendanceAction{
+ background:linear-gradient(135deg,#20c968 0%,#07833d 100%)!important;
+ border:2px solid #9af0b8!important;
+}
+#employeeOffice #employeeOfficeCheckoutAction{
+ background:linear-gradient(135deg,#ff5966 0%,#c9002d 100%)!important;
+ border:2px solid #ffc0c5!important;
+}
+#employeeOffice #employeeOfficeAttendanceAction::before,
+#employeeOffice #employeeOfficeCheckoutAction::before{
+ content:""!important;position:absolute!important;left:13px!important;top:50%!important;transform:translateY(-50%)!important;
+ display:block!important;width:27px!important;height:27px!important;opacity:1!important;pointer-events:none!important;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M16 3.5c-6.1 0-11 4.9-11 11M16 7c-4.2 0-7.5 3.3-7.5 7.5M16 10.5c-2.3 0-4 1.8-4 4 0 5.4-1.1 9.3-3.1 12M16 14c-.4 0-.7.3-.7.7 0 5.2-.7 9.2-2.4 13M19.8 5.1c4.9 1.6 8.2 6.1 8.2 11.4 0 4.2-.7 7.8-2 10.9M22.6 9.2c2 2 3.1 4.6 3.1 7.4 0 3.2-.5 6.1-1.4 8.8M19.7 13.3c.6.9.9 2 .9 3.2 0 3.8-.3 7.2-1.1 10.1'/%3E%3C/svg%3E")!important;
+}
+#employeeOffice #employeeOfficeAttendanceAction:hover,
+#employeeOffice #employeeOfficeCheckoutAction:hover{filter:brightness(1.07)!important;transform:translateY(-1px)}
+#employeeOffice #employeeOfficeAttendanceAction:disabled,
+#employeeOffice #employeeOfficeCheckoutAction:disabled{opacity:.75!important;filter:saturate(.7)!important}
+@media(max-width:700px){
+ #employeeOffice #employeeOfficeAttendanceAction,#employeeOffice #employeeOfficeCheckoutAction{padding-inline:40px 6px!important;font-size:11px!important}
+ #employeeOffice #employeeOfficeAttendanceAction::before,#employeeOffice #employeeOfficeCheckoutAction::before{left:9px!important;width:24px!important;height:24px!important}
+}
