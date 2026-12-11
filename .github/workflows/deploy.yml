@@ -11,8 +11,9 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  # Give each publish attempt its own group so an orphaned queued run cannot block releases.
+  group: pages-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   validate:
