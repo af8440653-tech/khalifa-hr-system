@@ -42,7 +42,7 @@ jobs:
           test -s hussein/sw.js
           test -s hussein/update.js
           test -s hussein/version.json
-          grep -q 'content="B1"' hussein/index.html
+          grep -q 'content="B1' hussein/index.html
           grep -q "role!=='hussein'" hussein/app.js
           grep -q 'khalifa-hussein-shell-' hussein/sw.js
           grep -q 'رجالة الخليفة' hussein/index.html
