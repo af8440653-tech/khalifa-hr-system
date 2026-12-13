@@ -93,7 +93,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-          name: github-pages-${{ github.run_id }}
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.run_attempt }}
 
       - name: Deploy to GitHub Pages
         id: deployment
