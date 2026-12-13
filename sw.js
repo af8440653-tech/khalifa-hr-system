@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.9.1-ludo-voice-final';
+const BUILD='V1.9.2-game-frame-stable';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -59,8 +59,8 @@ self.addEventListener('fetch',event=>{
    else if(path.endsWith('/games/ludo.html'))key='./games/ludo.html';
    else if(path.endsWith('/games/ludo-notifications.js'))key='./games/ludo-notifications.js';
     else if(path.endsWith('/games/ludo.html'))key='./games/ludo.html';
-    else if(path.endsWith('/games/ludo-notifications.js'))key='./games/ludo-notifications.js';
-    else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
+   else if(path.endsWith('/games/ludo-notifications.js'))key='./games/ludo-notifications.js';
+   else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
     else if(path.endsWith('/manifest.webmanifest'))key='./manifest.webmanifest';
     else if(path.endsWith('/employee-manifest.webmanifest'))key='./employee-manifest.webmanifest';
     if(key)cache.put(key,response.clone()).catch(()=>{});
@@ -70,7 +70,10 @@ self.addEventListener('fetch',event=>{
    const cache=await caches.open(CACHE);
    if(isVersion||isUpdater)return Response.error();
    let key=null;
-   if(req.mode==='navigate')key=path.endsWith('/employee.html')?'./employee.html':'./index.html';
+   if(req.mode==='navigate'&&path.endsWith('/employee.html'))key='./employee.html';
+   else if(req.mode==='navigate'&&path.endsWith('/games/xo.html'))key='./games/xo.html';
+   else if(req.mode==='navigate'&&path.endsWith('/games/ludo.html'))key='./games/ludo.html';
+   else if(req.mode==='navigate'&&(path.endsWith('/index.html')||path.endsWith('/')))key='./index.html';
    else if(path.endsWith('/styles.css'))key='./styles.css';
    else if(path.endsWith('/app.js'))key='./app.js';
     else if(path.endsWith('/games/xo.html'))key='./games/xo.html';
