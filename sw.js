@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.10.3-game-session-guard';
+const BUILD='V1.10.4-game-session-guard';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -8,7 +8,7 @@ self.addEventListener('install',event=>{
   await Promise.all(CORE.map(async path=>{
    try{const url=new URL(path,self.registration.scope);url.searchParams.set('v',BUILD);const res=await fetch(new Request(url.href,{cache:'reload'}));if(res.ok)await cache.put(path,res)}catch(e){console.warn('Precache skipped:',path,e)}
   }));
-  // Keep the new worker waiting until the user confirms the in-app update.
+  await self.skipWaiting();
  })());
 });
 async function closeExpiredRazanNotifications(){
@@ -44,7 +44,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','V1.10.3');
+    freshUrl.searchParams.set('refresh','V1.10.4');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
