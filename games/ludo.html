@@ -83,7 +83,7 @@ const $=id=>document.getElementById(id), colors=['red','green','yellow','blue'],
 const track=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const starts=[0,13,26,39], lanes=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]],safe=[0,8,13,21,26,34,39,47];
 const pipMap={1:[5],2:[3,7],3:[3,5,7],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
-let sb=null,me=null,employees=[],mode='ai',players=[],turn=0,diceValue=1,sixes=0,phase='IDLE',cellMap={},onlineGame=null,revision=0,gameChannel=null,inviteChannel=null,signalChannel=null,voiceStream=null,peers=new Map(),musicOn=true,sfxOn=true,audioCtx=null,applyingRemote=false;
+let sb=null,me=null,employees=[],mode='ai',players=[],turn=0,diceValue=1,sixes=0,phase='IDLE',cellMap={},onlineGame=null,revision=0,gameChannel=null,inviteChannel=null,signalChannel=null,voiceStream=null,peers=new Map(),pendingIce=new Map(),musicOn=true,sfxOn=true,audioCtx=null,applyingRemote=false;
 const supabaseReady=!!(window.KHALIFA_SUPABASE_URL&&window.KHALIFA_SUPABASE_ANON_KEY&&window.supabase);
 if(supabaseReady)sb=window.supabase.createClient(window.KHALIFA_SUPABASE_URL,window.KHALIFA_SUPABASE_ANON_KEY,{auth:{storageKey:'sb-bhziigtzxgusicauqqkn-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
 function status(t){$('lobby-status').textContent=t||''}
@@ -138,7 +138,7 @@ async function move(pi,ti){
  if(start<0){p.tokens[ti]=0;soundStep();render();await wait(260)}
  else for(let n=1;n<=rollValue;n++){p.tokens[ti]=start+n;soundStep();render();const el=$('tok-'+pi+'-'+ti);if(el)el.classList.add('hopping');await wait(145)}
  const end=p.tokens[ti];let bonus=rollValue===6;
- if(end===56){tone(780,.2);bonus=true;setTurnText('🎯 '+p.label+' وصل بقطعة للنهاية!');if(p.tokens.every(x=>x===56)){phase='GAME_OVER';await persist('finished');$('win-title').textContent='مبروك '+p.label+'!';$('win-sub').textContent='أنهى جميع قطعه وفاز بالمباراة.';$('win-modal').style.display='flex';return}}
+ if(end===56){tone(780,.2);bonus=true;setTurnText('🎯 '+p.label+' وصل بقطعة للنهاية!');const teamWon=!!(onlineGame&&onlineGame.team_mode)&&players.filter(x=>x.team===p.team).every(x=>x.tokens.every(v=>v===56));if((p.tokens.every(x=>x===56)&&!onlineGame?.team_mode)||teamWon){phase='GAME_OVER';await persist('finished');$('win-title').textContent=onlineGame?.team_mode?'مبروك الفريق '+(p.team===0?'الأول':'الثاني')+'!':'مبروك '+p.label+'!';$('win-sub').textContent=onlineGame?.team_mode?'الفريق أنهى جميع قطعه وفاز بالمباراة.':'أنهى جميع قطعه وفاز بالمباراة.';$('win-modal').style.display='flex';return}}
  else if(end>=0&&end<=50){const g=(starts[colors.indexOf(p.color)]+end)%52;if(!safe.includes(g))players.forEach((o,oi)=>{if(oi!==pi)o.tokens.forEach((v,j)=>{if(v>=0&&v<=50&&(starts[colors.indexOf(o.color)]+v)%52===g){o.tokens[j]=-1;bonus=true;tone(160,.18)}})})}
  if(!bonus)turn=(turn+1)%players.length;phase='WAIT_ROLL';showDice(diceValue,false);render();await persist();prepare();
 }
@@ -245,9 +245,9 @@ async function sendSignal(to,type,payload){const {error}=await sb.from('ludo_sig
 async function handleSignal(s){
  if(!onlineGame||s.game_id!==onlineGame.id)return;const pc=await makePeer(s.from_employee_id);
  try{
-  if(s.signal_type==='offer'){if(pc.signalingState!=='stable')await pc.setLocalDescription({type:'rollback'});await pc.setRemoteDescription(s.payload);if(voiceStream)voiceStream.getTracks().forEach(t=>{if(!pc.getSenders().some(x=>x.track===t))pc.addTrack(t,voiceStream)});const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await sendSignal(s.from_employee_id,'answer',pc.localDescription.toJSON())}
-  else if(s.signal_type==='answer'){if(pc.signalingState==='have-local-offer')await pc.setRemoteDescription(s.payload)}
-  else if(s.signal_type==='ice'){try{await pc.addIceCandidate(s.payload)}catch(e){console.warn(e)}}
+  if(s.signal_type==='offer'){if(pc.signalingState!=='stable')await pc.setLocalDescription({type:'rollback'});await pc.setRemoteDescription(s.payload);const q=pendingIce.get(s.from_employee_id)||[];for(const candidate of q)await pc.addIceCandidate(candidate).catch(()=>{});pendingIce.delete(s.from_employee_id);if(voiceStream)voiceStream.getTracks().forEach(t=>{if(!pc.getSenders().some(x=>x.track===t))pc.addTrack(t,voiceStream)});const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await sendSignal(s.from_employee_id,'answer',pc.localDescription.toJSON())}
+  else if(s.signal_type==='answer'){if(pc.signalingState==='have-local-offer')await pc.setRemoteDescription(s.payload);const q=pendingIce.get(s.from_employee_id)||[];for(const candidate of q)await pc.addIceCandidate(candidate).catch(()=>{});pendingIce.delete(s.from_employee_id)}
+  else if(s.signal_type==='ice'){if(pc.remoteDescription)await pc.addIceCandidate(s.payload).catch(e=>console.warn(e));else{const q=pendingIce.get(s.from_employee_id)||[];q.push(s.payload);pendingIce.set(s.from_employee_id,q)}}
   else if(s.signal_type==='hangup'){pc.close();peers.delete(s.from_employee_id)}
  }catch(e){console.warn('WebRTC signaling',e)}
  await sb.from('ludo_signals').delete().eq('id',s.id);
@@ -260,7 +260,7 @@ async function startVoice(){
   $('voice-btn').textContent='إيقاف الميكروفون';$('voice-status').textContent='الميكروفون يعمل. اسمح للمتصفح بتشغيل الصوت عند الطلب.';
   if(!signalChannel){signalChannel=sb.channel('ludo-voice-signals-'+onlineGame.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'ludo_signals',filter:'to_employee_id=eq.'+me.id},p=>handleSignal(p.new));await new Promise(resolve=>signalChannel.subscribe(s=>{if(s==='SUBSCRIBED')resolve();if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')resolve()}));}
   const {data:queued}=await sb.from('ludo_signals').select('*').eq('game_id',onlineGame.id).eq('to_employee_id',me.id).order('created_at');for(const sig of queued||[])await handleSignal(sig);
-  for(const p of players){if(p.employeeId===me.id)continue;const pc=await makePeer(p.employeeId);if(pc.signalingState==='stable'){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await sendSignal(p.employeeId,'offer',pc.localDescription.toJSON())}}
+  for(const p of players){if(p.employeeId===me.id)continue;const pc=await makePeer(p.employeeId);voiceStream.getTracks().forEach(t=>{if(!pc.getSenders().some(x=>x.track===t))pc.addTrack(t,voiceStream)});if(pc.signalingState==='stable'){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await sendSignal(p.employeeId,'offer',pc.localDescription.toJSON())}}
  }catch(e){$('voice-status').textContent='تعذر تشغيل الميكروفون: '+e.message}
 }
 function stopVoice(){if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null;peers.forEach(p=>p.close());peers.clear();$('remote-audio').innerHTML='';$('voice-btn').textContent='تشغيل الصوت';if(signalChannel&&sb){sb.removeChannel(signalChannel);signalChannel=null}}
