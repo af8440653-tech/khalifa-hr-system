@@ -3,7 +3,7 @@ const meta=document.querySelector('meta[name="app-version"]');
 const current=meta?.content||'0';
 const VERSION_KEY='khalifa-installed-version';
 const frame=()=>document.getElementById('gameRoomIframe');
-const gameOpen=()=>{const f=frame(),w=document.getElementById('gameRoomFrame');if(!f||!w||w.classList.contains('hidden'))return false;const s=f.getAttribute('src')||'';return !!s&&s!=='about:blank'};
+const gameOpen=()=>{let activeAt=0;try{activeAt=Number(sessionStorage.getItem('khalifa-game-active')||0)}catch{}if(activeAt&&Date.now()-activeAt<2*60*60*1000)return true;const f=frame(),w=document.getElementById('gameRoomFrame');if(!f||!w||w.classList.contains('hidden'))return false;const s=f.getAttribute('src')||'';return !!s&&s!=='about:blank'};
 let latest='',checking=false,updating=false,prompt=null,registrationPromise=null;
 const log=(...a)=>console.info('[Khalifa updater]',...a);
 function knownVersion(){try{return localStorage.getItem(VERSION_KEY)||current}catch{return current}}
