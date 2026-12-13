@@ -575,7 +575,7 @@
     async function initGameRoom(){
       try{
         if(!window.supabase||!window.KHALIFA_SUPABASE_URL||!window.KHALIFA_SUPABASE_ANON_KEY)throw Error('إعداد الاتصال السحابي غير مكتمل.');
-        if(!gameClient)gameClient=window.supabase.createClient(window.KHALIFA_SUPABASE_URL,window.KHALIFA_SUPABASE_ANON_KEY,{auth:{storageKey:'sb-bhziigtzxgusicauqqkn-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+        if(!gameClient)gameClient=window.supabase.createClient(window.KHALIFA_SUPABASE_URL,window.KHALIFA_SUPABASE_ANON_KEY,{auth:{storageKey:'sb-bhziigtzxgusicauqqkn-auth-token',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false}});
         const {data:{session}}=await gameClient.auth.getSession();
         if(!session){statusText.textContent='سجّل الدخول إلى حساب الموظف أولاً.';setTimeout(initGameRoom,3000);return;}
         myEmployee=await xoRpc('xo_my_profile');updateEmployeeWinCount();
