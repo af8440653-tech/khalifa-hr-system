@@ -1,7 +1,7 @@
 'use strict';
-const BUILD='V1.8.0-employee-role-label';
+const BUILD='V1.9.0-ludo-multiplayer-voice';
 const CACHE='khalifa-shell-'+BUILD;
-const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
+const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
@@ -44,7 +44,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','V1.7.3');
+    freshUrl.searchParams.set('refresh','V1.9.0');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
@@ -56,6 +56,10 @@ self.addEventListener('fetch',event=>{
     else if(path.endsWith('/styles.css'))key='./styles.css';
     else if(path.endsWith('/app.js'))key='./app.js';
     else if(path.endsWith('/games/xo.html'))key='./games/xo.html';
+   else if(path.endsWith('/games/ludo.html'))key='./games/ludo.html';
+   else if(path.endsWith('/games/ludo-notifications.js'))key='./games/ludo-notifications.js';
+    else if(path.endsWith('/games/ludo.html'))key='./games/ludo.html';
+    else if(path.endsWith('/games/ludo-notifications.js'))key='./games/ludo-notifications.js';
     else if(path.endsWith('/supabase-config.js'))key='./supabase-config.js';
     else if(path.endsWith('/manifest.webmanifest'))key='./manifest.webmanifest';
     else if(path.endsWith('/employee-manifest.webmanifest'))key='./employee-manifest.webmanifest';
