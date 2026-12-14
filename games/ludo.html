@@ -108,6 +108,46 @@ body{background:radial-gradient(ellipse at 50% 5%,#38536c 0,#152535 42%,#080f19 
 .dice.can-roll{animation:diceIdle 1.5s ease-in-out infinite}
 @keyframes diceIdle{50%{filter:drop-shadow(0 0 8px #ffe28a);}}
 @media(max-width:420px){.board-frame{padding:6px;border-width:3px}.board{transform:rotateX(1deg)}.dice-box{width:76px;height:76px}.dice,.dice-face{width:54px;height:54px}.face-front{transform:rotateY(0deg) translateZ(27px)}.face-back{transform:rotateY(180deg) translateZ(27px)}.face-right{transform:rotateY(90deg) translateZ(27px)}.face-left{transform:rotateY(-90deg) translateZ(27px)}.face-top{transform:rotateX(90deg) translateZ(27px)}.face-bottom{transform:rotateX(-90deg) translateZ(27px)}.dice-face{padding:7px}.dice-face .pip{width:7px;height:7px}}
+
+/* Royal blue 3D Ludo skin adapted from the supplied Ludo King reference.
+   Keep the live multiplayer, invitation, voice, music, and move logic unchanged. */
+body{background:radial-gradient(circle at 50% 12%,#2f75d0 0%,#123e82 48%,#061a3d 100%);background-attachment:fixed}
+#start-screen{background:radial-gradient(circle at 50% 20%,#2877df 0%,#10458f 55%,#061b43 100%)}
+.title-card{background:linear-gradient(145deg,#2475d7 0%,#124b9c 55%,#092e69 100%);border:3px solid #f1d17b;box-shadow:0 24px 55px #001638bb,inset 0 2px 10px #ffffff55,0 0 30px #74caff55}
+.title-card:before{border-color:#fff7cf66}
+.game-brand{color:#dff8ff;text-shadow:0 0 18px #8feaff}
+.game-title-ar{color:#fff7d6;text-shadow:0 4px 0 #174c8d,0 9px 20px #001c4c}
+.subtitle{color:#e0f3ff}
+.mode-tab,.ctrl-btn,.small-btn{background:linear-gradient(145deg,#2f83e8,#124b9b);border-color:#9ed9ff;color:#fff;box-shadow:0 4px 0 #092b5c,inset 0 1px #ffffff55}
+.mode-tab.active{background:linear-gradient(145deg,#ffe69a,#d69b35);border-color:#fff5c7;color:#25364c;box-shadow:0 4px 0 #80551c,0 0 18px #fff0a566}
+.lobby-panel{background:linear-gradient(145deg,#0e3978eF,#092756f5);border:1px solid #83caff;border-radius:18px;box-shadow:inset 0 1px #ffffff33,0 12px 24px #001b4d77}
+.lobby-panel h3{color:#ffe8a5}
+.lobby-panel p,.hint{color:#d4ebff}
+.employee-option,.invite-item{background:linear-gradient(145deg,#235da5,#10396f);border-color:#83bde9;color:#fff}
+.employee-option input{accent-color:#ffdf82}
+.start-btn{background:linear-gradient(180deg,#fff0ad 0%,#f0c85e 55%,#bf852e 100%);color:#172d4c;border:2px solid #fff5c9;box-shadow:0 6px 0 #77501c,0 12px 22px #00163888,inset 0 1px #fff}
+.top-bar{filter:drop-shadow(0 4px 8px #001b4c88)}
+.player-card{background:linear-gradient(145deg,#235d9f,#102f59);border-color:#77b9ed;box-shadow:inset 0 1px #ffffff33,0 7px 16px #001b4c77}
+.player-card.active{border-color:#ffe18a;box-shadow:0 0 20px #ffe18a77,inset 0 1px #fff}
+.p-status{color:#d8eaff}
+.board-frame{background:linear-gradient(145deg,#fff0a9 0%,#d6a64a 24%,#245d9d 62%,#0b2b59 100%);border:4px solid #ffe19a;box-shadow:0 24px 45px #001638bb,inset 0 3px 8px #fff9,inset 0 -9px 15px #09234c;border-radius:24px}
+.board{border-color:#6f4d29;box-shadow:0 13px 18px #001b4c88,inset 0 2px 9px #fff,inset 0 -5px 12px #71542d55}
+.cell{background:linear-gradient(145deg,#fffdf7 0%,#e8e1d2 55%,#cfc1a7 100%)}
+.home-base{border-color:#78562f;box-shadow:inset 0 8px 14px #ffffff55,inset 0 -8px 16px #0006,0 4px 8px #0007}
+.home-inner{background:linear-gradient(145deg,#fff,#e0d6c4);border-color:#fff;box-shadow:inset 0 5px 12px #0003,0 3px 8px #0007}
+.home-slot{border-color:#a88b5b;box-shadow:inset 0 5px 8px #0004,0 3px 5px #fff9}
+.token{border:2px solid #fff;box-shadow:0 7px 0 #0008,0 12px 15px #000a,inset 0 5px 8px #ffffffdd,inset 0 -8px 10px #0009;filter:saturate(1.12)}
+.token:before{background:linear-gradient(145deg,#ffffffdd,#ffffff12);box-shadow:0 1px 5px #fff8}
+.token.selectable{outline:3px solid #fff0a0;outline-offset:2px;filter:brightness(1.22) drop-shadow(0 0 8px #fff0a0)}
+.bottom-dock,.voice-panel{background:linear-gradient(145deg,#1b4d86,#0a2b56);border-color:#7dbbe8;box-shadow:inset 0 1px #ffffff33,0 10px 20px #001b4c88}
+.turn-message{color:#fff0b6}
+.voice-panel p{color:#d9edff}
+.voice-btn{background:linear-gradient(180deg,#fff0ad,#d9a943);color:#17365c;border:1px solid #fff5c9;box-shadow:0 4px 0 #77501c}
+#win-modal{background:#031735dd}
+.win-card{background:linear-gradient(145deg,#2879d7,#0a2c62);border-color:#ffe19a;box-shadow:0 25px 55px #000a,inset 0 1px #ffffff55}
+.win-title{color:#fff0ad}
+@media(max-width:420px){.board-frame{padding:6px;border-width:3px}.title-card{border-radius:22px}}
+
 </style>
 </head>
 <body>
