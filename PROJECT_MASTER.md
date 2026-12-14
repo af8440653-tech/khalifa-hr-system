@@ -226,3 +226,10 @@ Scope: make the actual background Push event reliably display the notification b
 - Scope: employee Gmail confirmation UI and cache version only. No changes to Hussein B1, employee roster, attendance, payroll, or other employee credentials.
 
 - V1.6.5 application JavaScript validation is expected to run in GitHub Actions; publication is explicitly triggered by the release commit tagged `[publish]`.
+
+## Release 2026-12-14 — V1.10.9 employee welcome, avatar placement, and Ludo visual skin
+- Extended the employee New Year 2027 welcome overlay to 13 seconds with a cool sky-blue 3D presentation, falling snow layers, a realistic Santa portrait, and the existing soft female English voice playback with a manual replay control.
+- Moved the employee avatar upload control into the account identity area beside the logout action. The employee's circular photo and name now appear together there; the duplicate photo/name greeting card inside the personal office is hidden while its existing upload behavior remains available.
+- Changed Ahmed Gamil's employee-facing role label to رئيس مجلس الإدارة only for the matching Ahmed Gamil account; other employee titles remain unchanged.
+- Applied the supplied Ludo reference's royal-blue/gold visual direction to the existing Ludo game page. Kept the current multiplayer invitations, accept/decline flow, voice connection, music, sound effects, and game logic intact.
+- Employee release cache/version bumped to V1.10.9. No employee records, passwords, attendance rows, or Hussein B1 files were changed.
