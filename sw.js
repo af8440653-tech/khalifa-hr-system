@@ -15,7 +15,7 @@ async function closeExpiredRazanNotifications(){
  const cutoff=Date.now()-86400000;
  const notices=await self.registration.getNotifications();
  for(const notice of notices){
-  const isRazan=(notice.title||'').startsWith('رزان:')||(notice.title||'')==='رسالة تحفيزية من رزان';
+  const title=notice.title||'';const isRazan=title.startsWith('رزان:')||title==='رسالة تحفيزية من رزان'||title.startsWith('حان الآن موعد صلاة ');
   if(isRazan&&Number(notice.timestamp||0)>0&&notice.timestamp<cutoff)notice.close();
  }
 }
