@@ -98,6 +98,7 @@ self.addEventListener('push',event=>{
  const body=typeof message==='string'?message:String(message??fallback.body);
  const url=String(payload.url||fallback.url);
  const tag=String(payload.tag||'khalifa-notice');
+ const kind=String(payload.kind||'general');
  event.waitUntil((async()=>{
   await closeExpiredRazanNotifications();
   const logo=new URL('khalifa-logo.jpg',self.registration.scope).href;
@@ -105,7 +106,7 @@ self.addEventListener('push',event=>{
    body,icon:logo,badge:logo,image:logo,
    timestamp:Date.parse(payload.created_at)||Date.now(),
    dir:'rtl',lang:'ar',visibility:'public',renotify:false,silent:false,
-   vibrate:kind==='prayer'?[180,90,180]:undefined,
+   vibrate:(kind==='prayer'||kind==='attendance_reminder')?[180,90,180]:undefined,
    data:{url,createdAt:payload.created_at||null},tag
   });
  })());
