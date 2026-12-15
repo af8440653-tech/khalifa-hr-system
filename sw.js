@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.10.10-holiday-13s-avatar-title';
+const BUILD='V1.10.10-office-shortcuts-routes';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
