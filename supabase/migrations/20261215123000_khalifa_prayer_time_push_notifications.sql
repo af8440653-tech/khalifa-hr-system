@@ -87,13 +87,13 @@ delete from public.scheduled_notification_log
 where notification_code like 'work_reminder_%'
    or notification_code like 'motivation_%';
 
--- The deployed prayer-notifications function checks the current Cairo minute.
--- Run its existing secure cron wrapper once per minute (not every 30 minutes).
+-- The existing job "khalifa-prayer-notifications" already invokes the secure
+-- prayer-notifications Edge Function every minute. Keep its command and secret intact.
 select cron.alter_job(
   job_id := (
     select jobid
     from cron.job
-    where jobname = 'khalifa-scheduled-notifications'
+    where jobname = 'khalifa-prayer-notifications'
   ),
   schedule := '* * * * *'
 );
