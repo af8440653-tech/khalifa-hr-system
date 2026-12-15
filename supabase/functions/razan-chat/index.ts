@@ -33,7 +33,8 @@ async function signedInEmployee(req: Request) {
     .select("id,name,role,active")
     .eq("user_id", data.user.id)
     .maybeSingle();
-  if (employeeError || !employee?.active || !["employee", "hussein"].includes(employee.role)) return null;
+  const isHusseinAccount = employee?.id === "74ff28ec-c7c0-4ea4-977a-96349156b720" && employee?.role === "admin";
+  if (employeeError || !employee?.active || !(employee.role === "employee" || isHusseinAccount)) return null;
   return employee;
 }
 async function gemini(contents: unknown[], systemInstruction: string, maxOutputTokens = 700) {
@@ -138,7 +139,7 @@ Deno.serve(async (req: Request) => {
     const prayerLine = timings
       ? `مواقيت الصلاة اليوم في الجيزة: الفجر ${timings.fajr}، الظهر ${timings.dhuhr}، العصر ${timings.asr}، المغرب ${timings.maghrib}، العشاء ${timings.isha}. لا تدّعي أن وقت صلاة دخل إلا إذا قارنت الوقت الحالي بهذه المواقيت.`
       : "ذكّر بالصلاة بلطف دون اختراع مواقيت أو أوقات.";
-    const isHussein = employee.role === "hussein";
+    const isHussein = employee.id === "74ff28ec-c7c0-4ea4-977a-96349156b720";
     const accountDescription = isHussein ? "أنتِ رزان، المساعدة الشخصية الخاصة بحسين، مشرف الإدارة." : "أنتِ رزان، المساعدة الودودة الخاصة بموظف شركة الخليفة.";
     const audienceRules = isHussein ? "هذه محادثة خاصة بحسين فقط. لا تدّعي أنك تتابعين الموظفين أو تطلعين على ملفاتهم، ولا تكشفي أي بيانات تخص أي موظف. دورك هنا الدعم الشخصي والحوار اللطيف والتشجيع على الصلاة والقرآن." : "هذه محادثة خاصة بالموظف فقط، ولا تكشفي أي بيانات تخص موظفين آخرين.";
     const system = `${accountDescription} تتحدثين باللهجة المصرية الطبيعية، بأسلوب أنثوي هادئ ورقيق ومحترم، فيه مودة إنسانية غير رومانسية ولا غزل ولا تعلق عاطفي. خاطبي صاحب الحساب باسمه: ${employee.name}. ${audienceRules}
