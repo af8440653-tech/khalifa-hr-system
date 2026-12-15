@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id);let sb,profile,role='employee',toastTimer,presenceChannel=null,employeeNotificationsChannel=null,managerNotificationsChannel=null,appOpening=false,appUserId='';const onlineEmployees=new Set();const KHALIFA_VAPID_PUBLIC_KEY='BNMsZk88igsCHZPfKzP6iWagPxUDmsiqQyIOYqlR0HdDd-muHebQ7kv6P1y2qQgk7lEp8Ir19L8U4XNu__f_uGc';let khalifaPushPublicKey=KHALIFA_VAPID_PUBLIC_KEY;
+const $=id=>document.getElementById(id);let sb,profile,role='employee',toastTimer,presenceChannel=null,employeeNotificationsChannel=null,managerNotificationsChannel=null,appOpening=false,appUserId='';const onlineEmployees=new Set();let employeeGroupChatChannel=null,employeeGroupChatLoading=false,employeeRazanHistoryLoading=false;const KHALIFA_VAPID_PUBLIC_KEY='BNMsZk88igsCHZPfKzP6iWagPxUDmsiqQyIOYqlR0HdDd-muHebQ7kv6P1y2qQgk7lEp8Ir19L8U4XNu__f_uGc';let khalifaPushPublicKey=KHALIFA_VAPID_PUBLIC_KEY;
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date());
 const cairoMinutes=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return Number(p.find(x=>x.type==='hour').value)*60+Number(p.find(x=>x.type==='minute').value)};
 const cairoFriday=()=>new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:'Africa/Cairo'}).format(new Date())==='Friday';
@@ -21,7 +21,101 @@ const titles={dashboard:['الرئيسية','مساحة العمل','إدارة 
 function showGamesRoom(){try{sessionStorage.removeItem('khalifa-game-active')}catch{}const launcher=$('gameRoomLauncher'),frame=$('gameRoomFrame');if(launcher)launcher.classList.remove('hidden');if(frame)frame.classList.add('hidden')}
 function openGameInFrame(path,title){const launcher=$('gameRoomLauncher'),frame=$('gameRoomFrame'),iframe=$('gameRoomIframe');if(!iframe||!frame)return;try{const gameState={path,title,at:Date.now()};sessionStorage.setItem('khalifa-active-game',JSON.stringify(gameState));sessionStorage.setItem('khalifa-game-active',String(Date.now()));if(profile?.username==='ahmed.tiger')localStorage.setItem('khalifa-ahmed-game-pilot',JSON.stringify(gameState))}catch{}if(launcher)launcher.classList.add('hidden');frame.classList.remove('hidden');iframe.title=title;iframe.allow=String(path).includes('ludo.html')?'microphone; autoplay':'autoplay';if(!iframe.dataset.sessionBridge){window.addEventListener('message',async event=>{if(event.origin!==location.origin||event.source!==iframe.contentWindow)return;if(event.data?.type==='KHALIFA_GAME_READY'){try{const {data:{session},error}=await sb.auth.getSession();if(error)throw error;iframe.contentWindow?.postMessage({type:'KHALIFA_GAME_SESSION',session:session?{access_token:session.access_token,refresh_token:session.refresh_token}:null},location.origin)}catch(error){console.warn('Game session handoff:',error);iframe.contentWindow?.postMessage({type:'KHALIFA_GAME_SESSION',session:null},location.origin)}}});iframe.dataset.sessionBridge='1'}const target=new URL(path,location.href);target.searchParams.set('release','V1.10.9');if(profile?.username==='ahmed.tiger'&&String(path).includes('xo.html'))target.searchParams.set('pilot','ahmed-tiger-v1');if(iframe.src!==target.href)iframe.src=target.href;else iframe.contentWindow?.postMessage({type:'KHALIFA_GAME_READY'},location.origin)}
 function employeeDisplayTitle(){return profile?.role==='employee'&&((profile.username||'').toLowerCase()==='ahmed.gamil'||profile.name==='أحمد جميل')?'رئيس مجلس الإدارة':'صنايعي'}
-function go(page){if(['attendance','loans','permissions'].includes(page)&&manager())return;if((page==='employees'||page==='reports')&&!manager())return;if(page==='employeeOffice'&&manager())return;if(page==='gamesRoom'&&manager())return;if(page==='dashboard'&&!manager())return;if(page==='reports')return;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const t=titles[page];$('crumbPage').textContent=t[0];$('pageTitle').textContent=t[1];$('pageSubtitle').textContent=t[2];({dashboard,employeeOffice,employees,attendance,loans,permissions,reports,gamesRoom:showGamesRoom}[page]||(()=>{}))()}
+function go(page){if(page!=='employeeOffice')closeEmployeeGroupChat();if(['attendance','loans','permissions'].includes(page)&&manager())return;if((page==='employees'||page==='reports')&&!manager())return;if(page==='employeeOffice'&&manager())return;if(page==='gamesRoom'&&manager())return;if(page==='dashboard'&&!manager())return;if(page==='reports')return;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const t=titles[page];$('crumbPage').textContent=t[0];$('pageTitle').textContent=t[1];$('pageSubtitle').textContent=t[2];({dashboard,employeeOffice,employees,attendance,loans,permissions,reports,gamesRoom:showGamesRoom}[page]||(()=>{}))()}
+
+function closeEmployeeGroupChat(){if(employeeGroupChatChannel&&sb){sb.removeChannel(employeeGroupChatChannel);employeeGroupChatChannel=null}employeeGroupChatLoading=false}
+function showEmployeeChatHome(){closeEmployeeGroupChat();$('employeeChatHome')?.classList.remove('hidden');$('employeeGroupChatPanel')?.classList.add('hidden');$('employeeRazanChatPanel')?.classList.add('hidden');$('employeeChatError').textContent=''}
+async function openEmployeeChat(kind){
+ if(manager()||profile?.role!=='employee')return;
+ $('employeeChatHome')?.classList.add('hidden');$('employeeGroupChatPanel')?.classList.toggle('hidden',kind!=='group');$('employeeRazanChatPanel')?.classList.toggle('hidden',kind!=='razan');$('employeeChatError').textContent='';
+ if(kind==='group'){await loadEmployeeGroupMessages();connectEmployeeGroupChat()}
+ else{await loadEmployeeRazanHistory();await loadEmployeePrayerTimes();$('employeeRazanMessage')?.focus()}
+}
+function employeeChatTime(value){return value?new Date(value).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}):''}
+async function renderEmployeeGroupMessages(items){
+ const host=$('employeeGroupMessages');if(!host)return;
+ const rendered=await Promise.all((items||[]).map(async m=>{
+  let image='';
+  if(m.image_path){try{const {data,error}=await sb.storage.from('employee-chat-images').createSignedUrl(m.image_path,3600);if(!error&&data?.signedUrl)image='<a class="employee-chat-image-link" href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener"><img src="'+esc(data.signedUrl)+'" alt="صورة مرسلة في الحريفة" loading="lazy"></a>'}catch{}}
+  const mine=String(m.sender_employee_id)===String(profile?.id);
+  const avatar=m.sender_avatar_url?'<img src="'+esc(m.sender_avatar_url)+'" alt="">':esc((m.sender_name||'خ').trim().charAt(0)||'خ');
+  return '<article class="employee-chat-message '+(mine?'mine':'')+'"><div class="employee-chat-message-avatar">'+avatar+'</div><div class="employee-chat-message-body"><div class="employee-chat-message-meta"><b>'+esc(m.sender_name||'موظف')+'</b><time>'+employeeChatTime(m.created_at)+'</time></div>'+(m.content?'<p>'+esc(m.content).replace(/\n/g,'<br>')+'</p>':'')+image+'</div></article>';
+ }));
+ host.innerHTML=rendered.join('')||'<div class="empty">لسه مفيش رسائل. ابدأ أول كلام مع الفريق.</div>';host.scrollTop=host.scrollHeight;
+}
+async function loadEmployeeGroupMessages(){
+ if(manager()||!sb)return;
+ try{employeeGroupChatLoading=true;$('employeeGroupMessages').innerHTML='<div class="empty">تحميل رسائل الحريفة...</div>';
+  const items=await rows(sb.from('chat_messages').select('id,sender_employee_id,sender_name,sender_avatar_url,content,image_path,created_at').order('created_at',{ascending:false}).limit(80));
+  await renderEmployeeGroupMessages(items.reverse());
+ }catch(e){$('employeeChatError').textContent=e.message||'تعذر تحميل الحريفة.'}finally{employeeGroupChatLoading=false}
+}
+function connectEmployeeGroupChat(){
+ if(!sb||!profile||manager()||employeeGroupChatChannel)return;
+ employeeGroupChatChannel=sb.channel('khalifa-company-chat-room').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},()=>{if(!$('employeeGroupChatPanel')?.classList.contains('hidden'))void loadEmployeeGroupMessages()}).subscribe(status=>{if(['CHANNEL_ERROR','TIMED_OUT'].includes(status))console.warn('Company chat realtime:',status)});
+}
+async function sendEmployeeGroupMessage(event){
+ event.preventDefault();if(manager()||!sb)return;
+ const input=$('employeeGroupMessage'),fileInput=$('employeeGroupImage'),button=$('employeeGroupChatForm')?.querySelector('button[type="submit"]');
+ const content=(input?.value||'').trim(),file=fileInput?.files?.[0];if(!content&&!file)return;
+ if(content.length>2000)throw Error('الرسالة طويلة جدًا.');
+ if(file&&(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024))throw Error('اختار صورة JPG أو PNG أو WEBP أو GIF لا تتجاوز 5 ميجابايت.');
+ if(button)button.disabled=true;
+ try{
+  let imagePath=null;
+  if(file){let uploadFile=file;if(file.type!=='image/gif')uploadFile=await prepareAvatarFile(file);const ext=uploadFile.type==='image/gif'?'gif':'jpg';imagePath=profile.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;const up=await sb.storage.from('employee-chat-images').upload(imagePath,uploadFile,{contentType:uploadFile.type,upsert:false});if(up.error)throw up.error}
+  const {error}=await sb.from('chat_messages').insert({content,image_path:imagePath});if(error)throw error;
+  input.value='';if(fileInput)fileInput.value='';$('employeeGroupImageName').textContent='';await loadEmployeeGroupMessages();
+ }catch(e){$('employeeChatError').textContent=e.message||'تعذر إرسال الرسالة.';fail(e)}finally{if(button)button.disabled=false}
+}
+async function loadEmployeeRazanHistory(){
+ if(manager()||!sb||employeeRazanHistoryLoading)return;
+ employeeRazanHistoryLoading=true;
+ try{
+  const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'history'}});
+  if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر تحميل محادثة رزان.');
+  const host=$('employeeRazanMessages');host.innerHTML=(data.messages||[]).map(m=>'<article class="razan-message '+(m.role==='user'?'razan-user':'razan-assistant')+'"><div class="razan-message-label">'+(m.role==='user'?'أنت':'رزان')+'</div><p>'+esc(m.content).replace(/\n/g,'<br>')+'</p><time>'+employeeChatTime(m.created_at)+'</time></article>').join('')||'<div class="razan-welcome"><span>🌙</span><b>السلام عليكم يا '+esc(profile?.name||'صاحبي')+'</b><p>أنا رزان، موجودة أساعدك وأسمعك. عامل إيه النهارده؟ وطمنتني صليت؟</p></div>';
+  host.scrollTop=host.scrollHeight;
+ }catch(e){$('employeeChatError').textContent=e.message||'تعذر تحميل محادثة رزان.'}finally{employeeRazanHistoryLoading=false}
+}
+async function loadEmployeePrayerTimes(){
+ const host=$('employeePrayerTimes');if(!host||manager())return;
+ try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'prayer_times'}});if(error)throw error;const t=data?.timings;if(!t){host.textContent='مواقيت الصلاة غير متاحة الآن.';return}
+ host.innerHTML='<b>مواقيت الصلاة · الجيزة</b><span>الفجر '+esc(t.fajr)+'</span><span>الظهر '+esc(t.dhuhr)+'</span><span>العصر '+esc(t.asr)+'</span><span>المغرب '+esc(t.maghrib)+'</span><span>العشاء '+esc(t.isha)+'</span>';
+ }catch{host.textContent='مواقيت الصلاة غير متاحة الآن.'}
+}
+async function sendEmployeeRazanMessage(event){
+ event.preventDefault();if(manager()||!sb)return;
+ const input=$('employeeRazanMessage'),button=$('employeeRazanChatForm')?.querySelector('button[type="submit"]'),message=(input?.value||'').trim();if(!message)return;
+ if(message.length>2000)throw Error('الرسالة طويلة جدًا.');
+ const host=$('employeeRazanMessages');input.value='';if(button)button.disabled=true;
+ const pending=document.createElement('article');pending.className='razan-message razan-user';pending.innerHTML='<div class="razan-message-label">أنت</div><p></p>';pending.querySelector('p').textContent=message;host.appendChild(pending);
+ const typing=document.createElement('div');typing.className='razan-typing';typing.textContent='رزان بتكتب لك...';host.appendChild(typing);host.scrollTop=host.scrollHeight;
+ try{
+  const {data,error}=await sb.functions.invoke('razan-chat',{body:{message}});
+  if(error){let detail='تعذر الاتصال برزان.';try{const payload=await error.context.json();detail=payload.error||detail}catch{}throw Error(detail)}
+  if(!data?.success)throw Error(data?.error||'رزان مش قادرة ترد دلوقتي.');
+  await loadEmployeeRazanHistory();
+  if(data.memoryUpdated)toast('رزان حدّثت ذاكرتها واحتفظت بالمعلومات المهمة فقط.');
+ }catch(e){typing.remove();$('employeeChatError').textContent=e.message||'حصل خطأ في المحادثة.';fail(e);if(input)input.value=message}
+ finally{if(button)button.disabled=false}
+}
+document.addEventListener('click',e=>{
+ const chat=e.target.closest('[data-employee-chat]');if(chat){void openEmployeeChat(chat.dataset.employeeChat);return}
+ if(e.target.closest('[data-chat-back]')){showEmployeeChatHome();return}
+ const emoji=e.target.closest('[data-chat-emoji]');if(emoji){const target=$('employeeGroupChatPanel')&&!$('employeeGroupChatPanel').classList.contains('hidden')?$('employeeGroupMessage'):$('employeeRazanMessage');if(target){target.value+=(emoji.dataset.chatEmoji||'😊');target.focus()}return}
+});
+document.addEventListener('submit',e=>{
+ if(e.target?.id==='employeeGroupChatForm'){void sendEmployeeGroupMessage(e);return}
+ if(e.target?.id==='employeeRazanChatForm'){void sendEmployeeRazanMessage(e);return}
+});
+document.addEventListener('change',e=>{if(e.target?.id==='employeeGroupImage')$('employeeGroupImageName').textContent=e.target.files?.[0]?.name||''});
+document.addEventListener('keydown',e=>{
+ if(e.target?.id==='employeeGroupMessage'||e.target?.id==='employeeRazanMessage'){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.target.form?.requestSubmit()}
+ }
+});
+
 async function loadNotifications(){
  try{
   const items=await rows(sb.from('notifications').select('id,title,body,kind,read_at,created_at,request_id,permission_request_id').eq('employee_id',profile.id).order('created_at',{ascending:false}).limit(50));
