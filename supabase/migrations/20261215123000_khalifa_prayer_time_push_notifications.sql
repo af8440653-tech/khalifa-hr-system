@@ -1,27 +1,19 @@
--- Replace legacy work reminders with server-scheduled prayer-time Push notifications.
--- Uses the existing Web Push subscription table and the existing notification trigger.
+-- Improve the existing prayer-notifications path.
+-- The current cron wrapper and secret remain in place; this migration only
+-- increases the scheduler frequency and adds safe cached timings/idempotency.
 
 create table if not exists public.khalifa_prayer_times_cache (
   prayer_date date primary key,
   timings jsonb not null,
   method_id integer not null default 5 check (method_id = 5),
-  city text not null default 'Giza',
+  latitude double precision not null default 29.991,
+  longitude double precision not null default 31.140,
   fetched_at timestamptz not null default now()
 );
 
-create table if not exists public.khalifa_prayer_push_log (
-  prayer_date date not null,
-  prayer_key text not null check (prayer_key in ('fajr','dhuhr','asr','maghrib','isha')),
-  created_at timestamptz not null default now(),
-  primary key (prayer_date, prayer_key)
-);
-
 alter table public.khalifa_prayer_times_cache enable row level security;
-alter table public.khalifa_prayer_push_log enable row level security;
 revoke all on public.khalifa_prayer_times_cache from anon, authenticated;
-revoke all on public.khalifa_prayer_push_log from anon, authenticated;
 grant select, insert, update on public.khalifa_prayer_times_cache to service_role;
-grant select, insert on public.khalifa_prayer_push_log to service_role;
 
 create or replace function public.khalifa_dispatch_prayer_notification(
   p_prayer_date date,
@@ -35,7 +27,6 @@ security definer
 set search_path = ''
 as $function$
 declare
-  v_claimed integer := 0;
   v_sent integer := 0;
 begin
   if p_prayer_date is null
@@ -43,7 +34,8 @@ begin
     raise exception 'Prayer notification date must be the current Cairo date';
   end if;
 
-  if p_prayer_key not in ('fajr','dhuhr','asr','maghrib','isha') then
+  if p_prayer_key is null
+     or p_prayer_key not in ('fajr','dhuhr','asr','maghrib','isha') then
     raise exception 'Unsupported prayer key';
   end if;
 
@@ -52,20 +44,20 @@ begin
     raise exception 'Invalid prayer notification text';
   end if;
 
-  insert into public.khalifa_prayer_push_log(prayer_date, prayer_key)
-  values (p_prayer_date, p_prayer_key)
-  on conflict (prayer_date, prayer_key) do nothing;
-
-  get diagnostics v_claimed = row_count;
-  if v_claimed = 0 then
-    return 0;
-  end if;
-
+  with newly_logged_employees as (
+    insert into public.scheduled_notification_log(
+      employee_id, local_date, notification_code
+    )
+    select e.id, p_prayer_date, 'prayer_' || p_prayer_key
+    from public.employees e
+    where e.active = true
+      and e.role = 'employee'
+    on conflict (employee_id, local_date, notification_code) do nothing
+    returning employee_id
+  )
   insert into public.notifications(employee_id, title, body, kind)
-  select e.id, p_title, p_body, 'prayer'
-  from public.employees e
-  where e.active = true
-    and e.role = 'employee';
+  select employee_id, p_title, p_body, 'prayer'
+  from newly_logged_employees;
 
   get diagnostics v_sent = row_count;
   return v_sent;
@@ -77,20 +69,8 @@ revoke all on function public.khalifa_dispatch_prayer_notification(date,text,tex
 grant execute on function public.khalifa_dispatch_prayer_notification(date,text,text,text)
   to service_role;
 
--- Turn off the old fixed-time work and motivation notification logic.
-create or replace function public.dispatch_khalifa_scheduled_notifications()
-returns void
-language plpgsql
-security definer
-set search_path to 'public', 'pg_temp'
-as $function$
-begin
-  return;
-end;
-$function$;
-
--- Remove only the known legacy Razan work/motivation notices; preserve all
--- attendance, leave, loan, manager, and other employee notifications.
+-- Remove only the legacy work reminders and work-motivation messages from Razan.
+-- Other notifications (leave, loans, attendance, management) remain untouched.
 delete from public.notifications
 where title in (
   'رزان: تذكير بموعد الشغل',
@@ -107,45 +87,13 @@ delete from public.scheduled_notification_log
 where notification_code like 'work_reminder_%'
    or notification_code like 'motivation_%';
 
--- Reuse the existing cron job but call the secure prayer dispatcher once per minute.
+-- The deployed prayer-notifications function checks the current Cairo minute.
+-- Run its existing secure cron wrapper once per minute (not every 30 minutes).
 select cron.alter_job(
-  job_id := (select jobid from cron.job where jobname = 'khalifa-scheduled-notifications'),
-  schedule := '* * * * *',
-  command := $cron$
-    select net.http_post(
-      url := 'https://bhziigtzxgusicauqqkn.supabase.co/functions/v1/dispatch-prayer-notifications',
-      headers := jsonb_build_object(
-        'Content-Type', 'application/json',
-        'x-khalifa-cron-secret',
-        (select d.decrypted_secret
-         from vault.decrypted_secrets d
-         where d.name = 'khalifa_webpush_webhook_secret'
-         limit 1)
-      ),
-      body := jsonb_build_object('source', 'pg_cron'),
-      timeout_milliseconds := 10000
-    );
-  $cron$
+  job_id := (
+    select jobid
+    from cron.job
+    where jobname = 'khalifa-scheduled-notifications'
+  ),
+  schedule := '* * * * *'
 );
-
--- Keep prayer reminders for one day, then clear them from the employee inbox.
-create or replace function public.cleanup_khalifa_razan_notifications()
-returns integer
-language plpgsql
-security definer
-set search_path to 'public', 'pg_temp'
-as $function$
-declare
-  removed_count integer := 0;
-begin
-  delete from public.notifications
-  where created_at < now() - interval '24 hours'
-    and (
-      title like 'رزان:%'
-      or title = 'رسالة تحفيزية من رزان'
-      or title like 'حان الآن موعد صلاة %'
-    );
-  get diagnostics removed_count = row_count;
-  return removed_count;
-end;
-$function$;
