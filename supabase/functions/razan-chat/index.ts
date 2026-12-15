@@ -65,6 +65,40 @@ async function gemini(contents: unknown[], systemInstruction: string, maxOutputT
   return text;
 }
 
+async function geminiSpeech(text: string) {
+  if (!geminiKey) return null;
+  const response = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
+      body: JSON.stringify({
+        contents: [{
+          role: "user",
+          parts: [{
+            text,
+            speechMetadata: {
+              style: "Speak in natural Egyptian Arabic with a clear Cairene accent. Warm, friendly adult female voice, conversational and reassuring, natural Egyptian pronunciation, moderate pace, soft expressive intonation. Read only the supplied text."
+            }
+          }]
+        }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+        }
+      }),
+    },
+  );
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    console.warn("Gemini TTS unavailable", response.status, payload?.error?.status || "provider error");
+    return null;
+  }
+  const part = (payload?.candidates?.[0]?.content?.parts || []).find((item: any) => item?.inlineData?.data);
+  if (!part?.inlineData?.data) return null;
+  return { audio: part.inlineData.data as string, mimeType: String(part.inlineData.mimeType || "audio/wav") };
+}
+
 async function prayerTimes() {
   try {
     const response = await fetch("https://api.aladhan.com/v1/timingsByCity?city=Giza&country=Egypt&method=5");
@@ -184,7 +218,8 @@ ${prayerLine}
         console.warn("Razan memory compaction skipped:", String(memoryError));
       }
     }
-    return reply({ success: true, answer, memoryUpdated, model: MODEL });
+    const speech = body?.voice === true ? await geminiSpeech(answer.slice(0, 1200)).catch((speechError) => { console.warn("Razan speech generation skipped:", String(speechError)); return null; }) : null;
+    return reply({ success: true, answer, memoryUpdated, model: MODEL, audio: speech?.audio || null, audioMimeType: speech?.mimeType || null });
   } catch (error) {
     console.error("razan-chat error", error);
     const status = Number((error as any)?.status || 500);
