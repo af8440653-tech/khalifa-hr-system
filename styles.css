@@ -579,3 +579,76 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .top-avatar{overflow:hidden;flex:0 0 40px;border:1px solid #d8c08b;box-shadow:0 3px 8px #14223822}
 .top-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 @media(max-width:560px){.top-employee-chip{gap:6px}.top-employee-name{max-width:95px;font-size:11px}.top-avatar{width:36px;height:36px;flex-basis:36px}.top-actions{gap:7px}.date-chip{padding:7px 8px;font-size:10px}}
+
+
+/* V1.10.11 — employee chat room */
+.employee-chat-room{margin:16px 0 18px;padding:clamp(16px,3vw,26px);border:1px solid #dce5ef;border-radius:22px;background:radial-gradient(circle at 95% 0%,#e6f5ff 0,#f8fbff 42%,#fff 100%);box-shadow:0 14px 35px #1422380c;overflow:hidden}
+.employee-chat-room-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.employee-chat-eyebrow{font:800 9px Arial,sans-serif;letter-spacing:2.5px;color:#5386a8}
+.employee-chat-room-title h2{margin:4px 0 2px;color:#172c43;font-size:22px;font-weight:900}
+.employee-chat-room-title p{margin:0;color:#718198;font-size:11px}
+.employee-chat-room-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;color:#e8f8ff;font-size:23px;background:linear-gradient(145deg,#78c8ec,#27648e);box-shadow:0 8px 16px #27648e35,inset 0 1px 3px #fff9}
+.employee-chat-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.employee-chat-choice{min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:right;padding:19px;border:1px solid #dce8f2;border-radius:18px;color:#20374e;background:linear-gradient(145deg,#fff,#f2f8fd);box-shadow:0 8px 18px #153c5c12,inset 0 1px 0 #fff;transition:transform .2s,box-shadow .2s}
+.employee-chat-choice:active{transform:scale(.985)}
+.employee-chat-choice-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;font-size:24px;margin-bottom:12px;box-shadow:inset 0 2px 5px #fff9,0 6px 12px #0001}
+.group-choice .employee-chat-choice-icon{background:linear-gradient(145deg,#c7f3e6,#55b99b)}
+.razan-choice .employee-chat-choice-icon{background:linear-gradient(145deg,#e7dcff,#9c87d4)}
+.employee-chat-choice b{font-size:17px;font-weight:900}
+.employee-chat-choice small{font-size:10px;line-height:1.8;color:#718198;margin-top:5px;min-height:38px}
+.employee-chat-choice-foot{margin-top:13px;color:#347aa4;font-size:10px;font-weight:900}
+.razan-choice .employee-chat-choice-foot{color:#7562ad}
+.employee-chat-panel{border:1px solid #dce6ef;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 12px 30px #152b420d}
+.employee-chat-panel-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,#132b43,#245575);color:#fff}
+.employee-chat-back{border:1px solid #ffffff45;background:#ffffff12;color:#fff;border-radius:11px;padding:8px 10px;font-size:10px;font-weight:800}
+.employee-chat-head-title{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.employee-chat-head-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:13px;background:#ffffff20;font-size:18px}
+.employee-chat-head-title b{display:block;font-size:13px}
+.employee-chat-head-title small{display:block;color:#c7d9e8;font-size:9px;margin-top:2px}
+.employee-chat-online-dot,.razan-private-label{font-size:9px;color:#c8f6de;white-space:nowrap}
+.employee-chat-online-dot:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#65e4a4;margin-left:5px}
+.razan-private-label{color:#e8dcff}
+.razan-avatar{background:linear-gradient(145deg,#d9c8ff,#8e76c8);color:#2d2053;font-weight:900}
+.employee-chat-messages{height:min(52vh,480px);min-height:260px;overflow:auto;padding:14px;background:radial-gradient(circle at 0 0,#f0f8fc,#f9fbfd 55%,#f4f8fb);display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+.employee-chat-message{display:flex;align-items:flex-end;gap:8px;max-width:92%;align-self:flex-start}
+.employee-chat-message.mine{align-self:flex-end;flex-direction:row-reverse}
+.employee-chat-message-avatar{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:#dbe9f2;color:#31536c;font-size:11px;font-weight:900}
+.employee-chat-message-avatar img{width:100%;height:100%;object-fit:cover}
+.employee-chat-message-body{min-width:0;padding:9px 11px;border:1px solid #e4edf3;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 3px 9px #1b3a5010}
+.employee-chat-message.mine .employee-chat-message-body{background:#e5f6ef;border-color:#ccebdd;border-radius:14px 14px 4px 14px}
+.employee-chat-message-meta{display:flex;gap:12px;align-items:center}
+.employee-chat-message-meta b{font-size:10px;color:#31536c}
+.employee-chat-message-meta time,.razan-message time{font-size:8px;color:#8b9aab}
+.employee-chat-message-body p{margin:5px 0 0;color:#25384b;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.employee-chat-image-link{display:block;margin-top:7px;max-width:min(250px,60vw)}
+.employee-chat-image-link img{display:block;max-width:100%;max-height:230px;object-fit:contain;border-radius:10px}
+.employee-chat-compose{padding:10px 12px;background:#fff;border-top:1px solid #e9eef3}
+.employee-chat-tools{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.employee-chat-attach,.employee-chat-emoji{width:31px;height:29px;display:grid;place-items:center;border:1px solid #e3ebf1;border-radius:9px;background:#f7fafc;color:#48647b;font-size:15px;cursor:pointer}
+.employee-chat-input-row{display:flex;align-items:flex-end;gap:8px}
+.employee-chat-input-row textarea{flex:1;min-width:0;resize:vertical;max-height:110px;min-height:42px;border:1px solid #dce6ee;border-radius:13px;padding:10px 12px;font:inherit;font-size:12px;line-height:1.7;outline:none}
+.employee-chat-input-row textarea:focus{border-color:#7db9d6;box-shadow:0 0 0 3px #80c6e51c}
+.employee-chat-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:13px;color:#fff;background:linear-gradient(145deg,#65b9df,#24628d);font-size:20px;box-shadow:0 5px 12px #24628d35}
+.employee-chat-send:disabled{opacity:.55}
+.employee-chat-file-hint{display:block;margin-top:6px;color:#8796a6;font-size:9px}
+.employee-chat-error{min-height:0;color:#a43e42;font-size:10px;margin-top:6px}
+.razan-chat-panel{background:linear-gradient(150deg,#fbf9ff,#fff)}
+.razan-chat-panel .employee-chat-panel-head{background:linear-gradient(120deg,#30274f,#65538d)}
+.employee-prayer-times{display:flex;align-items:center;justify-content:space-around;gap:5px;flex-wrap:wrap;padding:10px 8px;background:#f5f0ff;border-bottom:1px solid #e8e0f6;color:#514477;font-size:9px}
+.employee-prayer-times b{font-size:10px}
+.razan-messages{background:radial-gradient(circle at 90% 0,#f1ebff,#fbfaff 50%,#f8fbff)}
+.razan-message{max-width:88%;padding:10px 12px;border-radius:15px;box-shadow:0 4px 12px #30244c0b}
+.razan-assistant{align-self:flex-start;background:#fff;border:1px solid #e8e1f4;border-radius:15px 15px 15px 4px}
+.razan-user{align-self:flex-end;background:#eaf5ff;border:1px solid #d8eafb;border-radius:15px 15px 4px 15px}
+.razan-message-label{font-size:9px;font-weight:900;color:#74619d;margin-bottom:4px}
+.razan-user .razan-message-label{color:#39749d}
+.razan-message p{margin:0;color:#34445a;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
+.razan-message time{display:block;text-align:left;margin-top:5px}
+.razan-welcome{margin:auto;text-align:center;max-width:290px;padding:22px;color:#5b5277}
+.razan-welcome>span{font-size:34px;display:block;margin-bottom:8px}
+.razan-welcome b{font-size:14px}
+.razan-welcome p{font-size:11px;line-height:1.9}
+.razan-typing{align-self:flex-start;padding:9px 12px;border-radius:12px;background:#fff;color:#77699a;font-size:10px}
+.razan-compose{background:#fff}
+.razan-send{background:linear-gradient(145deg,#a38bdc,#64508e);box-shadow:0 5px 12px #64508e35}
+@media(max-width:520px){.employee-chat-choice-grid{gap:9px}.employee-chat-choice{padding:13px 11px}.employee-chat-choice b{font-size:15px}.employee-chat-choice small{font-size:9px}.employee-chat-room-title h2{font-size:19px}.employee-chat-messages{height:54vh;min-height:240px;padding:10px}.employee-chat-message{max-width:96%}.employee-chat-panel-head{padding:10px}.employee-chat-head-title small{font-size:8px}.employee-prayer-times{justify-content:flex-start}.employee-prayer-times span{padding:2px 4px}}
