@@ -360,3 +360,18 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 
 /* B1: حسين يراجع ملفات الفريق دون أدوات إنشاء الحسابات أو تغيير كلمات المرور. */
 #employeeDetailPanel .account-panel{display:none!important}
+
+/* Private Hussein Razan voice chat */
+.hussein-razan-panel{max-width:900px;margin:0 auto;padding:18px}
+.hussein-razan-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.hussein-razan-avatar{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#f5e6c7,#e9d3a7);display:grid;place-items:center;color:#80612d;font-size:24px;font-weight:900}
+.hussein-razan-head b,.hussein-razan-head small{display:block}.hussein-razan-head small{font-size:11px;color:var(--muted);margin-top:3px}
+.hussein-razan-guidance{margin:13px 0;padding:12px 14px;border-radius:12px;background:#f8f4e9;color:#77613b;font-size:12px;line-height:1.9}
+.hussein-razan-messages{height:min(52vh,520px);min-height:260px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px 2px}
+.hussein-razan-message{max-width:85%;align-self:flex-start;background:#f3f5f4;border:1px solid #e8eeeb;border-radius:14px 14px 14px 4px;padding:11px 13px}
+.hussein-razan-message.mine{align-self:flex-end;background:#edf7ef;border-color:#dceee0;border-radius:14px 14px 4px 14px}
+.hussein-razan-message b{font-size:11px;color:#7d6537}.hussein-razan-message p{font-size:13px;line-height:1.9;margin:5px 0;overflow-wrap:anywhere}.hussein-razan-message small{display:block;color:#8d98a2;font-size:9px}
+.hussein-razan-compose textarea{width:100%;resize:vertical;border:1px solid #dfe6e1;border-radius:12px;padding:12px;font:inherit;font-size:13px;outline:none}
+.hussein-razan-compose textarea:focus{border-color:#d3ad69;box-shadow:0 0 0 3px #d3ad6920}
+.hussein-razan-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:9px}
+@media(max-width:600px){.hussein-razan-panel{padding:12px}.hussein-razan-messages{height:48vh;min-height:220px}.hussein-razan-message{max-width:94%}.hussein-razan-actions>*{flex:1}}
