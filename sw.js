@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.10.14-push-attendance';
+const BUILD='V1.10.15-attendance-action';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
@@ -44,7 +44,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&path.endsWith('/employee.html')){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','V1.10.14');
+    freshUrl.searchParams.set('refresh','V1.10.15');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
@@ -107,6 +107,8 @@ self.addEventListener('push',event=>{
    timestamp:Date.parse(payload.created_at)||Date.now(),
    dir:'rtl',lang:'ar',visibility:'public',renotify:false,silent:false,
    vibrate:(kind==='prayer'||kind==='attendance_reminder')?[180,90,180]:undefined,
+   requireInteraction:kind==='attendance_reminder',
+   actions:kind==='attendance_reminder'?[{action:'attendance',title:'سجّل حضورك'}]:[],
    data:{url,createdAt:payload.created_at||null},tag
   });
  })());
