@@ -33,7 +33,7 @@ async function signedInEmployee(req: Request) {
     .select("id,name,role,active")
     .eq("user_id", data.user.id)
     .maybeSingle();
-  const isHusseinAccount = employee?.id === "74ff28ec-c7c0-4ea4-977a-96349156b720" && employee?.role === "admin";
+  const isHusseinAccount = employee?.id === "74ff28ec-c7c0-4ea4-977a-96349156b720" && ["admin", "hussein"].includes(employee?.role);
   if (employeeError || !employee?.active || !(employee.role === "employee" || isHusseinAccount)) return null;
   return employee;
 }
@@ -63,6 +63,40 @@ async function gemini(contents: unknown[], systemInstruction: string, maxOutputT
     .join("").trim();
   if (!text) throw new Error("لم يصل رد نصي من Gemini");
   return text;
+}
+
+async function geminiSpeech(text: string) {
+  if (!geminiKey) return null;
+  const response = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
+      body: JSON.stringify({
+        contents: [{
+          role: "user",
+          parts: [{
+            text,
+            speechMetadata: {
+              style: "Speak in natural Egyptian Arabic with a clear Cairene accent. Warm, friendly adult female voice, conversational and reassuring, natural Egyptian pronunciation, moderate pace, soft expressive intonation. Read only the supplied text."
+            }
+          }]
+        }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { voice: "Kore" } }
+        }
+      }),
+    },
+  );
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    console.warn("Gemini TTS unavailable", response.status, payload?.error?.status || "provider error");
+    return null;
+  }
+  const part = (payload?.candidates?.[0]?.content?.parts || []).find((item: any) => item?.inlineData?.data);
+  if (!part?.inlineData?.data) return null;
+  return { audio: part.inlineData.data as string, mimeType: String(part.inlineData.mimeType || "audio/wav") };
 }
 
 async function prayerTimes() {
@@ -139,7 +173,7 @@ Deno.serve(async (req: Request) => {
     const prayerLine = timings
       ? `مواقيت الصلاة اليوم في الجيزة: الفجر ${timings.fajr}، الظهر ${timings.dhuhr}، العصر ${timings.asr}، المغرب ${timings.maghrib}، العشاء ${timings.isha}. لا تدّعي أن وقت صلاة دخل إلا إذا قارنت الوقت الحالي بهذه المواقيت.`
       : "ذكّر بالصلاة بلطف دون اختراع مواقيت أو أوقات.";
-    const isHussein = employee.id === "74ff28ec-c7c0-4ea4-977a-96349156b720";
+    const isHussein = employee.id === "74ff28ec-c7c0-4ea4-977a-96349156b720" && ["admin", "hussein"].includes(employee.role);
     const accountDescription = isHussein ? "أنتِ رزان، المساعدة الشخصية الخاصة بحسين، مشرف الإدارة." : "أنتِ رزان، المساعدة الودودة الخاصة بموظف شركة الخليفة.";
     const audienceRules = isHussein ? "هذه محادثة خاصة بحسين فقط. لا تدّعي أنك تتابعين الموظفين أو تطلعين على ملفاتهم، ولا تكشفي أي بيانات تخص أي موظف. دورك هنا الدعم الشخصي والحوار اللطيف والتشجيع على الصلاة والقرآن." : "هذه محادثة خاصة بالموظف فقط، ولا تكشفي أي بيانات تخص موظفين آخرين.";
     const system = `${accountDescription} تتحدثين باللهجة المصرية الطبيعية، بأسلوب أنثوي هادئ ورقيق ومحترم، فيه مودة إنسانية غير رومانسية ولا غزل ولا تعلق عاطفي. خاطبي صاحب الحساب باسمه: ${employee.name}. ${audienceRules}
@@ -184,7 +218,8 @@ ${prayerLine}
         console.warn("Razan memory compaction skipped:", String(memoryError));
       }
     }
-    return reply({ success: true, answer, memoryUpdated, model: MODEL });
+    const speech = body?.voice === true ? await geminiSpeech(answer.slice(0, 1200)).catch((speechError) => { console.warn("Razan speech generation skipped:", String(speechError)); return null; }) : null;
+    return reply({ success: true, answer, memoryUpdated, model: MODEL, audio: speech?.audio || null, audioMimeType: speech?.mimeType || null });
   } catch (error) {
     console.error("razan-chat error", error);
     const status = Number((error as any)?.status || 500);
