@@ -87,7 +87,7 @@ async function loadEmployeePrayerTimes(){
 function speakEmployeeRazan(text){
  if(!('speechSynthesis'in window)||!text)return;window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,5000));utterance.lang='ar-EG';utterance.rate=.94;utterance.pitch=1.02;
- const voices=window.speechSynthesis.getVoices()||[];utterance.voice=voices.find(v=>/^ar(-|_)?EG/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null;window.speechSynthesis.speak(utterance);
+ const voices=window.speechSynthesis.getVoices()||[];utterance.voice=voices.find(v=>/^ar(-|_)?EG/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null;utterance.onend=()=>{if(employeeRazanVoiceMode)setTimeout(startEmployeeRazanVoice,500)};window.speechSynthesis.speak(utterance);
 }
 function stopEmployeeRazanVoice(){
  employeeRazanVoiceMode=false;if(employeeRazanRecognition){try{employeeRazanRecognition.stop()}catch{}employeeRazanRecognition=null}
