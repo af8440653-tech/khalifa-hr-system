@@ -1,7 +1,7 @@
 {
-  "version": "B1.3",
+  "version": "B1.4",
   "publishedAt": "2026-12-15",
   "product": "Khalifa HR — Hussein Portal",
   "updateMode": "prompt-once",
-  "releaseNote": "B1.3: إصلاح فتح محادثة رزان لحساب حسين."
+  "releaseNote": "B1.3: إصلاح انتظار تثبيت Service Worker، إضافة مهلة لتنزيل ملفات التخزين، وضمان تفعيل العامل الجديد قبل إعادة تحميل صفحة حسين."
 }
