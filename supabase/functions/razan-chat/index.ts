@@ -84,7 +84,7 @@ async function geminiSpeech(text: string) {
         }],
         generationConfig: {
           responseModalities: ["AUDIO"],
-          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+          speechConfig: { voiceConfig: { voice: "Kore" } }
         }
       }),
     },
