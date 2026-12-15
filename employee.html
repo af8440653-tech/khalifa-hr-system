@@ -62,6 +62,12 @@
 #holidaySoundButton{padding:9px 16px;border:1px solid #e9ca7a;border-radius:22px;background:#ffffff12;color:#fff1c6;font-weight:700;font-size:11px}
 @keyframes holidayBlink{to{opacity:.45;filter:brightness(1.8)}}@keyframes holidaySnow{50%{transform:translateY(18px)}}@keyframes holidayOrbit{to{transform:rotate(360deg)}}
 @media(max-width:520px){.gamer-game-grid{gap:10px}.gamer-game-card{padding:16px 8px}.gamer-room-heading{gap:10px}.gamer-heading-icon{width:54px;height:54px}.holiday-card{padding:28px 12px}}
+@keyframes holiday3DEntrance{0%{opacity:0;transform:perspective(1100px) rotateX(22deg) rotateY(-12deg) translateY(55px) scale(.82)}100%{opacity:1;transform:perspective(1100px) rotateX(0) rotateY(0) translateY(0) scale(1)}}
+@keyframes santaFloat3D{0%,100%{transform:perspective(700px) translateY(0) rotateY(-5deg) rotateX(1deg)}50%{transform:perspective(700px) translateY(-10px) rotateY(5deg) rotateX(-2deg)}}
+.holiday-card{transform-style:preserve-3d;animation:holiday3DEntrance .9s cubic-bezier(.2,.8,.2,1) both;}
+.holiday-santa{transform-style:preserve-3d;animation:santaFloat3D 3.2s ease-in-out infinite;filter:drop-shadow(0 18px 18px #082b4b99);}
+.holiday-year{transform:translateZ(28px);text-shadow:0 2px 0 #23679c,0 5px 0 #164e7e,0 10px 22px #082c5a99;}
+@media(prefers-reduced-motion:reduce){.holiday-card,.holiday-santa{animation:none!important}}
 </style>
 </head>
 <body>
