@@ -127,3 +127,25 @@ select cron.alter_job(
     );
   $cron$
 );
+
+-- Keep prayer reminders for one day, then clear them from the employee inbox.
+create or replace function public.cleanup_khalifa_razan_notifications()
+returns integer
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+  removed_count integer := 0;
+begin
+  delete from public.notifications
+  where created_at < now() - interval '24 hours'
+    and (
+      title like 'رزان:%'
+      or title = 'رسالة تحفيزية من رزان'
+      or title like 'حان الآن موعد صلاة %'
+    );
+  get diagnostics removed_count = row_count;
+  return removed_count;
+end;
+$function$;
