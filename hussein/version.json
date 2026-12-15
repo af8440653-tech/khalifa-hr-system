@@ -1,7 +1,7 @@
 {
-  "version": "B1.2",
+  "version": "B1.3",
   "publishedAt": "2026-12-15",
   "product": "Khalifa HR — Hussein Portal",
   "updateMode": "prompt-once",
-  "releaseNote": "B1.2: إضافة تبويب رزان الخاص بحسين مع المحادثة النصية والصوت العربي."
+  "releaseNote": "B1.3: إصلاح فتح محادثة رزان لحساب حسين."
 }
