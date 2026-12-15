@@ -153,7 +153,7 @@ async function employeeOffice(){if(manager())return;try{if('serviceWorker'in nav
   rows(sb.from('notifications').select('id,title,body,created_at,read_at').eq('employee_id',profile.id).order('created_at',{ascending:false}).limit(20))
  ]);
  const record=a.find(x=>x.work_date===today());
- const freshRazanNotifications=n.filter(x=>!((x.title||'').startsWith('رزان:')||(x.title||'')==='رسالة تحفيزية من رزان')||Date.now()-new Date(x.created_at).getTime()<86400000);
+ const freshRazanNotifications=n.filter(x=>{const title=x.title||'';const razanNotice=title.startsWith('رزان:')||title==='رسالة تحفيزية من رزان'||title.startsWith('حان الآن موعد صلاة ');return !razanNotice||Date.now()-new Date(x.created_at).getTime()<86400000});
  $('employeeOfficeAvatar').innerHTML=profile.avatar_url?'<img src="'+esc(profile.avatar_url)+'" alt="صورة '+esc(profile.name)+'">':esc((profile.name||'خ').trim().charAt(0)||'خ');$('employeeOfficeWelcome').textContent='أهلاً بيك، '+profile.name;$('employeeOfficeJob').textContent=employeeDisplayTitle();
  $('employeeOfficeDate').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Africa/Cairo'});
  $('employeeOfficePhoto').src=profile.avatar_url||DEFAULT_AVATAR;$('employeeOfficeAvatarLabel').textContent=profile.avatar_url?'تغيير صورتي الشخصية':'رفع صورتي الشخصية';$('employeeOfficeAvatarHint').textContent='تقدر تغيّر صورتك في أي وقت · JPG أو PNG أو WEBP · حتى 5 ميجابايت';
