@@ -77,7 +77,7 @@ function cairoClock(now = new Date()) {
 }
 
 function parsePrayerMinute(value: unknown): number | null {
-  const match = String(value ?? "").match(/(\\d{1,2}):(\\d{2})/);
+  const match = String(value ?? "").match(/(\d{1,2}):(\d{2})/);
   if (!match) return null;
   const hour = Number(match[1]);
   const minute = Number(match[2]);
@@ -91,7 +91,7 @@ function parsePrayerMinute(value: unknown): number | null {
 function normalizeTimings(raw: Record<string, unknown>) {
   const result: Record<string, string> = {};
   for (const prayer of PRAYERS) {
-    const match = String(raw[prayer.apiKey] ?? "").match(/(\\d{1,2}:\\d{2})/);
+    const match = String(raw[prayer.apiKey] ?? "").match(/(\d{1,2}:\d{2})/);
     if (!match || parsePrayerMinute(match[1]) === null) {
       throw new Error(`Invalid AlAdhan timing for ${prayer.apiKey}`);
     }
