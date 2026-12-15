@@ -84,6 +84,9 @@ async function loadEmployeePrayerTimes(){
  host.innerHTML='<b>مواقيت الصلاة · الجيزة</b><span>الفجر '+esc(t.fajr)+'</span><span>الظهر '+esc(t.dhuhr)+'</span><span>العصر '+esc(t.asr)+'</span><span>المغرب '+esc(t.maghrib)+'</span><span>العشاء '+esc(t.isha)+'</span>';
  }catch{host.textContent='مواقيت الصلاة غير متاحة الآن.'}
 }
+function playEmployeeRazanAudio(base64,mimeType='audio/wav'){
+ try{const raw=atob(base64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const url=URL.createObjectURL(new Blob([bytes],{type:mimeType}));const audio=new Audio(url);audio.onended=()=>{URL.revokeObjectURL(url);if(employeeRazanVoiceMode)setTimeout(startEmployeeRazanVoice,350)};audio.onerror=()=>{URL.revokeObjectURL(url);speakEmployeeRazan($('employeeRazanMessages')?.querySelector('.razan-assistant:last-child p')?.textContent||'')};audio.play().catch(()=>{URL.revokeObjectURL(url);speakEmployeeRazan($('employeeRazanMessages')?.querySelector('.razan-assistant:last-child p')?.textContent||'')});}catch{const fallback=$('employeeRazanMessages')?.querySelector('.razan-assistant:last-child p')?.textContent||'';speakEmployeeRazan(fallback)}
+}
 function speakEmployeeRazan(text){
  if(!('speechSynthesis'in window)||!text)return;window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,5000));utterance.lang='ar-EG';utterance.rate=.94;utterance.pitch=1.02;
@@ -112,11 +115,11 @@ async function sendEmployeeRazanMessage(event){
  const pending=document.createElement('article');pending.className='razan-message razan-user';pending.innerHTML='<div class="razan-message-label">أنت</div><p></p>';pending.querySelector('p').textContent=message;host.appendChild(pending);
  const typing=document.createElement('div');typing.className='razan-typing';typing.textContent='رزان بتكتب لك...';host.appendChild(typing);host.scrollTop=host.scrollHeight;
  try{
-  const {data,error}=await sb.functions.invoke('razan-chat',{body:{message}});
+  const {data,error}=await sb.functions.invoke('razan-chat',{body:{message,voice:employeeRazanVoiceMode}});
   if(error){let detail='تعذر الاتصال برزان.';try{const payload=await error.context.json();detail=payload.error||detail}catch{}throw Error(detail)}
   if(!data?.success)throw Error(data?.error||'رزان مش قادرة ترد دلوقتي.');
   await loadEmployeeRazanHistory();
-  if(employeeRazanVoiceMode&&data.answer)speakEmployeeRazan(data.answer);
+  if(employeeRazanVoiceMode&&data.answer){if(data.audio)playEmployeeRazanAudio(data.audio,data.audioMimeType||'audio/wav');else speakEmployeeRazan(data.answer)}
   if(data.memoryUpdated)toast('رزان حدّثت ذاكرتها واحتفظت بالمعلومات المهمة فقط.');
  }catch(e){typing.remove();$('employeeChatError').textContent=e.message||'حصل خطأ في المحادثة.';fail(e);if(input)input.value=message}
  finally{if(button)button.disabled=false}
