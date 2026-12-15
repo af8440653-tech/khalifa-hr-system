@@ -43,4 +43,4 @@ jobs:
           deno-version: v2.x
 
       - name: Type-check prayer dispatcher
-        run: deno check --no-lock supabase/functions/dispatch-prayer-notifications/index.ts
+        run: deno check --no-lock supabase/functions/prayer-notifications/index.ts
