@@ -652,3 +652,10 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .razan-compose{background:#fff}
 .razan-send{background:linear-gradient(145deg,#a38bdc,#64508e);box-shadow:0 5px 12px #64508e35}
 @media(max-width:520px){.employee-chat-choice-grid{gap:9px}.employee-chat-choice{padding:13px 11px}.employee-chat-choice b{font-size:15px}.employee-chat-choice small{font-size:9px}.employee-chat-room-title h2{font-size:19px}.employee-chat-messages{height:54vh;min-height:240px;padding:10px}.employee-chat-message{max-width:96%}.employee-chat-panel-head{padding:10px}.employee-chat-head-title small{font-size:8px}.employee-prayer-times{justify-content:flex-start}.employee-prayer-times span{padding:2px 4px}}
+
+/* Razan Arabic voice conversation */
+.razan-voice-button,.razan-voice-stop{border:1px solid #d8e7df;background:#f0f8f3;color:#236746;border-radius:12px;padding:9px 11px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}
+.razan-voice-button.is-listening{background:#fff0ed;border-color:#efb4a8;color:#b33b32;animation:razanListening 1.2s ease-in-out infinite}
+.razan-voice-stop{background:#f7f1ef;color:#8e5147;padding:9px 12px}
+@keyframes razanListening{50%{box-shadow:0 0 0 5px #e66a4b20}}
+@media(max-width:560px){.razan-voice-button{font-size:10px;padding:8px 7px}.razan-voice-stop{padding:8px}}
