@@ -1,12 +1,12 @@
 'use strict';
-const BUILD='B1.3';
+const BUILD='B1.4';
 const CACHE='khalifa-hussein-shell-'+BUILD;
 const CORE=['./','./index.html','./styles.css','./app.js','../supabase-config.js','./manifest.webmanifest','./update.js','./khalifa-logo.js','../khalifa-logo.jpg','./version.json'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   await Promise.all(CORE.map(async path=>{
-   try{const url=new URL(path,self.registration.scope);url.searchParams.set('v',BUILD);const res=await fetch(new Request(url.href,{cache:'reload'}));if(res.ok)await cache.put(path,res)}catch(e){console.warn('Precache skipped:',path,e)}
+   try{const url=new URL(path,self.registration.scope);url.searchParams.set('v',BUILD);const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6500);try{const res=await fetch(new Request(url.href,{cache:'reload',signal:controller.signal}));if(res.ok)await cache.put(path,res)}finally{clearTimeout(timer)}}catch(e){console.warn('Precache skipped:',path,e)}
   }));
   // Keep the new worker waiting until the user confirms the in-app update.
  })());
