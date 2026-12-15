@@ -104,7 +104,7 @@ self.addEventListener('push',event=>{
   await self.registration.showNotification(title,{
    body,icon:logo,badge:logo,image:logo,
    timestamp:Date.parse(payload.created_at)||Date.now(),
-   dir:'rtl',lang:'ar',visibility:'public',renotify:false,
+   dir:'rtl',lang:'ar',visibility:'public',renotify:false,silent:false,
    data:{url,createdAt:payload.created_at||null},tag
   });
  })());
