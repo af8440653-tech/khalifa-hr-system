@@ -1,0 +1,46 @@
+name: Validate prayer notification feature
+
+on:
+  push:
+    branches:
+      - feature/prayer-time-notifications
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate employee app scripts
+        run: |
+          node --check app.js
+          node --check sw.js
+          node -e "const fs=require('fs');JSON.parse(fs.readFileSync('version.json','utf8'));"
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('employee.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1].trim())
+            .filter(Boolean);
+          for (const [index, script] of scripts.entries()) {
+            new Function(script);
+          }
+          console.log('Validated', scripts.length, 'inline employee HTML scripts.');
+          NODE
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check prayer dispatcher
+        run: deno check --no-lock supabase/functions/dispatch-prayer-notifications/index.ts
