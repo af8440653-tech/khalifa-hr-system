@@ -23,7 +23,7 @@ let husseinRazanVoiceMode=false,husseinRazanRecognition=null;
 function speakHusseinRazan(text){
  if(!('speechSynthesis'in window)||!text)return;speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(String(text).slice(0,5000));u.lang='ar-EG';u.rate=.94;u.pitch=1.02;
- const voices=speechSynthesis.getVoices()||[];u.voice=voices.find(v=>/^ar(-|_)?EG/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null;speechSynthesis.speak(u);
+ const voices=speechSynthesis.getVoices()||[];u.voice=voices.find(v=>/^ar(-|_)?EG/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null;u.onend=()=>{if(husseinRazanVoiceMode)setTimeout(startHusseinRazanVoice,500)};speechSynthesis.speak(u);
 }
 function stopHusseinRazanVoice(){
  husseinRazanVoiceMode=false;if(husseinRazanRecognition){try{husseinRazanRecognition.stop()}catch{}husseinRazanRecognition=null}
