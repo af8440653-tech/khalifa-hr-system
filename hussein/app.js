@@ -17,7 +17,7 @@ function connectEmployeePresence(){if(!sb||!profile||presenceChannel)return;cons
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3500)}
 function fail(e){console.error(e);toast(e?.message||'حصل خطأ. حاول مرة تانية.')}
 async function rows(q){const {data,error}=await q;if(error)throw error;return data||[]}
-const titles={dashboard:['الرئيسية','مساحة العمل','إدارة الفريق والملف الشخصي.'],razan:['رزان','محادثتك الخاصة مع رزان','مساعدة صوتية ونصية خاصة بحساب حسين.'],employeeOffice:['مكتبي','مكتبك الشخصي','الحضور والطلبات والإشعارات الخاصة بحسابك.'],employees:['الموظفون','إدارة فريق العمل','إنشاء حسابات الموظفين ومتابعتها.'],attendance:['الحضور والانصراف','تسجيل يوم العمل','سجل الحضور والانصراف الخاص بحسابك.'],loans:['السلف','السلف والمستحقات','طلبات السلف ومراجعتها.'],permissions:['طلبات الإجازة','طلب إجازة','متابعة طلبات الإجازة.'],reports:['التقارير','تقارير العمل','ملخص الحضور خلال الأسبوع.']};
+const titles={dashboard:['الرئيسية','مساحة العمل','إدارة الفريق والملف الشخصي.'],razan:['الأستاذة إيمان','محادثتك الخاصة مع الأستاذة إيمان','مساعدة صوتية ونصية خاصة بحساب حسين.'],employeeOffice:['مكتبي','مكتبك الشخصي','الحضور والطلبات والإشعارات الخاصة بحسابك.'],employees:['الموظفون','إدارة فريق العمل','إنشاء حسابات الموظفين ومتابعتها.'],attendance:['الحضور والانصراف','تسجيل يوم العمل','سجل الحضور والانصراف الخاص بحسابك.'],loans:['السلف','السلف والمستحقات','طلبات السلف ومراجعتها.'],permissions:['طلبات الإجازة','طلب إجازة','متابعة طلبات الإجازة.'],reports:['التقارير','تقارير العمل','ملخص الحضور خلال الأسبوع.']};
 function go(page){if(['attendance','loans','permissions'].includes(page)&&manager())return;if((page==='employees'||page==='reports')&&!manager())return;if(page==='employeeOffice'&&manager())return;if(page==='dashboard'&&!manager())return;if(page==='razan'&&role!=='admin'&&!(role==='hussein'&&profile?.id==='74ff28ec-c7c0-4ea4-977a-96349156b720'))return;if(page==='reports')return;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const t=titles[page];$('crumbPage').textContent=t[0];$('pageTitle').textContent=t[1];$('pageSubtitle').textContent=t[2];({dashboard,razan:()=>{void loadHusseinRazanHistory()},employeeOffice,employees,attendance,loans,permissions,reports}[page]||(()=>{}))()}
 let husseinRazanVoiceMode=false,husseinRazanRecognition=null;
 function playHusseinRazanAudio(base64,mimeType='audio/wav'){
@@ -30,29 +30,29 @@ function speakHusseinRazan(text){
 }
 function stopHusseinRazanVoice(){
  husseinRazanVoiceMode=false;if(husseinRazanRecognition){try{husseinRazanRecognition.stop()}catch{}husseinRazanRecognition=null}
- if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('husseinRazanVoiceButton');if(b){b.classList.remove('is-listening');b.textContent='🎙️ تحدث مع رزان'}
+ if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('husseinRazanVoiceButton');if(b){b.classList.remove('is-listening');b.textContent='🎙️ تحدث مع الأستاذة إيمان'}
 }
 function startHusseinRazanVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!('speechSynthesis'in window)){toast('التحدث الصوتي غير مدعوم هنا. استخدم Chrome حديثًا وفعّل الميكروفون.');return}
  if(husseinRazanRecognition){try{husseinRazanRecognition.stop()}catch{}}
  husseinRazanVoiceMode=true;const rec=new SR();husseinRazanRecognition=rec;rec.lang='ar-EG';rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=1;
- const b=$('husseinRazanVoiceButton');if(b){b.classList.add('is-listening');b.textContent='🔴 رزان بتسمعك...'}
+ const b=$('husseinRazanVoiceButton');if(b){b.classList.add('is-listening');b.textContent='🔴 إيمان بتسمعك...'}
  rec.onresult=ev=>{const words=Array.from(ev.results||[]).map(x=>x[0]?.transcript||'').join(' ').trim();if(words){const input=$('husseinRazanMessage');if(input){input.value=words;input.form?.requestSubmit()}}};
  rec.onerror=ev=>{if(ev.error!=='no-speech'&&ev.error!=='aborted')toast('تعذر سماع الصوت. راجع إذن الميكروفون.')};
- rec.onend=()=>{if(husseinRazanRecognition===rec)husseinRazanRecognition=null;const x=$('husseinRazanVoiceButton');if(x){x.classList.remove('is-listening');x.textContent='🎙️ تحدث مع رزان'}};
+ rec.onend=()=>{if(husseinRazanRecognition===rec)husseinRazanRecognition=null;const x=$('husseinRazanVoiceButton');if(x){x.classList.remove('is-listening');x.textContent='🎙️ تحدث مع الأستاذة إيمان'}};
  try{rec.start()}catch{husseinRazanVoiceMode=false;toast('تعذر تشغيل الميكروفون. حاول مرة أخرى.')}
 }
 async function loadHusseinRazanHistory(){
  if(role!=='hussein'||!sb)return;const host=$('husseinRazanMessages');if(!host)return;
- try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'history'}});if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر تحميل محادثة رزان');
- host.innerHTML=(data.messages||[]).map(m=>'<article class="hussein-razan-message '+(m.role==='user'?'mine':'')+'"><b>'+(m.role==='user'?'حسين':'رزان')+'</b><p>'+esc(m.content).replace(/\n/g,'<br>')+'</p><small>'+new Date(m.created_at).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'})+'</small></article>').join('')||'<div class="empty">السلام عليكم يا حسين، أنا رزان. تحب نتكلم شوية عن يومك أو الصلاة؟</div>';
+ try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'history'}});if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر تحميل محادثة الأستاذة إيمان');
+ host.innerHTML=(data.messages||[]).map(m=>{const assistant=m.role!=='user';const avatar=assistant?'<img src="'+"../assets/file_00000000276881f4bf7d7e3765574837.png"+'" alt="الأستاذة إيمان">':esc((profile?.name||'ح').trim().charAt(0)||'ح');return '<article class="hussein-razan-message '+(assistant?'iman-assistant-message':'mine')+'"><span class="hussein-message-avatar">'+avatar+'</span><div class="hussein-message-bubble"><b>'+(assistant?'الأستاذة إيمان':'حسين')+'</b><p>'+esc(m.content).replace(/\n/g,'<br>')+'</p><small>'+new Date(m.created_at).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'})+'</small></div></article>'}).join('')||'<div class="empty">السلام عليكم يا حسين، أنا الأستاذة إيمان. تحب نتكلم شوية عن يومك أو الصلاة؟</div>';
  host.scrollTop=host.scrollHeight;
  }catch(e){$('husseinRazanError').textContent=e.message||'تعذر تحميل المحادثة.'}
 }
 async function sendHusseinRazanMessage(event){
  event.preventDefault();if(role!=='hussein'||!sb)return;const input=$('husseinRazanMessage'),button=$('husseinRazanForm')?.querySelector('button[type="submit"]'),message=(input?.value||'').trim();if(!message)return;
  input.value='';if(button)button.disabled=true;const host=$('husseinRazanMessages');const pending=document.createElement('article');pending.className='hussein-razan-message mine';pending.innerHTML='<b>حسين</b><p></p>';pending.querySelector('p').textContent=message;host.appendChild(pending);host.scrollTop=host.scrollHeight;
- try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{message,voice:husseinRazanVoiceMode}});if(error){let d='تعذر الاتصال برزان.';try{d=(await error.context.json()).error||d}catch{}throw Error(d)}if(!data?.success)throw Error(data?.error||'رزان مش قادرة ترد دلوقتي.');await loadHusseinRazanHistory();if(husseinRazanVoiceMode&&data.answer){if(data.audio)playHusseinRazanAudio(data.audio,data.audioMimeType||'audio/wav');else speakHusseinRazan(data.answer)}}
+ try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{message,voice:husseinRazanVoiceMode}});if(error){let d='تعذر الاتصال بالأستاذة إيمان.';try{d=(await error.context.json()).error||d}catch{}throw Error(d)}if(!data?.success)throw Error(data?.error||'الأستاذة إيمان مش قادرة ترد دلوقتي.');await loadHusseinRazanHistory();if(husseinRazanVoiceMode&&data.answer){if(data.audio)playHusseinRazanAudio(data.audio,data.audioMimeType||'audio/wav');else speakHusseinRazan(data.answer)}}
  catch(e){$('husseinRazanError').textContent=e.message||'حصل خطأ في المحادثة.';fail(e);input.value=message}
  finally{if(button)button.disabled=false}
 }

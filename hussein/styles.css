@@ -375,3 +375,10 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .hussein-razan-compose textarea:focus{border-color:#d3ad69;box-shadow:0 0 0 3px #d3ad6920}
 .hussein-razan-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:9px}
 @media(max-width:600px){.hussein-razan-panel{padding:12px}.hussein-razan-messages{height:48vh;min-height:220px}.hussein-razan-message{max-width:94%}.hussein-razan-actions>*{flex:1}}
+
+/* B1.6 — الأستاذة إيمان في لوحة حسين */
+.iman-nav-avatar{width:24px;height:24px;flex:0 0 24px;display:inline-flex;overflow:hidden;border-radius:50%;vertical-align:middle;border:1px solid #ffffff55}.iman-nav-avatar img{width:100%;height:100%;object-fit:cover}
+.hussein-razan-avatar.iman-hussein-avatar{overflow:hidden;border-radius:50%;padding:0;background:#fff;border:2px solid #e5d7ed}.iman-hussein-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.hussein-razan-message{display:flex;align-items:flex-end;gap:9px;max-width:94%;padding:0;background:transparent;border:0;box-shadow:none}.hussein-razan-message.mine{flex-direction:row-reverse;align-self:flex-end}.hussein-razan-message.iman-assistant-message{align-self:flex-start}
+.hussein-message-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#e9edf2;color:#35495d;font-size:12px;font-weight:900}.hussein-message-avatar img{width:100%;height:100%;object-fit:cover}
+.hussein-message-bubble{min-width:0;max-width:calc(100% - 43px);padding:10px 13px;border:1px solid #e8e1f4;border-radius:15px 15px 15px 4px;background:#fff;box-shadow:0 4px 12px #30244c0b}.hussein-razan-message.mine .hussein-message-bubble{background:#eaf5ff;border-color:#d8eafb;border-radius:15px 15px 4px 15px}.hussein-message-bubble b{display:block;font-size:11px;color:#76618c}.hussein-message-bubble p{margin:5px 0;font-size:13px;line-height:1.9;overflow-wrap:anywhere}.hussein-message-bubble small{display:block;text-align:left;color:#8d98a2;font-size:9px}
