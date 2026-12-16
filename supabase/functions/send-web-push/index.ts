@@ -104,9 +104,9 @@ Deno.serve(async (req: Request) => {
     );
 
     const notificationAnchor = "#notification-" + encodeURIComponent(String(notification.id));
-    const targetUrl = employee.role === "employee"
+    const targetUrl = String(notification.target_url || (employee.role === "employee"
       ? "/khalifa-hr-system/employee.html" + notificationAnchor
-      : "/khalifa-hr-system/" + notificationAnchor;
+      : "/khalifa-hr-system/" + notificationAnchor));
     const payload = JSON.stringify({
       title: notification.title || "إشعار من شركة الخليفة",
       body: notification.body || "لديك تحديث جديد من الإدارة",
@@ -114,6 +114,8 @@ Deno.serve(async (req: Request) => {
       created_at: notification.created_at || new Date().toISOString(),
       url: targetUrl,
       tag: "khalifa-" + notification.id,
+      avatar_url: notification.avatar_url || null,
+      icon: notification.avatar_url || null,
     });
 
     let sent = 0;
