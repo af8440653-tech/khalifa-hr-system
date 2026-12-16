@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.10.20-iman-avatar-chat-logos';
+const BUILD='V1.10.21-iman-memory-chat-push';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/file_00000000276881f4bf7d7e3765574837.png','./version.json'];
 self.addEventListener('install',event=>{
@@ -103,8 +103,9 @@ self.addEventListener('push',event=>{
  event.waitUntil((async()=>{
   await closeExpiredRazanNotifications();
   const logo=new URL('khalifa-logo.jpg',self.registration.scope).href;
+  const senderImage=String(payload.avatar_url||payload.icon||logo);
   await self.registration.showNotification(title,{
-   body,icon:logo,badge:logo,image:logo,
+   body,icon:senderImage,badge:logo,image:senderImage,
    timestamp:Date.parse(payload.created_at)||Date.now(),
    dir:'rtl',lang:'ar',visibility:'public',renotify:false,silent:false,
    vibrate:(kind==='prayer'||kind==='attendance_reminder')?[180,90,180]:undefined,
