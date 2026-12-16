@@ -62,7 +62,7 @@ async function pushToEmployee(employeeId: string, notification: Record<string, u
   let sent = 0;
   const payload = JSON.stringify({
     title: notification.title, body: notification.body, kind: notification.kind,
-    created_at: notification.created_at, url: kind === "attendance_reminder" ? "/khalifa-hr-system/employee.html#employeeOfficeAttendanceAction" : "/khalifa-hr-system/employee.html",
+    created_at: notification.created_at, url: notification.kind === "attendance_reminder" ? "/khalifa-hr-system/employee.html#employeeOfficeAttendanceAction" : "/khalifa-hr-system/employee.html",
     tag: `khalifa-${notification.id}`,
   });
   await Promise.all(list.map(async (sub: any) => {
@@ -120,7 +120,7 @@ Deno.serve(async (req: Request) => {
       prayerCode = prayer.code;
       for (const employee of employees || []) {
         sent += await createAndSend(employee.id, local.date, `prayer_${prayer.code}`,
-          `رزان تذكّرك بالصلاة · ${prayer.name}`, prayer.body, "prayer", subscriptions || [], vapid);
+          `حان وقت صلاة ${prayer.name} · شركة الخليفة`, prayer.body, "prayer", subscriptions || [], vapid);
       }
     }
 
