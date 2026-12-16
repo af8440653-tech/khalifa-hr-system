@@ -73,10 +73,10 @@ async function loadEmployeeRazanHistory(){
  employeeRazanHistoryLoading=true;
  try{
   const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'history'}});
-  if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر تحميل محادثة رزان.');
-  const host=$('employeeRazanMessages');host.innerHTML=(data.messages||[]).map(m=>'<article class="razan-message '+(m.role==='user'?'razan-user':'razan-assistant')+'"><div class="razan-message-label">'+(m.role==='user'?'أنت':'رزان')+'</div><p>'+esc(m.content).replace(/\n/g,'<br>')+'</p><time>'+employeeChatTime(m.created_at)+'</time></article>').join('')||'<div class="razan-welcome"><span>🌙</span><b>السلام عليكم يا '+esc(profile?.name||'صاحبي')+'</b><p>أنا رزان، موجودة أساعدك وأسمعك. عامل إيه النهارده؟ وطمنتني صليت؟</p></div>';
+  if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر تحميل محادثة الأستاذة فهيمة.');
+  const host=$('employeeRazanMessages');host.innerHTML=(data.messages||[]).map(m=>'<article class="razan-message '+(m.role==='user'?'razan-user':'razan-assistant')+'"><div class="razan-message-label">'+(m.role==='user'?'أنت':'الأستاذة فهيمة')+'</div><p>'+esc(m.content).replace(/\n/g,'<br>')+'</p><time>'+employeeChatTime(m.created_at)+'</time></article>').join('')||'<div class="razan-welcome"><span>🌙</span><b>السلام عليكم يا '+esc(profile?.name||'صاحبي')+'</b><p>أنا الأستاذة فهيمة، موجودة أساعدك وأسمعك. عامل إيه النهارده؟ وطمنتني صليت؟</p></div>';
   host.scrollTop=host.scrollHeight;
- }catch(e){$('employeeChatError').textContent=e.message||'تعذر تحميل محادثة رزان.'}finally{employeeRazanHistoryLoading=false}
+ }catch(e){$('employeeChatError').textContent=e.message||'تعذر تحميل محادثة الأستاذة فهيمة.'}finally{employeeRazanHistoryLoading=false}
 }
 async function loadEmployeePrayerTimes(){
  const host=$('employeePrayerTimes');if(!host||manager())return;
@@ -94,16 +94,16 @@ function speakEmployeeRazan(text){
 }
 function stopEmployeeRazanVoice(){
  employeeRazanVoiceMode=false;if(employeeRazanRecognition){try{employeeRazanRecognition.stop()}catch{}employeeRazanRecognition=null}
- if('speechSynthesis'in window)window.speechSynthesis.cancel();const b=$('employeeRazanVoiceButton');if(b){b.classList.remove('is-listening');b.textContent='🎙️ تحدث مع رزان'}
+ if('speechSynthesis'in window)window.speechSynthesis.cancel();const b=$('employeeRazanVoiceButton');if(b){b.classList.remove('is-listening');b.textContent='🎙️ تحدث مع الأستاذة فهيمة'}
 }
 function startEmployeeRazanVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!('speechSynthesis'in window)){toast('التحدث الصوتي غير مدعوم هنا. استخدم Chrome حديثًا وفعّل الميكروفون.');return}
  if(employeeRazanRecognition){try{employeeRazanRecognition.stop()}catch{}}
  employeeRazanVoiceMode=true;const rec=new SR();employeeRazanRecognition=rec;rec.lang='ar-EG';rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=1;
- const b=$('employeeRazanVoiceButton');if(b){b.classList.add('is-listening');b.textContent='🔴 رزان بتسمعك...'}
+ const b=$('employeeRazanVoiceButton');if(b){b.classList.add('is-listening');b.textContent='🔴 الأستاذة فهيمة بتسمعك...'}
  rec.onresult=ev=>{const words=Array.from(ev.results||[]).map(x=>x[0]?.transcript||'').join(' ').trim();if(words){const input=$('employeeRazanMessage');if(input){input.value=words;input.form?.requestSubmit()}}};
  rec.onerror=ev=>{if(ev.error!=='no-speech'&&ev.error!=='aborted')toast('تعذر سماع الصوت. راجع إذن الميكروفون.')};
- rec.onend=()=>{if(employeeRazanRecognition===rec)employeeRazanRecognition=null;const x=$('employeeRazanVoiceButton');if(x){x.classList.remove('is-listening');x.textContent='🎙️ تحدث مع رزان'}};
+ rec.onend=()=>{if(employeeRazanRecognition===rec)employeeRazanRecognition=null;const x=$('employeeRazanVoiceButton');if(x){x.classList.remove('is-listening');x.textContent='🎙️ تحدث مع الأستاذة فهيمة'}};
  try{rec.start()}catch{employeeRazanVoiceMode=false;toast('تعذر تشغيل الميكروفون. حاول مرة أخرى.')}
 }
 
@@ -113,14 +113,14 @@ async function sendEmployeeRazanMessage(event){
  if(message.length>2000)throw Error('الرسالة طويلة جدًا.');
  const host=$('employeeRazanMessages');input.value='';if(button)button.disabled=true;
  const pending=document.createElement('article');pending.className='razan-message razan-user';pending.innerHTML='<div class="razan-message-label">أنت</div><p></p>';pending.querySelector('p').textContent=message;host.appendChild(pending);
- const typing=document.createElement('div');typing.className='razan-typing';typing.textContent='رزان بتكتب لك...';host.appendChild(typing);host.scrollTop=host.scrollHeight;
+ const typing=document.createElement('div');typing.className='razan-typing';typing.textContent='الأستاذة فهيمة بتكتب لك...';host.appendChild(typing);host.scrollTop=host.scrollHeight;
  try{
   const {data,error}=await sb.functions.invoke('razan-chat',{body:{message,voice:employeeRazanVoiceMode}});
-  if(error){let detail='تعذر الاتصال برزان.';try{const payload=await error.context.json();detail=payload.error||detail}catch{}throw Error(detail)}
-  if(!data?.success)throw Error(data?.error||'رزان مش قادرة ترد دلوقتي.');
+  if(error){let detail='تعذر الاتصال بالأستاذة فهيمة.';try{const payload=await error.context.json();detail=payload.error||detail}catch{}throw Error(detail)}
+  if(!data?.success)throw Error(data?.error||'الأستاذة فهيمة مش قادرة ترد دلوقتي.');
   await loadEmployeeRazanHistory();
   if(employeeRazanVoiceMode&&data.answer){if(data.audio)playEmployeeRazanAudio(data.audio,data.audioMimeType||'audio/wav');else speakEmployeeRazan(data.answer)}
-  if(data.memoryUpdated)toast('رزان حدّثت ذاكرتها واحتفظت بالمعلومات المهمة فقط.');
+  if(data.memoryUpdated)toast('الأستاذة فهيمة حدّثت ذاكرتها واحتفظت بالمعلومات المهمة فقط.');
  }catch(e){typing.remove();$('employeeChatError').textContent=e.message||'حصل خطأ في المحادثة.';fail(e);if(input)input.value=message}
  finally{if(button)button.disabled=false}
 }
@@ -179,7 +179,7 @@ async function employeeOffice(){if(manager())return;try{if('serviceWorker'in nav
   rows(sb.from('notifications').select('id,title,body,created_at,read_at').eq('employee_id',profile.id).neq('kind','prayer').order('created_at',{ascending:false}).limit(20))
  ]);
  const record=a.find(x=>x.work_date===today());
- const freshRazanNotifications=n.filter(x=>!((x.title||'').startsWith('رزان:')||(x.title||'')==='رسالة تحفيزية من رزان')||Date.now()-new Date(x.created_at).getTime()<86400000);
+ const freshRazanNotifications=n.filter(x=>!((x.title||'').startsWith('الأستاذة فهيمة:')||(x.title||'')==='رسالة تحفيزية من الأستاذة فهيمة')||Date.now()-new Date(x.created_at).getTime()<86400000);
  $('employeeOfficeAvatar').innerHTML=profile.avatar_url?'<img src="'+esc(profile.avatar_url)+'" alt="صورة '+esc(profile.name)+'">':esc((profile.name||'خ').trim().charAt(0)||'خ');$('employeeOfficeWelcome').textContent='أهلاً بيك، '+profile.name;$('employeeOfficeJob').textContent=employeeDisplayTitle();
  $('employeeOfficeDate').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Africa/Cairo'});
  $('employeeOfficePhoto').src=profile.avatar_url||DEFAULT_AVATAR;$('employeeOfficeAvatarLabel').textContent=profile.avatar_url?'تغيير صورتي الشخصية':'رفع صورتي الشخصية';$('employeeOfficeAvatarHint').textContent='تقدر تغيّر صورتك في أي وقت · JPG أو PNG أو WEBP · حتى 5 ميجابايت';
