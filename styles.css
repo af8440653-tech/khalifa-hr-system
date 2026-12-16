@@ -633,6 +633,12 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .employee-chat-file-hint{display:block;margin-top:6px;color:#8796a6;font-size:9px}
 .employee-chat-error{min-height:0;color:#a43e42;font-size:10px;margin-top:6px}
 .razan-chat-panel{background:linear-gradient(150deg,#fbf9ff,#fff)}
+/* Keep Iman chat compact and fully fitted to the phone viewport */
+.razan-chat-panel{height:76vh;height:76dvh;max-height:680px;min-height:420px;display:flex;flex-direction:column}
+.razan-chat-panel .razan-messages{flex:1 1 auto;min-height:0;height:auto;max-height:none}
+.razan-chat-panel .employee-prayer-times,.razan-chat-panel .razan-compose{flex:0 0 auto}
+@media(max-height:600px){.razan-chat-panel{height:78vh;height:78dvh;min-height:360px}.razan-chat-panel .employee-chat-panel-head{padding:7px 10px}.razan-chat-panel .razan-compose{padding:7px 9px}.razan-chat-panel .employee-chat-tools{margin-bottom:5px}}
+
 .razan-chat-panel .employee-chat-panel-head{background:linear-gradient(120deg,#30274f,#65538d)}
 .employee-prayer-times{display:flex;align-items:center;justify-content:space-around;gap:5px;flex-wrap:wrap;padding:10px 8px;background:#f5f0ff;border-bottom:1px solid #e8e0f6;color:#514477;font-size:9px}
 .employee-prayer-times b{font-size:10px}
