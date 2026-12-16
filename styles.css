@@ -686,3 +686,7 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .razan-user .razan-message-content{background:#eaf5ff;border-color:#d8eafb;border-radius:15px 15px 4px 15px}
 .razan-message-content p{margin:0;color:#34445a;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
 .razan-message-content time{display:block;text-align:left;margin-top:5px;font-size:8px;color:#8b9aab}
+
+
+/* V1.10.22 — Iman HR role label */
+.iman-role-label{display:block!important;margin-top:3px;color:#247c78!important;font-size:10px!important;font-weight:800;letter-spacing:.2px}
