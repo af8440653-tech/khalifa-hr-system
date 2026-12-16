@@ -669,3 +669,20 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .razan-input-row .razan-voice-stop{height:46px;width:38px;padding:0;border-radius:13px}
 .razan-avatar{font-size:18px!important;border-radius:50%!important;box-shadow:0 0 0 3px #ffffff30}
 @media(max-width:560px){.razan-input-row{grid-template-columns:minmax(0,1fr) 42px;gap:7px}.razan-input-row textarea{grid-column:1/-1;min-height:72px;font-size:14px}.razan-input-row .razan-send{grid-column:2;grid-row:2;width:42px;height:42px}.razan-input-row .razan-voice-button{grid-column:1;grid-row:2;width:100%;height:42px}.razan-input-row .razan-voice-stop{grid-column:1/-1;grid-row:3;width:100%;height:34px}}
+
+/* V1.10.20 — Iman and Khalifa chat identities */
+.employee-chat-choice-icon img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit;padding:5px}
+.group-choice .employee-chat-choice-icon{background:#fff;border:1px solid #e4eaf0}
+.razan-choice .employee-chat-choice-icon{overflow:hidden;border-radius:50%;padding:0;background:#fff;border:2px solid #d9c9f0}
+.razan-choice .employee-chat-choice-icon img{padding:0;object-fit:cover}
+.employee-chat-head-icon.razan-avatar{overflow:hidden;border-radius:50%;padding:0;background:#fff;border:2px solid #ffffff80}
+.employee-chat-head-icon.razan-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.razan-message{display:flex;align-items:flex-end;gap:8px;max-width:94%;padding:0;background:transparent;box-shadow:none}
+.razan-message.razan-user{align-self:flex-end;flex-direction:row-reverse}
+.razan-message.razan-assistant{align-self:flex-start}
+.razan-message-avatar{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#e5eaf1;color:#38516a;font-size:11px;font-weight:900}
+.razan-message-avatar img{width:100%;height:100%;object-fit:cover}
+.razan-message-content{min-width:0;max-width:calc(100% - 40px);padding:10px 12px;border:1px solid #e8e1f4;border-radius:15px 15px 15px 4px;background:#fff;box-shadow:0 4px 12px #30244c0b}
+.razan-user .razan-message-content{background:#eaf5ff;border-color:#d8eafb;border-radius:15px 15px 4px 15px}
+.razan-message-content p{margin:0;color:#34445a;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
+.razan-message-content time{display:block;text-align:left;margin-top:5px;font-size:8px;color:#8b9aab}
