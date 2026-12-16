@@ -133,6 +133,29 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return reply({ success: true, messages: (data || []).reverse() });
     }
+    if (body?.action === "clear_history") {
+      const [{ data: oldMessages, error: messagesError }, { data: oldMemory, error: memoryReadError }] = await Promise.all([
+        admin.from("razan_messages").select("role,content,created_at").eq("employee_id", employee.id)
+          .order("created_at", { ascending: false }).limit(160),
+        admin.from("razan_memories").select("memory").eq("employee_id", employee.id).maybeSingle(),
+      ]);
+      if (messagesError) throw messagesError;
+      if (memoryReadError) throw memoryReadError;
+      const priorMemory = String(oldMemory?.memory || "").slice(0, 3500);
+      const conversation = (oldMessages || []).reverse();
+      if (conversation.length) {
+        const summaryPrompt = "حدّث الذاكرة الدائمة لهذا الموظف فقط. ادمج الذاكرة السابقة مع المحادثة الأخيرة واحتفظ بالمعلومات المهمة المستمرة التي صرّح بها بنفسه: التفضيلات وطريقة النداء والاهتمامات والأهداف والخطط وما يحتاج متابعة. لا تحفظ كلمات المرور أو الأكواد أو الأسرار أو البيانات الصحية والمالية الحساسة أو التفاصيل الحميمة أو معلومات الآخرين. احذف المؤقت والمكرر والمنتهي. أعد خلاصة عربية في نقاط لا تتجاوز 1200 حرف. اسم الموظف: " + employee.name + ". الذاكرة السابقة: " + (priorMemory || "لا توجد") + ". المحادثة: " + JSON.stringify(conversation);
+        const compact = await gemini([{ role: "user", parts: [{ text: summaryPrompt }] }],
+          "أنتِ أداة تلخيص ذاكرة خاصة. أعيدي نص الذاكرة فقط دون مقدمة.", 450);
+        const { error: memoryError } = await admin.from("razan_memories").upsert({
+          employee_id: employee.id, memory: compact.slice(0, 3500), updated_at: new Date().toISOString(),
+        }, { onConflict: "employee_id" });
+        if (memoryError) throw memoryError;
+      }
+      const { error: deleteError } = await admin.from("razan_messages").delete().eq("employee_id", employee.id);
+      if (deleteError) throw deleteError;
+      return reply({ success: true, cleared: true, memoryUpdated: conversation.length > 0 });
+    }
 
     const message = String(body?.message || "").trim();
     if (!message || message.length > 2000) return reply({ error: "اكتب رسالة من 1 إلى 2000 حرف." }, 400);
@@ -188,7 +211,7 @@ ${prayerLine}
 ذكّري بالصلاة والذكر بلطف عندما يكون مناسبًا، دون تحويل كل رد إلى موعظة أو الضغط على الموظف. لا تنسبي آية أو حديثًا دون تحقق، ولا تصدري فتوى.
 الخصوصية والذاكرة: لكل موظف سجل محادثة وذاكرة منفصلان مربوطان بمعرّف حسابه فقط. استخدمي ذاكرة صاحب الحساب الحالي فقط: ${memory || "لا توجد تفاصيل محفوظة بعد."} لا تطلعي على ذاكرة أو رسائل أي شخص آخر ولا تذكريها. احتفظي فقط بالمعلومات التي يشاركها الموظف طوعًا وتكون مفيدة لاستمرار المساعدة، مثل طريقة النداء والتفضيلات والاهتمامات والأهداف والخطط العملية. لا تحفظي كلمات المرور أو أسرار الدخول أو أرقام البطاقات أو البيانات المالية/الصحية الحساسة أو التفاصيل الحميمة أو معلومات عن أشخاص آخرين. لا تقولي إنك تحفظين "كل حاجة"؛ وإذا طلب الموظف عدم تذكر معلومة فاحترمي طلبه.
 لا تطلبي كلمات مرور أو أكواد تحقق أو مفاتيح سرية. لا تسايري الكلام الجنسي أو الإيحائي أو الإهانة؛ اطلبي الاحترام بوضوح. في الموضوعات الصحية أو القانونية أو المالية عالية الأهمية، قدّمي معلومات عامة ووضّحي حدودك وشجّعيه على مختص عند اللزوم. أجيبي بوضوح وبأسلوب مصري شعبي طبيعي، ولا تخترعي معلومات عن الموظف أو الشركة.`;
-    const answer = await gemini(history, system, 700);
+    const answer = await gemini(history, system + "\nاختصري ردودك: جملة إلى 3 جمل وبحد أقصى 45 كلمة غالبًا. لا تكرري كلام الموظف ولا تطيلي إلا إذا طلب شرحًا مفصلًا.", 400);
     const { error: saveAnswerError } = await admin.from("razan_messages").insert({
       employee_id: employee.id, role: "assistant", content: answer.slice(0, 6000),
     });
