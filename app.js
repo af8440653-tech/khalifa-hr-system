@@ -154,7 +154,7 @@ function resetEmployeeViewOnPhoneBack(){
  try{history.pushState({khalifaEmployeeHome:true},'',location.href)}catch{}
  if(!$('employeeRazanChatPanel')?.classList.contains('hidden')){stopEmployeeRazanVoice();void clearEmployeeRazanSession()}
  closeEmployeeGroupChat();
- $('employeeChatHome')?.classList.add('hidden');
+ $('employeeChatHome')?.classList.remove('hidden');
  $('employeeGroupChatPanel')?.classList.add('hidden');
  $('employeeRazanChatPanel')?.classList.add('hidden');
  go('employeeOffice');
