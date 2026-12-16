@@ -148,6 +148,43 @@ body{background:radial-gradient(circle at 50% 12%,#2f75d0 0%,#123e82 48%,#061a3d
 .win-title{color:#fff0ad}
 @media(max-width:420px){.board-frame{padding:6px;border-width:3px}.title-card{border-radius:22px}}
 
+
+/* Royal Ludo King finish: preserve the existing employee multiplayer engine. */
+body{background:radial-gradient(circle at 50% 10%,#3984e5 0%,#1552a0 43%,#061a3e 100%);background-attachment:fixed;isolation:isolate}
+body:before{content:"";position:fixed;inset:-60%;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 8deg,rgba(255,255,255,.055) 0deg 9deg,transparent 9deg 18deg);animation:khalifaRoyalRays 58s linear infinite}
+@keyframes khalifaRoyalRays{to{transform:rotate(360deg)}}
+.title-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#2b82e8 0%,#1552a7 52%,#092c68 100%);border:3px solid #ffe39a;border-radius:28px;box-shadow:0 26px 58px #001538bb,inset 0 2px 12px #ffffff55,0 0 34px #80d8ff44}
+.title-card:after{content:"";position:absolute;top:-55%;left:-75%;width:48%;height:210%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:khalifaTitleShine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes khalifaTitleShine{0%,68%{left:-75%}100%{left:140%}}
+.game-logo{position:relative;z-index:1;gap:4px;color:#fff4c9;text-shadow:0 4px 0 #164b8b,0 9px 18px #00183d}
+.game-logo:before{content:"👑";font-size:clamp(34px,9vw,54px);line-height:1;filter:drop-shadow(0 5px 5px #001b49aa);animation:khalifaCrownFloat 2.8s ease-in-out infinite}
+@keyframes khalifaCrownFloat{50%{transform:translateY(-5px) rotate(-2deg)}}
+.game-brand{letter-spacing:7px;color:#dff9ff;text-shadow:0 0 18px #9cecff}
+.game-title-ar{font-size:clamp(30px,7vw,42px);font-weight:1000;color:#fff5d2;text-shadow:0 4px 0 #174b8b,0 9px 20px #001b4a}
+.subtitle{color:#e5f4ff}
+.mode-tab,.ctrl-btn,.small-btn{background:linear-gradient(145deg,#3689ee,#104b9b);border:1px solid #a9dcff;color:#fff;box-shadow:0 4px 0 #092e62,inset 0 1px #ffffff55;transition:transform .15s,filter .15s}
+.mode-tab:active,.ctrl-btn:active,.small-btn:active,.start-btn:active{transform:translateY(3px);filter:brightness(1.08)}
+.mode-tab.active{background:linear-gradient(145deg,#fff0ad,#d69d38);border-color:#fff8d6;color:#233b5b;box-shadow:0 4px 0 #81551d,0 0 18px #fff0a566}
+.lobby-panel{background:linear-gradient(145deg,#104487f2,#082958f7);border:1px solid #86cfff;border-radius:18px;box-shadow:inset 0 1px #ffffff33,0 12px 24px #001b4d77}
+.lobby-panel h3{color:#fff0b5}.lobby-panel p,.hint{color:#d9edff}
+.employee-option,.invite-item{background:linear-gradient(145deg,#286bb8,#123d78);border-color:#8fcaff;color:#fff}
+.start-btn{background:linear-gradient(180deg,#fff1b2,#e2b64f 58%,#b77b27);border:1px solid #fff4c7;color:#1a2d45;box-shadow:0 6px 0 #77501b,0 12px 22px #001b4d99,inset 0 1px #fff;border-radius:15px}
+.team-start-btn{background:linear-gradient(180deg,#b9eaff,#5ca9e6 58%,#2464a5);color:#071f3c;border-color:#e1f6ff;box-shadow:0 6px 0 #123e70,0 12px 22px #001b4d99}
+.board-frame{background:linear-gradient(145deg,#fff0ad 0%,#bd8a3b 25%,#583715 58%,#d7a94e 100%);border:4px solid #ffe39a;border-radius:23px;box-shadow:0 25px 48px #000b,inset 0 3px 9px #fff9,inset 0 -8px 14px #3a250f,0 0 0 3px #6b481e}
+.board{transform:perspective(1100px) rotateX(1.8deg);transform-style:preserve-3d;border:3px solid #77532d;border-radius:10px;box-shadow:0 12px 18px #0008,inset 0 2px 9px #fff,inset 0 -5px 12px #71542d55}
+.cell{box-shadow:inset 1px 1px 2px #fff,inset -1px -1px 2px #8b765344}
+.home-base{transform:translateZ(4px);border:3px solid #78562f;border-radius:8px;box-shadow:0 7px 10px #0006,inset 0 3px 8px #fff9,inset 0 -8px 13px #0005}
+.home-inner{background:linear-gradient(145deg,#fffdf1,#d9c7a3);border:2px solid #8e714a;box-shadow:inset 0 5px 12px #0004,0 3px 8px #0007}
+.home-slot{box-shadow:inset 0 5px 8px #0004,0 3px 5px #fff8}
+.token{transform:translateZ(8px);box-shadow:0 7px 0 #0008,0 11px 13px #0009,inset 0 5px 7px #ffffffd9,inset 0 -8px 9px #0008}
+.dice-box{filter:drop-shadow(0 13px 9px #0009)}
+.dice-face{border:1px solid #fff;border-radius:12px;background:linear-gradient(145deg,#fff 0%,#f4f2e9 48%,#c9c6bc 100%);box-shadow:inset 0 3px 7px #fff,inset 0 -4px 7px #7778,0 2px 4px #0002}
+.dice-face .pip{background:radial-gradient(circle at 30% 25%,#666,#080808 75%);box-shadow:inset 0 1px 2px #000,0 1px 1px #fff}
+.bottom-dock,.voice-panel,.player-card{background:linear-gradient(145deg,#1c4e86,#092b57);border-color:#83bde9;box-shadow:inset 0 1px #ffffff33,0 10px 20px #001b4c88}
+.player-card.active{border-color:#ffe29a;box-shadow:0 0 18px #ffe29a66,inset 0 1px #fff7}
+#lobby-status{color:#fff0b5}
+@media(prefers-reduced-motion:reduce){body:before,.title-card:after,.game-logo:before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -156,7 +193,7 @@ body{background:radial-gradient(circle at 50% 12%,#2f75d0 0%,#123e82 48%,#061a3d
  <div class="game-logo"><span class="game-brand">GAMES</span><span class="game-title-ar">🎲 ليدو</span></div><div class="subtitle">تجربة ليدو ثلاثية الأبعاد · رجالة الخليفة</div>
  <div class="mode-tabs"><button class="mode-tab active" data-mode="ai">🤖 اللعب مع الكمبيوتر</button><button class="mode-tab" data-mode="friends">👥 اللعب مع الأصدقاء</button></div>
  <div id="ai-panel" class="lobby-panel"><h3>اختار عدد اللاعبين</h3><p>حدد عدد المنافسين من 1 إلى 3، ثم ابدأ اللعب.</p><div class="count-picks" id="ai-count-picks"><button type="button" class="count-pick active" data-ai-count="1">1</button><button type="button" class="count-pick" data-ai-count="2">2</button><button type="button" class="count-pick" data-ai-count="3">3</button></div><select id="ai-count" hidden aria-hidden="true"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select><button id="start-ai" class="start-btn">ابدأ اللعب الآن</button></div>
- <div id="friends-panel" class="lobby-panel hidden"><h3>اختار عدد اللاعبين</h3><p>اختار 1 أو 2 أو 3 أصدقاء، وبعدها حدد أسماءهم لإرسال الدعوات.</p><div class="count-picks" id="friend-count-picks"><button type="button" class="count-pick active" data-friend-count="1">1</button><button type="button" class="count-pick" data-friend-count="2">2</button><button type="button" class="count-pick" data-friend-count="3">3</button></div><div id="employee-list" class="employee-list">جاري تحميل الموظفين...</div><button id="send-friends" class="start-btn">إرسال دعوات اللعب</button></div>
+ <div id="friends-panel" class="lobby-panel hidden"><h3>اختار عدد اللاعبين</h3><p>اختار 1 أو 2 أو 3 أصدقاء، وبعدها حدد أسماءهم لإرسال الدعوات.</p><div class="count-picks" id="friend-count-picks"><button type="button" class="count-pick active" data-friend-count="1">1</button><button type="button" class="count-pick" data-friend-count="2">2</button><button type="button" class="count-pick" data-friend-count="3">3</button></div><div id="employee-list" class="employee-list">جاري تحميل الموظفين...</div><button id="send-friends" class="start-btn">إرسال دعوات اللعب</button><button id="send-team" class="start-btn team-start-btn" type="button">👑 دعوة فريق 2×2</button></div>
  <div class="lobby-panel"><h3>الدعوات الواردة</h3><div id="incoming" class="invite-list"><p class="hint">لا توجد دعوات جديدة.</p></div><div id="active-match"></div></div>
  <div id="lobby-status"></div>
 </div></div>
