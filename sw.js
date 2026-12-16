@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.10.21-iman-memory-chat-push';
+const BUILD='V1.10.22-iman-hr-title-phone-back';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/file_00000000276881f4bf7d7e3765574837.png','./version.json'];
 self.addEventListener('install',event=>{
