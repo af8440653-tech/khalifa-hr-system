@@ -659,3 +659,13 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .razan-voice-stop{background:#f7f1ef;color:#8e5147;padding:9px 12px}
 @keyframes razanListening{50%{box-shadow:0 0 0 5px #e66a4b20}}
 @media(max-width:560px){.razan-voice-button{font-size:10px;padding:8px 7px}.razan-voice-stop{padding:8px}}
+
+
+/* Iman assistant chat composer */
+.razan-input-row{display:grid;grid-template-columns:minmax(0,1fr) 46px auto 38px;align-items:end;gap:8px}
+.razan-input-row textarea{min-height:64px;max-height:180px;resize:none;font-size:14px;line-height:1.8;border-radius:18px;padding:12px 15px;background:#fff}
+.razan-input-row .razan-send{height:46px;width:46px;flex-basis:46px;border-radius:15px}
+.razan-input-row .razan-voice-button{height:46px;padding:0 15px;border:1px solid #d8c9f1;background:linear-gradient(145deg,#f2ecff,#e6dcfa);color:#55417f;border-radius:15px;font-size:12px}
+.razan-input-row .razan-voice-stop{height:46px;width:38px;padding:0;border-radius:13px}
+.razan-avatar{font-size:18px!important;border-radius:50%!important;box-shadow:0 0 0 3px #ffffff30}
+@media(max-width:560px){.razan-input-row{grid-template-columns:minmax(0,1fr) 42px;gap:7px}.razan-input-row textarea{grid-column:1/-1;min-height:72px;font-size:14px}.razan-input-row .razan-send{grid-column:2;grid-row:2;width:42px;height:42px}.razan-input-row .razan-voice-button{grid-column:1;grid-row:2;width:100%;height:42px}.razan-input-row .razan-voice-stop{grid-column:1/-1;grid-row:3;width:100%;height:34px}}

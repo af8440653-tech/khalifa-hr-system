@@ -54,7 +54,7 @@ async function gemini(contents: unknown[], systemInstruction: string, maxOutputT
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     console.error("Gemini request failed", response.status, payload?.error?.status || payload?.error?.message || "provider error");
-    const error = new Error(response.status === 429 ? "وصلنا لحد الاستخدام المجاني مؤقتًا. جرّب بعد شوية." : "تعذر اتصال الأستاذة فهيمة بخدمة الذكاء الاصطناعي حاليًا.");
+    const error = new Error(response.status === 429 ? "وصلنا لحد الاستخدام المجاني مؤقتًا. جرّب بعد شوية." : "تعذر اتصال الأستاذة إيمان بخدمة الذكاء الاصطناعي حاليًا.");
     (error as any).status = response.status === 429 ? 429 : 502;
     throw error;
   }
@@ -149,9 +149,9 @@ Deno.serve(async (req: Request) => {
       admin.from("razan_messages").select("id", { count: "exact", head: true })
         .eq("role", "user").gte("created_at", dayAgo),
     ]);
-    if ((recentCount || 0) >= 3) return reply({ error: "خد نفس صغير يا بطل، استنى دقيقة وبعدين كمل كلامك مع الأستاذة فهيمة." }, 429);
-    if ((dailyCount || 0) >= 30) return reply({ error: "وصلت للحد اليومي المخصص للمحادثات المجانية. تقدر ترجع لالأستاذة فهيمة بكرة." }, 429);
-    if ((globalDaily || 0) >= 350) return reply({ error: "استخدام الأستاذة فهيمة المجاني وصل للحد اليومي المتاح للشركة. جرّب بكرة." }, 429);
+    if ((recentCount || 0) >= 3) return reply({ error: "خد نفس صغير يا بطل، استنى دقيقة وبعدين كمل كلامك مع الأستاذة إيمان." }, 429);
+    if ((dailyCount || 0) >= 30) return reply({ error: "وصلت للحد اليومي المخصص للمحادثات المجانية. تقدر ترجع لالأستاذة إيمان بكرة." }, 429);
+    if ((globalDaily || 0) >= 350) return reply({ error: "استخدام الأستاذة إيمان المجاني وصل للحد اليومي المتاح للشركة. جرّب بكرة." }, 429);
 
     const { error: saveUserError } = await admin.from("razan_messages").insert({
       employee_id: employee.id, role: "user", content: message,
@@ -174,7 +174,7 @@ Deno.serve(async (req: Request) => {
       ? `مواقيت الصلاة اليوم في الجيزة: الفجر ${timings.fajr}، الظهر ${timings.dhuhr}، العصر ${timings.asr}، المغرب ${timings.maghrib}، العشاء ${timings.isha}. لا تدّعي أن وقت صلاة دخل إلا إذا قارنت الوقت الحالي بهذه المواقيت.`
       : "ذكّر بالصلاة بلطف دون اختراع مواقيت أو أوقات.";
     const isHussein = employee.id === "74ff28ec-c7c0-4ea4-977a-96349156b720" && ["admin", "hussein"].includes(employee.role);
-    const accountDescription = isHussein ? "أنتِ الأستاذة فهيمة، المساعدة الشخصية الخاصة بحسين، مشرف الإدارة." : "أنتِ الأستاذة فهيمة، المساعدة الودودة الخاصة بموظف شركة الخليفة.";
+    const accountDescription = isHussein ? "أنتِ الأستاذة إيمان، المساعدة الشخصية الخاصة بحسين، مشرف الإدارة." : "أنتِ الأستاذة إيمان، المساعدة الودودة الخاصة بموظف شركة الخليفة.";
     const audienceRules = isHussein ? "هذه محادثة خاصة بحسين فقط. لا تدّعي أنك تتابعين الموظفين أو تطلعين على ملفاتهم، ولا تكشفي أي بيانات تخص أي موظف. دورك هنا الدعم الشخصي والحوار اللطيف والتشجيع على الصلاة والقرآن." : "هذه محادثة خاصة بالموظف فقط، ولا تكشفي أي بيانات تخص موظفين آخرين.";
     const system = `${accountDescription} تتحدثين باللهجة المصرية الطبيعية، بأسلوب أنثوي هادئ ورقيق ومحترم، فيه مودة إنسانية غير رومانسية ولا غزل ولا تعلق عاطفي. خاطبي صاحب الحساب باسمه: ${employee.name}. ${audienceRules}
 الوقت المحلي الحالي في القاهرة: ${clock}.

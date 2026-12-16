@@ -16,7 +16,7 @@ async function closeExpiredRazanNotifications(){
  const notices=await self.registration.getNotifications();
  for(const notice of notices){
   const title=notice.title||'';
-  const isRazan=title.startsWith('رزان:')||title==='رسالة تحفيزية من رزان'||title.startsWith('الأستاذة فهيمة:')||title==='رسالة تحفيزية من الأستاذة فهيمة';
+  const isRazan=title.startsWith('رزان:')||title==='رسالة تحفيزية من رزان'||title.startsWith('الأستاذة إيمان:')||title==='رسالة تحفيزية من الأستاذة إيمان';
   if(isRazan&&Number(notice.timestamp||0)>0&&notice.timestamp<cutoff)notice.close();
  }
 }
@@ -135,4 +135,4 @@ self.addEventListener('notificationclick',event=>{
   return self.clients.openWindow(target.href);
  }));
 });
-// Release 58 publish trigger
+// Release 59 Iman assistant update
