@@ -1,7 +1,7 @@
 'use strict';
-const BUILD='V1.10.22-iman-hr-title-phone-back';
+const BUILD='V1.10.23-company-whatsapp';
 const CACHE='khalifa-shell-'+BUILD;
-const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/file_00000000276881f4bf7d7e3765574837.png','./version.json'];
+const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./whatsapp.html','./whatsapp.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/file_00000000276881f4bf7d7e3765574837.png','./version.json'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>الخليفة | محادثات الشركة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-app: #0c1317;
+    --bg-sidebar: #111b21;
+    --bg-header: #202c33;
+    --bg-search: #111b21;
+    --bg-input-box: #2a3942;
+    --bg-hover: #202c33;
+    --bg-active-chat: #2a3942;
+    --bg-chat-canvas: #0b141a;
+    --bubble-out: #005c4b;
+    --bubble-in: #202c33;
+    --green-accent: #00a884;
+    --green-unread: #00a884;
+    --blue-tick: #53bdeb;
+    --text-primary: #e9edef;
+    --text-secondary: #8696a0;
+    --text-muted: #667781;
+    --border-color: rgba(134, 150, 160, 0.15);
+    --danger: #f15c6d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .app {
+    display: flex;
+    height: 100dvh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ===== Left/Right Sidebar (Chat List) ===== */
+  .sidebar {
+    width: 380px;
+    min-width: 320px;
+    max-width: 440px;
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-left: 1px solid var(--border-color);
+    z-index: 10;
+    flex-shrink: 0;
+  }
+
+  .sidebar-header {
+    height: 60px;
+    background-color: var(--bg-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    flex-shrink: 0;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .avatar.lg { width: 42px; height: 42px; font-size: 17px; }
+  .avatar.chat-av { width: 49px; height: 49px; font-size: 19px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #aebac1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+  }
+
+  /* Search Box */
+  .search-wrap {
+    padding: 8px 12px;
+    background: var(--bg-sidebar);
+    border-bottom: 1px solid rgba(134,150,160,0.08);
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-header);
+    border-radius: 8px;
+    padding: 6px 14px;
+    height: 38px;
+  }
+
+  .search-box svg {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+
+  .search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .search-box input::placeholder {
+    color: var(--text-secondary);
+  }
+
+  /* Filter Chips */
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: none;
+    background: var(--bg-header);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .filter-chip:hover {
+    background: #2a3942;
+  }
+
+  .filter-chip.active {
+    background: #0a332c;
+    color: #00a884;
+  }
+
+  /* Chat List */
+  .chat-list {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #374045 transparent;
+  }
+
+  .chat-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background 0.12s;
+    position: relative;
+  }
+
+  .chat-item:hover {
+    background: var(--bg-hover);
+  }
+
+  .chat-item.active {
+    background: var(--bg-active-chat);
+  }
+
+  .chat-item-body {
+    flex: 1;
+    min-width: 0;
+    border-bottom: 1px solid rgba(134, 150, 160, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: -10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .chat-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chat-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chat-time {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+
+  .chat-time.unread {
+    color: var(--green-unread);
+    font-weight: 600;
+  }
+
+  .chat-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .chat-preview {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .chat-preview.typing {
+    color: var(--green-accent);
+    font-weight: 500;
+  }
+
+  .unread-badge {
+    background: var(--green-unread);
+    color: #111b21;
+    font-size: 11.5px;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Main Chat Window ===== */
+  .chat-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    background-color: var(--bg-chat-canvas);
+    min-width: 0;
+  }
+
+  /* WhatsApp Doodle Wallpaper SVG Pattern */
+  .chat-wallpaper {
+    position: absolute;
+    inset: 0;
+    background-color: #0b141a;
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e9edef' stroke-width='1.2' stroke-opacity='0.045'%3E%3Cpath d='M18 22a6 6 0 0 1 10-4c2-2 6-2 8 1 3 1 4 5 2 8-1 3-5 4-8 3-2 2-6 2-8-1-3-1-5-4-4-7z'/%3E%3Crect x='68' y='18' width='18' height='14' rx='3'/%3E%3Cpath d='M71 22l6 4 6-4'/%3E%3Ccircle cx='30' cy='72' r='8'/%3E%3Cpath d='M26 72h8M30 68v8'/%3E%3Cpath d='M74 70c4-4 10-4 14 0s4 10 0 14l-7 5-7-5c-4-4-4-10 0-14z'/%3E%3Cpath d='M16 105l8-8 6 6 10-12'/%3E%3Ccircle cx='98' cy='48' r='4'/%3E%3Cpath d='M92 98h14M99 91v14'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Empty State */
+  .empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    position: relative;
+    z-index: 2;
+    background: #222e35;
+    border-bottom: 6px solid #00a884;
+  }
+
+  .empty-state h1 {
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin: 22px 0 12px;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 440px;
+    line-height: 1.7;
+  }
+
+  .empty-encrypted {
+    position: absolute;
+    bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  /* Active Chat View */
+  .active-chat {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .active-chat.show {
+    display: flex;
+  }
+
+  .chat-header {
+    height: 60px;
+    background: var(--bg-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .back-btn {
+    display: none;
+  }
+
+  .chat-header-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    min-width: 0;
+  }
+
+  .chat-header-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chat-header-status {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .chat-header-status.online {
+    color: var(--green-accent);
+  }
+
+  /* Messages Area */
+  .messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 6%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.16) transparent;
+  }
+
+  .date-divider {
+    align-self: center;
+    background: #182229;
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin: 10px 0 12px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+  }
+
+  .encryption-banner {
+    align-self: center;
+    background: #182229;
+    color: #ffd279;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    margin: 4px 0 14px;
+    max-width: 480px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .msg-row {
+    display: flex;
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .msg-row.out {
+    justify-content: flex-start; /* RTL: right side */
+  }
+
+  .msg-row.in {
+    justify-content: flex-end; /* RTL: left side */
+  }
+
+  .bubble {
+    max-width: 68%;
+    padding: 7px 10px 6px 10px;
+    border-radius: 8px;
+    position: relative;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text-primary);
+    box-shadow: 0 1px 1px rgba(0,0,0,0.18);
+    word-break: break-word;
+  }
+
+  .msg-row.out .bubble {
+    background: var(--bubble-out);
+    border-top-right-radius: 0;
+  }
+
+  .msg-row.in .bubble {
+    background: var(--bubble-in);
+    border-top-left-radius: 0;
+  }
+
+  /* Bubble Tails */
+  .msg-row.out .bubble::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -8px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid var(--bubble-out);
+    border-right: 10px solid transparent;
+  }
+
+  .msg-row.in .bubble::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid var(--bubble-in);
+    border-left: 10px solid transparent;
+  }
+
+  .msg-text {
+    white-space: pre-wrap;
+    padding-left: 58px;
+  }
+
+  .msg-meta {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    float: left;
+    margin-top: -16px;
+    margin-right: 8px;
+    font-size: 11px;
+    color: rgba(233, 237, 239, 0.6);
+    line-height: 1;
+  }
+
+  .tick-icon {
+    display: inline-flex;
+    align-items: center;
+  }
+  .tick-icon.read { color: var(--blue-tick); }
+  .tick-icon.delivered { color: rgba(233, 237, 239, 0.6); }
+
+  /* Voice Message Bubble */
+  .voice-msg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 220px;
+    padding: 4px 2px 10px;
+  }
+
+  .voice-play-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .voice-wave {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2.5px;
+    height: 24px;
+  }
+
+  .voice-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.45);
+    transition: background 0.15s;
+  }
+
+  .voice-bar.played {
+    background: #53bdeb;
+  }
+
+  .voice-duration {
+    font-size: 11px;
+    color: rgba(233,237,239,0.7);
+  }
+
+  /* Attachment Preview */
+  .msg-attachment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,0,0,0.2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+  }
+
+  /* Footer Composer */
+  .chat-footer {
+    min-height: 62px;
+    background: var(--bg-header);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .composer-input-wrap {
+    flex: 1;
+    background: var(--bg-input-box);
+    border-radius: 10px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .composer-input-wrap input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 15px;
+  }
+
+  .composer-input-wrap input::placeholder {
+    color: var(--text-secondary);
+  }
+
+  .send-mic-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #aebac1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .send-mic-btn:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--text-primary);
+  }
+
+  .send-mic-btn.recording {
+    background: var(--danger);
+    color: #fff;
+    animation: pulse 1s infinite;
+  }
+
+  .recording-bar {
+    display: none;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-input-box);
+    border-radius: 10px;
+    padding: 9px 16px;
+    color: var(--text-primary);
+    font-size: 14px;
+  }
+
+  .recording-bar.show {
+    display: flex;
+  }
+
+  .rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--danger);
+    display: inline-block;
+    margin-left: 8px;
+    animation: pulse 1s infinite;
+  }
+
+  /* Emoji Picker Popover */
+  .emoji-picker {
+    display: none;
+    position: absolute;
+    bottom: 68px;
+    right: 14px;
+    width: 290px;
+    background: #233138;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    z-index: 30;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .emoji-picker.show {
+    display: grid;
+  }
+
+  .emoji-btn {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .emoji-btn:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Attach Menu Popover */
+  .attach-menu {
+    display: none;
+    position: absolute;
+    bottom: 68px;
+    right: 58px;
+    background: #233138;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    z-index: 30;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 180px;
+  }
+
+  .attach-menu.show {
+    display: flex;
+  }
+
+  .attach-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: right;
+  }
+
+  .attach-item:hover {
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ===== Call Overlay ===== */
+  .call-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #1f3d36 0%, #0b141a 70%);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 56px 24px 60px;
+  }
+
+  .call-overlay.show {
+    display: flex;
+  }
+
+  .call-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .call-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    font-size: 48px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 0 0 12px rgba(0,168,132,0.18), 0 0 40px rgba(0,168,132,0.3);
+    animation: callPulse 2s infinite;
+  }
+
+  .call-name {
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .call-status {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+
+  .call-controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: rgba(32, 44, 51, 0.85);
+    padding: 16px 28px;
+    border-radius: 999px;
+  }
+
+  .call-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .call-btn:hover { background: rgba(255,255,255,0.22); }
+  .call-btn.active { background: #fff; color: #111b21; }
+  .call-btn.end { background: #ea0038; width: 62px; height: 62px; }
+  .call-btn.end:hover { background: #c80030; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes callPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,168,132,0.45); }
+    50% { box-shadow: 0 0 0 22px rgba(0,168,132,0); }
+  }
+
+  /* Responsive Mobile */
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 100%;
+      max-width: 100%;
+      border-left: none;
+    }
+    .chat-window {
+      position: fixed;
+      inset: 0;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      z-index: 20;
+    }
+    .chat-window.mobile-open {
+      transform: translateX(0);
+    }
+    .back-btn {
+      display: flex;
+    }
+    .empty-state {
+      display: none !important;
+    }
+    .bubble {
+      max-width: 82%;
+    }
+    .messages-area {
+      padding: 14px 12px;
+    }
+  }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="./supabase-config.js?v=V1.2"></script>
+<script defer src="./whatsapp.js?v=V1.10.23"></script>
+<style>html,body,.app{height:100%;min-height:100%;} .app{height:100dvh;} .empty-state h1{font-size:27px}.empty-state p{max-width:360px}.empty-encrypted{color:#8fa0a8} .chat-header-actions{display:flex;align-items:center;gap:6px}</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <header class="sidebar-header">
+      <div class="avatar lg" id="myAvatar" style="background:#00a884;" title="حسابي">خ</div>
+      <div class="header-actions">
+        <button class="icon-btn" title="المجتمعات">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </button>
+        <button class="icon-btn" title="الحالة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-dasharray="14 6"/></svg>
+        </button>
+        <button class="icon-btn" id="newChatBtn" title="دردشة جديدة">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
+        </button>
+        <button class="icon-btn" id="soundToggleBtn" title="كتم/تفعيل الصوت">
+          <svg id="soundOnSvg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg id="soundOffSvg" style="display:none;" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="البحث أو بدء دردشة جديدة">
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-chip active" data-filter="all">الكل</button>
+      <button class="filter-chip" data-filter="unread">غير مقروءة</button>
+      <button class="filter-chip" data-filter="fav">المفضلة</button>
+      <button class="filter-chip" data-filter="group">المجموعات</button>
+    </div>
+
+    <div class="chat-list" id="chatList"></div>
+  </aside>
+
+  <!-- Main Chat Window -->
+  <main class="chat-window" id="chatWindow">
+    <div class="chat-wallpaper"></div>
+
+    <!-- Empty Welcome State -->
+    <div class="empty-state" id="emptyState">
+      <svg width="88" height="88" viewBox="0 0 24 24" fill="#374248">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.25.7-1.45 1.33-2 1.41-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/>
+      </svg>
+      <h1>الخليفة · تواصل مباشر</h1>
+      <p>اختر موظفًا لبدء محادثة خاصة، أو افتح غرفة رجالة الخليفة للتواصل مع الجميع.</p>
+      <div class="empty-encrypted">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/></svg>
+        <span>محادثات داخلية خاصة بأعضاء شركة الخليفة</span>
+      </div>
+    </div>
+
+    <!-- Active Chat -->
+    <div class="active-chat" id="activeChat">
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <button class="icon-btn back-btn" id="backBtn" title="رجوع">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <div class="avatar lg" id="activeAvatar"></div>
+          <div class="chat-header-text">
+            <span class="chat-header-name" id="activeName"></span>
+            <span class="chat-header-status" id="activeStatus"></span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="videoCallBtn" title="مكالمة فيديو">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </button>
+          <button class="icon-btn" id="voiceCallBtn" title="مكالمة صوتية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </button>
+          <button class="icon-btn" id="favoriteToggleBtn" title="إضافة للمفضلة" style="display:none;font-size:24px;color:#00a884">☆</button>
+          <button class="icon-btn" title="خيارات">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="messages-area" id="messagesArea"></div>
+
+      <!-- Emoji Picker -->
+      <div class="emoji-picker" id="emojiPicker"></div>
+
+      <!-- Attach Menu -->
+      <div class="attach-menu" id="attachMenu">
+        <button class="attach-item" data-type="📄 مستند - عرض سعر.pdf">
+          <span>📄</span><span>مستند</span>
+        </button>
+        <button class="attach-item" data-type="🖼️ صورة - تصميم واجهة.jpg">
+          <span>🖼️</span><span>صور ومقاطع فيديو</span>
+        </button>
+        <button class="attach-item" data-type="📍 موقع - شارع الشيشيني، المريوطية">
+          <span>📍</span><span>موقع جغرافي</span>
+        </button>
+        <button class="attach-item" data-type="👤 جهة اتصال - عمرو (صيانة)">
+          <span>👤</span><span>جهة اتصال</span>
+        </button>
+      </div>
+
+      <!-- Footer Composer -->
+      <footer class="chat-footer">
+        <button class="icon-btn" id="emojiBtn" title="إيموجي">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </button>
+        <button class="icon-btn" id="attachBtn" title="إرفاق">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+
+        <div class="composer-input-wrap" id="composerWrap">
+          <input type="text" id="msgInput" placeholder="اكتب رسالة">
+        </div>
+
+        <div class="recording-bar" id="recordingBar">
+          <div><span class="rec-dot"></span><span>جارٍ تسجيل رسالة صوتية...</span></div>
+          <span id="recTimer">0:00</span>
+        </div>
+
+        <button class="send-mic-btn" id="sendMicBtn" title="رسالة صوتية">
+          <svg id="micSvg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <svg id="sendSvg" style="display:none; transform: scaleX(-1);" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>      </footer>
+    </div>
+  </main>
+</div>
+
+<!-- Call Overlay -->
+<div class="call-overlay" id="callOverlay">
+  <div class="call-header">
+    <div class="call-avatar" id="callAvatar"></div>
+    <div class="call-name" id="callName"></div>
+    <div class="call-status" id="callStatus">جارٍ الاتصال...</div>
+  </div>
+  <div class="call-controls">
+    <button class="call-btn" id="callMuteBtn" title="كتم الصوت">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+    </button>
+    <button class="call-btn" title="مكبر الصوت">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    </button>
+    <button class="call-btn end" id="endCallBtn" title="إنهاء المكالمة">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(135deg);"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Demo-only localStorage script intentionally removed. whatsapp.js connects to the live company database. -->
+</body>
+</html>
