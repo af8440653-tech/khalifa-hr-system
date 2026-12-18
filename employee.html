@@ -95,15 +95,43 @@
    <button type="button" class="employee-chat-choice razan-choice" data-employee-chat="razan"><span class="employee-chat-choice-icon iman-launcher-icon"><img src="./assets/file_00000000276881f4bf7d7e3765574837.png" alt="الأستاذة إيمان"></span><b>الأستاذة إيمان</b><small>مساعدتك الخاصة · ذاكرة مستقلة ومحادثة لا يراها غيرك</small><span class="employee-chat-choice-foot">ابدأ محادثة خاصة ←</span></button>
   </div>
   <div id="employeeWhatsappChatPanel" class="employee-chat-panel hidden" style="padding:0;overflow:hidden"><div class="employee-chat-panel-head"><button type="button" class="employee-chat-back" data-chat-back>← رجوع</button><div class="employee-chat-head-title"><span class="employee-chat-head-icon">💬</span><div><b>محادثات الشركة</b><small>دردشة جماعية وخاصة · تواصل مباشر</small></div></div><span class="employee-chat-online-dot">مباشر</span></div><iframe id="employeeWhatsappFrame" src="./whatsapp.html?v=V1.10.24" title="محادثات الشركة" allow="clipboard-read; clipboard-write" style="display:block;width:100%;height:76dvh;min-height:520px;max-height:850px;border:0;background:#0c1317"></iframe></div>
-  <div id="employeeRazanChatPanel" class="employee-chat-panel razan-chat-panel hidden">
-   <div class="employee-chat-panel-head"><button type="button" class="employee-chat-back" data-chat-back>← رجوع</button><div class="employee-chat-head-title"><span class="employee-chat-head-icon razan-avatar"><img src="./assets/file_00000000276881f4bf7d7e3765574837.png" alt="الأستاذة إيمان"></span><div><b>الأستاذة إيمان</b><small class="iman-role-label">مسؤولة HR</small><small>مساعدتك الخاصة · كلامك وذاكرتك بينك وبينها</small></div></div><span class="razan-private-label">🔒 خاص</span></div>
-   <div id="employeePrayerTimes" class="employee-prayer-times">مواقيت الصلاة في الجيزة · جاري التحميل...</div>
-   <div id="employeeRazanMessages" class="employee-chat-messages razan-messages" aria-live="polite"><div class="empty">أستاذة إيمان مستنياك</div></div>
-   <form id="employeeRazanChatForm" class="employee-chat-compose razan-compose">
-    <div class="employee-chat-tools"><button type="button" class="employee-chat-emoji" data-chat-emoji="😊">😊</button><button type="button" class="employee-chat-emoji" data-chat-emoji="🌹">🌹</button><button type="button" class="employee-chat-emoji" data-chat-emoji="🤲">🤲</button><button type="button" class="employee-chat-emoji" data-chat-emoji="❤️">❤️</button></div>
-    <div class="employee-chat-input-row razan-input-row"><textarea id="employeeRazanMessage" rows="2" maxlength="2000" placeholder="اكتب رسالتك لأستاذة إيمان..."></textarea><button class="employee-chat-send razan-send" type="submit" aria-label="إرسال">➤</button><button id="employeeRazanVoiceButton" class="razan-voice-button" type="button">محادثة مباشرة</button><button id="employeeRazanStopVoice" class="razan-voice-stop" type="button" aria-label="إيقاف المحادثة المباشرة" title="إيقاف المحادثة">■</button></div><small class="employee-chat-file-hint">الأستاذة إيمان بتحتفظ بالأساسيات المفيدة فقط، وبتلخّص ذاكرتها تلقائيًا.</small>
+  <div id="employeeRazanChatPanel" class="employee-chat-panel razan-chat-panel iman-gpt-panel hidden">
+   <header class="iman-gpt-topbar">
+    <button type="button" class="iman-gpt-back" data-chat-back aria-label="رجوع إلى مكتبي">←</button>
+    <div class="iman-gpt-brand">
+     <span class="iman-gpt-avatar"><img src="./assets/file_00000000276881f4bf7d7e3765574837.png" alt="الأستاذة إيمان"></span>
+     <span class="iman-gpt-brand-text"><b>الأستاذة إيمان</b><small>مسؤولة HR · مساعدتك الخاصة</small></span>
+    </div>
+    <span class="iman-gpt-online"><i></i> متاحة</span>
+   </header>
+   <div id="employeePrayerTimes" class="employee-prayer-times iman-gpt-prayers">مواقيت الصلاة في الجيزة · جاري التحميل...</div>
+   <div class="iman-gpt-chat-scroll" id="imanGptScroll">
+    <div class="iman-gpt-welcome" id="imanGptWelcome">
+     <span class="iman-gpt-welcome-avatar"><img src="./assets/file_00000000276881f4bf7d7e3765574837.png" alt=""></span>
+     <h2>أهلاً، أنا الأستاذة إيمان</h2>
+     <p>اسألني عن شؤون العمل أو أي حاجة محتاج مساعدة فيها.</p>
+    </div>
+    <div id="employeeRazanMessages" class="employee-chat-messages razan-messages iman-gpt-messages" aria-live="polite"></div>
+   </div>
+   <form id="employeeRazanChatForm" class="employee-chat-compose razan-compose iman-gpt-compose">
+    <div class="iman-gpt-emoji-tools">
+     <span class="iman-gpt-tools-label">إضافة تعبير</span>
+     <button type="button" class="employee-chat-emoji" data-chat-emoji="😊">😊</button>
+     <button type="button" class="employee-chat-emoji" data-chat-emoji="🌹">🌹</button>
+     <button type="button" class="employee-chat-emoji" data-chat-emoji="🤲">🤲</button>
+     <button type="button" class="employee-chat-emoji" data-chat-emoji="❤️">❤️</button>
+    </div>
+    <div class="iman-gpt-composer">
+     <textarea id="employeeRazanMessage" rows="2" maxlength="2000" placeholder="اكتب رسالتك لأستاذة إيمان..."></textarea>
+     <div class="iman-gpt-composer-actions">
+      <button id="employeeRazanVoiceButton" class="iman-gpt-voice" type="button" title="محادثة مباشرة بالصوت">🎙️ <span>محادثة مباشرة</span></button>
+      <button id="employeeRazanStopVoice" class="iman-gpt-stop" type="button" aria-label="إيقاف المحادثة الصوتية" title="إيقاف المحادثة">■</button>
+      <button class="iman-gpt-send" type="submit" aria-label="إرسال الرسالة" title="إرسال">↑</button>
+     </div>
+    </div>
+    <small class="iman-gpt-disclaimer">الأستاذة إيمان قد تخطئ أحيانًا؛ راجع المعلومات المهمة. محادثتك خاصة بحسابك.</small>
    </form>
-  </div>
+  </div>/div>
   <div id="employeeChatError" class="employee-chat-error" role="status"></div>
  </section>
  <div class="employee-office-columns">
