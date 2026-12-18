@@ -29,13 +29,12 @@ async function clearEmployeeRazanSession(){
  try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'clear_history'}});if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر حفظ ذاكرة الأستاذة إيمان');$('employeeRazanMessages').innerHTML='';}
  catch(e){console.warn('Iman chat cleanup failed:',e);toast('تعذر إنهاء المحادثة الآن؛ رسائلك لم تُحذف حفاظًا عليها.')}
 }
-async function showEmployeeChatHome(){if(!$('employeeRazanChatPanel')?.classList.contains('hidden')){stopEmployeeRazanVoice();await clearEmployeeRazanSession()}closeEmployeeGroupChat();$('employeeChatHome')?.classList.remove('hidden');$('employeeGroupChatPanel')?.classList.add('hidden');$('employeeRazanChatPanel')?.classList.add('hidden');$('employeeWhatsappChatPanel')?.classList.add('hidden');$('employeeChatError').textContent=''}
+async function showEmployeeChatHome(){if(!$('employeeRazanChatPanel')?.classList.contains('hidden')){stopEmployeeRazanVoice();await clearEmployeeRazanSession()}closeEmployeeGroupChat();$('employeeChatHome')?.classList.remove('hidden');$('employeeRazanChatPanel')?.classList.add('hidden');$('employeeWhatsappChatPanel')?.classList.add('hidden');$('employeeChatError').textContent=''}
 async function openEmployeeChat(kind){
  if(manager()||profile?.role!=='employee')return;
- $('employeeChatHome')?.classList.add('hidden');$('employeeGroupChatPanel')?.classList.toggle('hidden',kind!=='group');$('employeeRazanChatPanel')?.classList.toggle('hidden',kind!=='razan');$('employeeWhatsappChatPanel')?.classList.toggle('hidden',kind!=='whatsapp');$('employeeChatError').textContent='';
- if(kind!=='group')closeEmployeeGroupChat();
- if(kind==='group'){await loadEmployeeGroupMessages();connectEmployeeGroupChat()}
- else if(kind==='razan'){await loadEmployeeRazanHistory();await loadEmployeePrayerTimes();$('employeeRazanMessage')?.focus()}
+ $('employeeChatHome')?.classList.add('hidden');$('employeeWhatsappChatPanel')?.classList.toggle('hidden',kind!=='whatsapp');$('employeeRazanChatPanel')?.classList.toggle('hidden',kind!=='razan');$('employeeChatError').textContent='';
+ closeEmployeeGroupChat();
+ if(kind==='razan'){await loadEmployeeRazanHistory();await loadEmployeePrayerTimes();$('employeeRazanMessage')?.focus()}
 }
 function employeeChatTime(value){return value?new Date(value).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}):''}
 async function renderEmployeeGroupMessages(items){
