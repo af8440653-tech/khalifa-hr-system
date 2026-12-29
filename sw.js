@@ -1,7 +1,7 @@
 'use strict';
-const BUILD='V1.10.25-iman-chatgpt-ui';
+const BUILD='V1.10.26-atef-employee';
 const CACHE='khalifa-shell-'+BUILD;
-const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./whatsapp.html','./whatsapp.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/file_00000000276881f4bf7d7e3765574837.png','./version.json'];
+const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./whatsapp.html','./whatsapp.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/assets/atef.jpg','./version.json'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
@@ -28,7 +28,7 @@ self.addEventListener('activate',event=>{
   await self.clients.claim();
  })());
 });
-self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();if(event.data==='CLEAN_EXPIRED_RAZAN_NOTIFICATIONS')event.waitUntil(closeExpiredRazanNotifications())});
+self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();if(event.data==='CLEAN_EXPIRED_HR_NOTIFICATIONS')event.waitUntil(closeExpiredRazanNotifications())});
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
