@@ -1,7 +1,7 @@
 {
-  "version": "V1.10.31",
+  "version": "V1.10.32",
   "publishedAt": "2026-12-29",
   "product": "Khalifa HR System",
   "updateMode": "automatic-on-open",
-  "releaseNote": "V1.10.31: تغيير زر سحب السلفة إلى اللون الأخضر."
+  "releaseNote": "V1.10.32: ماكينة سحب سلفة ATM للموظفين بلوحة أرقام ومبالغ ثابتة، مع إرسال طلب تلقائي إلى حساب حسين."
 }
