@@ -753,3 +753,24 @@ body{background:linear-gradient(135deg,#f7f6f2 0%,#eef1ef 100%)}
 .iman-gpt-disclaimer{display:block;text-align:center;color:#818181;font-size:8px;margin:7px auto 0;max-width:768px}
 @media(max-width:560px){.razan-chat-panel.iman-gpt-panel{height:76dvh;max-height:680px;min-height:400px;border-radius:15px}.iman-gpt-topbar{height:54px;min-height:54px;padding:7px 9px}.iman-gpt-messages{padding:15px 10px 20px;gap:16px}.iman-gpt-messages .razan-message-content{max-width:86%;padding:9px 11px}.iman-gpt-messages .razan-message-content p{font-size:12px}.iman-gpt-compose{padding:7px 9px 8px}.iman-gpt-composer textarea{min-height:42px;font-size:13px}.iman-gpt-voice{padding:0 10px}.iman-gpt-disclaimer{font-size:7px}}
 @media(max-height:620px){.razan-chat-panel.iman-gpt-panel{height:80dvh;min-height:350px}.iman-gpt-topbar{height:48px;min-height:48px}.iman-gpt-prayers{display:none!important}.iman-gpt-compose{padding-top:5px;padding-bottom:5px}.iman-gpt-emoji-tools{display:none}}
+
+
+/* V1.10.28 — Khalifa advertising-inspired employee theme */
+:root{--navy:#102844;--navy2:#173b5b;--gold:#ff8a36;--gold2:#ffd08a;--ink:#18324c;--muted:#71869a;--line:#dce8f1;--paper:#f2f7fb}
+body{background:linear-gradient(145deg,#f4f8fc 0%,#edf4f9 52%,#f9f7f2 100%);color:var(--ink)}
+.sidebar{background:linear-gradient(165deg,#102844 0%,#164b70 58%,#10334f 100%);box-shadow:5px 0 24px #12314a18}
+.nav span{color:#ffad63}.nav:hover,.nav.active{background:linear-gradient(100deg,#245a7b,#1c4667);color:#fff}.nav.active{box-shadow:inset -3px 0 #ff913f}
+.brand-seal{border-color:#ff9a4a99;color:#ffd08a}.side-brand small{color:#b4c9d9}
+.btn.gold,.gold{background:linear-gradient(145deg,#ffad5c,#f0782e);color:#fff;box-shadow:0 4px 0 #b94e20,0 8px 16px #c75d2733,inset 0 1px #ffffff99}
+.btn.gold:hover,.gold:hover{background:linear-gradient(145deg,#ffb96f,#f27d32)}
+.btn.pale,.pale{background:linear-gradient(145deg,#e8f5fc,#d7eaf5);color:#174665;border:1px solid #c5dfed;box-shadow:0 3px 0 #b6d0df}
+.hero,.office-head,.attendance-hero{background:radial-gradient(circle at 12% 110%,#278b91 0,transparent 40%),linear-gradient(115deg,#12304c,#176083 70%,#1c7180);}
+.stat,.panel{border-color:#dfebf3;box-shadow:0 8px 22px #173b5b0b}
+.quick>span{background:linear-gradient(145deg,#fff0df,#ffe0c2);color:#c65c22}
+.attendance-countdown-inline{background:linear-gradient(145deg,#0879bd,#07538e)!important;border:1px solid #55b9ed!important;box-shadow:0 6px 16px #07538e35,inset 0 1px #ffffff55}
+.attendance-countdown-inline span,.attendance-countdown-inline small{color:#e9f7ff!important}
+.attendance-countdown-inline strong{color:#fff!important;text-shadow:0 2px 5px #003b66;font-weight:900}
+.logout{width:auto;min-width:0;padding:6px 10px;border:1px solid #ffaaa5;border-radius:9px;background:linear-gradient(145deg,#ff6b65,#c9272e);color:#fff;font-size:10px;font-weight:800;box-shadow:0 3px 0 #8e1820,0 6px 12px #9d202b40,inset 0 1px #ffffff88;text-align:center;transition:transform .15s,box-shadow .15s}
+.logout:hover{background:linear-gradient(145deg,#ff7b72,#d52d34);transform:translateY(-1px)}
+.logout:active{transform:translateY(2px);box-shadow:0 1px 0 #8e1820,0 2px 5px #9d202b33}
+@media(max-width:650px){.logout{min-width:0;width:auto;padding:5px 8px;font-size:9px;border-radius:8px}}
