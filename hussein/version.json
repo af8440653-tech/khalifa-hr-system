@@ -1,7 +1,7 @@
 {
-  "version": "B1.11",
+  "version": "B1.12",
   "publishedAt": "2026-12-29",
   "product": "Khalifa HR — Hussein Portal",
   "updateMode": "automatic-on-open",
-  "releaseNote": "B1.11: استعادة كلمة مرور حسين بكود تأكيد من 6 أرقام عبر Gmail ثم تعيين كلمة مرور جديدة."
+  "releaseNote": "B1.12: تحميل آمن لمكتبة Supabase، إصلاح مسار استعادة الحساب، وتحسين تثبيت تطبيق حسين وإشعارات الجهاز."
 }
