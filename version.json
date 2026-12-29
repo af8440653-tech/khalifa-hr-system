@@ -1,7 +1,7 @@
 {
-  "version": "V1.10.32",
+  "version": "V1.10.33",
   "publishedAt": "2026-12-29",
   "product": "Khalifa HR System",
   "updateMode": "automatic-on-open",
-  "releaseNote": "V1.10.32: ماكينة سحب سلفة ATM للموظفين بلوحة أرقام ومبالغ ثابتة، مع إرسال طلب تلقائي إلى حساب حسين."
+  "releaseNote": "V1.10.33: فصل طلب السلفة العادية وسجلها عن سحب فودافون كاش عبر صفحة ATM مستقلة."
 }
