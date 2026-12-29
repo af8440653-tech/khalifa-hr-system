@@ -1,7 +1,7 @@
 {
-  "version": "B1.10",
+  "version": "B1.11",
   "publishedAt": "2026-12-29",
   "product": "Khalifa HR — Hussein Portal",
-  "updateMode": "prompt-once",
-  "releaseNote": "B1.10: صفحة سلف الموظفين مخصصة لطلبات سحب فودافون كاش فقط، مع فصلها عن السلف العادية."
+  "updateMode": "automatic-on-open",
+  "releaseNote": "B1.11: استعادة كلمة مرور حسين بكود تأكيد من 6 أرقام عبر Gmail ثم تعيين كلمة مرور جديدة."
 }
