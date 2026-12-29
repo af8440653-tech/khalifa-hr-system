@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='V1.10.33-separated-loans';
+const BUILD='V1.10.34-cash-wait-notice';
 const CACHE='khalifa-shell-'+BUILD;
 const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./whatsapp.html','./whatsapp.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/atef.jpg','./version.json'];
 self.addEventListener('install',event=>{
