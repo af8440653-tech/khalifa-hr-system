@@ -25,8 +25,15 @@ function go(page){if(page!=='employeeOffice'){closeEmployeeGroupChat();if(!$('em
 
 function closeEmployeeGroupChat(){if(employeeGroupChatChannel&&sb){sb.removeChannel(employeeGroupChatChannel);employeeGroupChatChannel=null}employeeGroupChatLoading=false}
 async function clearEmployeeRazanSession(){
- // Keep the complete employee-specific transcript when the chat panel closes.
- return {success:true,preserved:true};
+ if(manager()||!sb)return;
+ try{
+  const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'clear_history'}});
+  if(error)throw error;
+  if(!data?.success)throw Error(data?.error||'تعذر تنظيف المحادثة.');
+  const host=$('employeeRazanMessages');if(host)host.innerHTML='';
+  const welcome=$('imanGptWelcome');if(welcome)welcome.style.display='block';
+  return data;
+ }catch(e){console.warn('Atef chat cleanup:',e);return {success:false}}
 }
 async function showEmployeeChatHome(){if(!$('employeeRazanChatPanel')?.classList.contains('hidden')){stopEmployeeRazanVoice();await clearEmployeeRazanSession()}closeEmployeeGroupChat();$('employeeChatHome')?.classList.remove('hidden');$('employeeRazanChatPanel')?.classList.add('hidden');$('employeeWhatsappChatPanel')?.classList.add('hidden');$('employeeChatError').textContent=''}
 async function openEmployeeChat(kind){
@@ -107,7 +114,7 @@ function startEmployeeRazanVoice(){
  const b=$('employeeRazanVoiceButton');if(b){b.classList.add('is-listening');b.textContent='جاري الاستماع...'}
  rec.onresult=ev=>{const words=Array.from(ev.results||[]).map(x=>x[0]?.transcript||'').join(' ').trim();if(words){const input=$('employeeRazanMessage');if(input){input.value=words;input.form?.requestSubmit()}}};
  rec.onerror=ev=>{if(ev.error!=='no-speech'&&ev.error!=='aborted')toast('تعذر سماع الصوت. راجع إذن الميكروفون.')};
- rec.onend=()=>{if(employeeRazanRecognition===rec)employeeRazanRecognition=null;const x=$('employeeRazanVoiceButton');if(x){x.classList.remove('is-listening');x.textContent='محادثة مباشرة'}};
+ rec.onend=()=>{if(employeeRazanRecognition===rec)employeeRazanRecognition=null;if(employeeRazanVoiceMode&&!window.speechSynthesis.speaking)setTimeout(()=>{if(employeeRazanVoiceMode&&!employeeRazanRecognition)startEmployeeRazanVoice()},700);const x=$('employeeRazanVoiceButton');if(x){x.classList.toggle('is-listening',employeeRazanVoiceMode);x.textContent=employeeRazanVoiceMode?'المحادثة الصوتية نشطة':'محادثة مباشرة'}};
  try{rec.start()}catch{employeeRazanVoiceMode=false;toast('تعذر تشغيل الميكروفون. حاول مرة أخرى.')}
 }
 
