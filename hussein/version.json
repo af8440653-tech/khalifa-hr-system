@@ -1,7 +1,7 @@
 {
-  "version": "B1.13",
+  "version": "B1.14",
   "publishedAt": "2026-12-29",
   "product": "Khalifa HR — Hussein Portal",
   "updateMode": "automatic-on-open",
-  "releaseNote": "B1.13: wait for Supabase client initialization before Gmail password recovery actions."
+  "releaseNote": "B1.14: bounded recovery email requests, corrected six-digit OTP validation, and explicit Supabase initialization failure handling."
 }
