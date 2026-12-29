@@ -14,11 +14,11 @@ function notifySound(){beep(660,.09);setTimeout(()=>beep(880,.11),90)}
 function getMemberList(c){return c.members||[]}
 function otherMember(c){return getMemberList(c).find(x=>x.employee_id!==me.id)?.employee||null}
 function titleOf(c){if(c.kind==='company')return 'رجالة الخليفة';if(c.kind==='direct')return otherMember(c)?.name||'محادثة خاصة';return c.title||'مجموعة جديدة'}
-function avatarOf(c){if(c.kind==='direct')return otherMember(c);if(c.kind==='company')return {name:'رجالة الخليفة',avatar_url:logo};return {name:titleOf(c),avatar_url:null}}
+function avatarOf(c){if(c.kind==='direct')return null;if(c.kind==='company')return {name:'رجالة الخليفة',avatar_url:logo};return {name:titleOf(c),avatar_url:null}}
 function unreadOf(c){return Number(c.unread||0)}
 function renderList(){
  const host=$('chatList'),q=($('searchInput')?.value||'').trim().toLowerCase();if(!host)return;
- const list=conversations.filter(c=>{
+ const list=conversations.filter(c=>c.kind==='company').filter(c=>{
   if(filter==='unread'&&!unreadOf(c))return false;
   if(filter==='fav'&&!(c.kind==='direct'&&favorites.has(otherMember(c)?.id)))return false;
   if(filter==='group'&&c.kind==='direct')return false;
@@ -33,7 +33,7 @@ function renderList(){
   item.innerHTML=avatar(avatarOf(c),false)+'<div class="chat-item-body"><div class="chat-item-top"><span class="chat-name">'+esc(titleOf(c))+(c.kind==='direct'&&favorites.has(otherMember(c)?.id)?' <span style="color:#00a884">★</span>':'')+'</span><span class="chat-time '+(unreadOf(c)?'unread':'')+'">'+esc(fmtDate(last?.created_at||c.last_message_at))+'</span></div><div class="chat-item-bottom"><span class="chat-preview">'+(mine?'أنت: ':'')+esc(preview)+'</span>'+(unreadOf(c)?'<span class="unread-badge">'+unreadOf(c)+'</span>':'')+'</div></div>';
   item.addEventListener('click',()=>openChat(c.id));host.appendChild(item);
  });
- renderContacts(q);
+ // Direct/private chats are disabled; only the company group is shown.
 }
 function renderContacts(q=''){
  const host=$('waContactsArea');if(!host)return;
@@ -51,7 +51,7 @@ async function openOrCreateDirect(targetId){
 async function loadContacts(){const {data,error}=await sb.rpc('wa_list_contacts');if(error)throw error;contacts=data||[]}
 async function loadFavorites(){const {data,error}=await sb.from('wa_favorites').select('favorite_employee_id').eq('employee_id',me.id);if(error)throw error;favorites=new Set((data||[]).map(x=>x.favorite_employee_id))}
 async function loadConversations(){
- const {data:rows,error}=await sb.from('wa_conversations').select('id,kind,title,created_at,last_message_at').order('last_message_at',{ascending:false});if(error)throw error;
+ const {data:rows,error}=await sb.from('wa_conversations').select('id,kind,title,created_at,last_message_at').eq('kind','company').order('last_message_at',{ascending:false});if(error)throw error;
  const ids=(rows||[]).map(x=>x.id);if(!ids.length){conversations=[];renderList();return}
  const [membersResult,messagesResult]=await Promise.all([
   sb.from('wa_conversation_members').select('conversation_id,employee_id,last_read_at,employee:employees!wa_conversation_members_employee_id_fkey(id,name,avatar_url,role)').in('conversation_id',ids),
@@ -112,7 +112,7 @@ async function loadMessages(){
 }
 async function markRead(id){const {error}=await sb.rpc('wa_mark_conversation_read',{p_conversation_id:id});if(error)console.warn('WA mark read:',error)}
 async function openChat(id){
- activeId=id;activeConversation=conversations.find(c=>c.id===id)||null;if(!activeConversation)return;
+ activeId=id;activeConversation=conversations.find(c=>c.id===id)||null;if(!activeConversation||activeConversation.kind!=='company')return;
  const p=avatarOf(activeConversation),av=$('activeAvatar');av.innerHTML=p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p?.name||'خ').charAt(0));av.style.background='#176b60';
  $('activeName').textContent=titleOf(activeConversation);$('activeStatus').textContent=activeConversation.kind==='direct'?'محادثة خاصة':(activeConversation.kind==='company'?'غرفة الشركة':'مجموعة · '+getMemberList(activeConversation).length+' أعضاء');
  $('emptyState').style.display='none';$('activeChat').classList.add('show');$('chatWindow').classList.add('mobile-open');
@@ -178,7 +178,7 @@ async function init(){
   const requested=new URLSearchParams(location.search).get('chat');if(requested&&conversations.some(c=>c.id===requested))await openChat(requested);
  }catch(e){console.error('Khalifa WhatsApp init:',e);$('chatList').innerHTML='<div class="wa-error">تعذر فتح المحادثات: '+esc(e.message||'خطأ غير معروف')+'</div>'}
 }
-$('newChatBtn').addEventListener('click',showContactDialog);
+$('newChatBtn').style.display='none';
 $('soundToggleBtn').addEventListener('click',()=>{sound=!sound;$('soundOnSvg').style.display=sound?'block':'none';$('soundOffSvg').style.display=sound?'none':'block';toast(sound?'تم تفعيل صوت الرسائل':'تم كتم صوت الرسائل')});
 $('searchInput').addEventListener('input',renderList);
 document.querySelectorAll('.filter-chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderList()}));
