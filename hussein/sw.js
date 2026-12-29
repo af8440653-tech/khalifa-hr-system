@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='B1.9-atef-assistant';
+const BUILD='B1.10-cash-withdrawal-only';
 const CACHE='khalifa-hussein-shell-'+BUILD;
 const CORE=['./','./index.html','./styles.css','./app.js','../supabase-config.js','./manifest.webmanifest','./update.js','./khalifa-logo.js','../khalifa-logo.jpg','./version.json','../assets/file_00000000276881f4bf7d7e3765574837.png'];
 self.addEventListener('install',event=>{
@@ -32,7 +32,7 @@ self.addEventListener('fetch',event=>{
    let response;
    if(req.mode==='navigate'&&(path.endsWith('/index.html')||path.endsWith('/hussein/'))){
     const freshUrl=new URL(req.url);
-    freshUrl.searchParams.set('refresh','B1.6');
+    freshUrl.searchParams.set('refresh','B1.10');
     response=await fetch(freshUrl.href,{cache:'reload',credentials:'same-origin'});
    }else{
     response=await fetch(req,{cache:(isVersion||isUpdater)?'no-store':'no-cache'});
