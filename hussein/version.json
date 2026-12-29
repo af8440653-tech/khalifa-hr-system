@@ -1,7 +1,7 @@
 {
-  "version": "B1.12",
+  "version": "B1.13",
   "publishedAt": "2026-12-29",
   "product": "Khalifa HR — Hussein Portal",
   "updateMode": "automatic-on-open",
-  "releaseNote": "B1.12: تحميل آمن لمكتبة Supabase، إصلاح مسار استعادة الحساب، وتحسين تثبيت تطبيق حسين وإشعارات الجهاز."
+  "releaseNote": "B1.13: wait for Supabase client initialization before Gmail password recovery actions."
 }
