@@ -791,8 +791,8 @@ body{background:linear-gradient(145deg,#f4f8fc 0%,#edf4f9 52%,#f9f7f2 100%);colo
 .khalifa-chat-launcher{background:linear-gradient(145deg,#ffad5c,#ef762e)}
 .atef-chat-launcher{background:linear-gradient(145deg,#168fc0,#14527d)}
 .employee-floating-chat-launcher:active{transform:scale(.94)}
-.employee-cashbox-withdraw{display:block;width:100%;height:36px;margin:10px 0 15px;border:1px solid #d8e4ed;border-radius:10px;background:linear-gradient(145deg,#eaf3f9,#d8e9f3);color:#194969;font-size:12px;font-weight:900;box-shadow:0 3px 0 #bfd4e1,0 6px 12px #153e5a15,inset 0 1px #fff;cursor:pointer}
-.employee-cashbox-withdraw:active{transform:translateY(2px);box-shadow:0 1px 0 #bfd4e1}
+.employee-cashbox-withdraw{display:block;width:100%;height:36px;margin:10px 0 15px;border:1px solid #178b4b;border-radius:10px;background:linear-gradient(145deg,#28b765,#168344);color:#fff;font-size:12px;font-weight:900;box-shadow:0 3px 0 #0f6936,0 6px 12px #0b69352e,inset 0 1px #ffffff55;cursor:pointer}
+.employee-cashbox-withdraw:active{transform:translateY(2px);box-shadow:0 1px 0 #0f6936}
 #attendance .attendance-hero{min-height:0;padding:0;background:transparent;border:0;box-shadow:none;margin-bottom:14px}
 #attendance .attendance-hero-copy{width:100%}
 #attendance .attendance-countdown-inline{width:100%;min-width:0;padding:17px 18px;border-radius:15px}
