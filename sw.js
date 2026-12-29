@@ -1,7 +1,7 @@
 'use strict';
 const BUILD='V1.10.26-atef-employee';
 const CACHE='khalifa-shell-'+BUILD;
-const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./whatsapp.html','./whatsapp.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/assets/atef.jpg','./version.json'];
+const CORE=['./','./index.html','./employee.html','./styles.css','./app.js','./whatsapp.html','./whatsapp.js','./supabase-config.js','./manifest.webmanifest','./employee-manifest.webmanifest','./update.js','./games/xo.html','./games/ludo.html','./games/ludo-notifications.js','./khalifa-logo.js','./khalifa-logo.jpg','./assets/atef.jpg','./version.json'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
@@ -111,7 +111,7 @@ self.addEventListener('push',event=>{
    vibrate:(kind==='prayer'||kind==='attendance_reminder')?[180,90,180]:undefined,
    requireInteraction:kind==='attendance_reminder',
    actions:kind==='attendance_reminder'?[{action:'attendance',title:'سجّل حضورك'}]:[],
-   data:{url,createdAt:payload.created_at||null},tag
+   data:{url,kind,createdAt:payload.created_at||null},tag
   });
  })());
 });
