@@ -335,8 +335,9 @@ async function attendance(){if(manager())return;try{
  ]);
  renderEmployeeAttendanceWeeks(a);
  const r=a.find(x=>x.work_date===today()),mins=cairoMinutes(),insideWindow=mins>=600&&mins<900;
- $('attendanceState').textContent=!r?'لم يتم تسجيل الحضور':r.attendance_status==='absent'?'غياب':r.check_out?'اكتمل تسجيل اليوم':r.is_late?'حضور متأخر':'حضور في الموعد';
- $('attendanceHint').textContent=!r?(!insideWindow?(mins<600?'تسجيل الحضور متاح من الساعة 10:00 صباحًا إلى 3:00 مساءً.':'انتهى وقت تسجيل الحضور اليوم.'):'فعّل الموقع وسجّل من داخل مقر الشركة بين 10:00 صباحًا و3:00 مساءً.'):r.attendance_status==='absent'?(r.notes||'غياب'):r.check_out?'تم تسجيل الحضور والانصراف لهذا اليوم.':r.is_late?'يوم تأخير · وقت الحضور: '+time(r.check_in):'تم تسجيل الحضور في الموعد: '+time(r.check_in);
+ const attendanceState=$('attendanceState'),attendanceHint=$('attendanceHint');
+ if(attendanceState)attendanceState.textContent=!r?'لم يتم تسجيل الحضور':r.attendance_status==='absent'?'غياب':r.check_out?'اكتمل تسجيل اليوم':r.is_late?'حضور متأخر':'حضور في الموعد';
+ if(attendanceHint)attendanceHint.textContent=!r?(!insideWindow?(mins<600?'تسجيل الحضور متاح من الساعة 10:00 صباحًا إلى 3:00 مساءً.':'انتهى وقت تسجيل الحضور اليوم.'):'فعّل الموقع وسجّل من داخل مقر الشركة بين 10:00 صباحًا و3:00 مساءً.'):r.attendance_status==='absent'?(r.notes||'غياب'):r.check_out?'تم تسجيل الحضور والانصراف لهذا اليوم.':r.is_late?'يوم تأخير · وقت الحضور: '+time(r.check_in):'تم تسجيل الحضور في الموعد: '+time(r.check_in);
  updateAttendanceCountdown(settings[0]?.start_time||'10:00');
  }catch(e){fail(e)}}
  
