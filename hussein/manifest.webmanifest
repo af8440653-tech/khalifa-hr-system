@@ -1,6 +1,6 @@
 {
-  "name": "شركة الخليفة | مساحة حسين",
-  "short_name": "الخليفة B1",
+  "name": "شركة الخليفة | لوحة حسين",
+  "short_name": "الخليفة حسين",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -8,5 +8,19 @@
   "display": "standalone",
   "background_color": "#f5f4f0",
   "theme_color": "#263640",
-  "description": "نسخة حسين المستقلة B1 من نظام الخليفة HR"
+  "description": "نسخة حسين المستقلة B1 من نظام الخليفة HR",
+  "icons": [
+    {
+      "src": "../khalifa-logo.jpg?v=20261204-v12",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "../khalifa-logo.jpg?v=20261204-v12",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
 }
