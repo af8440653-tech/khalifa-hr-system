@@ -302,7 +302,7 @@ function renderEmployeeAttendanceWeeks(records){
  const host=$('attendanceTable');if(!host)return;
  const byDate=new Map((records||[]).map(x=>[x.work_date,x]));
  const currentStart=attendanceWeekStart(today());
- const starts=[...new Set([currentStart,...(records||[]).map(x=>attendanceWeekStart(x.work_date))])].filter(x=>x>=currentStart).sort((a,b)=>b.localeCompare(a));
+ const starts=[...new Set([currentStart,...(records||[]).map(x=>attendanceWeekStart(x.work_date))])].filter(x=>x>='2026-12-26').sort((a,b)=>b.localeCompare(a));
  const buildRows=start=>{
   const first=new Date(start+'T12:00:00');
   return Array.from({length:7},(_,i)=>{
