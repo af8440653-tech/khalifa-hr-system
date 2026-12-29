@@ -17,43 +17,51 @@ function connectEmployeePresence(){if(!sb||!profile||presenceChannel)return;cons
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3500)}
 function fail(e){console.error(e);toast(e?.message||'حصل خطأ. حاول مرة تانية.')}
 async function rows(q){const {data,error}=await q;if(error)throw error;return data||[]}
-const titles={dashboard:['الرئيسية','مساحة العمل','إدارة الفريق والملف الشخصي.'],razan:['الأستاذة إيمان','محادثتك الخاصة مع الأستاذة إيمان','مساعدة صوتية ونصية خاصة بحساب حسين.'],employeeOffice:['مكتبي','مكتبك الشخصي','الحضور والطلبات والإشعارات الخاصة بحسابك.'],employees:['الموظفون','إدارة فريق العمل','إنشاء حسابات الموظفين ومتابعتها.'],attendance:['الحضور والانصراف','تسجيل يوم العمل','سجل الحضور والانصراف الخاص بحسابك.'],loans:['طلبات تحويل السلف','مراجعة طلبات التحويل','طلبات تحويل السلف المعتمدة والمعلقة والمرفوضة فقط.'],permissions:['طلبات الإجازة','طلب إجازة','متابعة طلبات الإجازة.'],reports:['التقارير','تقارير العمل','ملخص الحضور خلال الأسبوع.']};
+const titles={dashboard:['الرئيسية','مساحة العمل','إدارة الفريق والملف الشخصي.'],razan:['عاطف','محادثتك الخاصة مع عاطف','مساعدك الشخصي بصوت ومحادثة نصية.'],employeeOffice:['مكتبي','مكتبك الشخصي','الحضور والطلبات والإشعارات الخاصة بحسابك.'],employees:['الموظفون','إدارة فريق العمل','إنشاء حسابات الموظفين ومتابعتها.'],attendance:['الحضور والانصراف','تسجيل يوم العمل','سجل الحضور والانصراف الخاص بحسابك.'],loans:['طلبات تحويل السلف','مراجعة طلبات التحويل','طلبات تحويل السلف المعتمدة والمعلقة والمرفوضة فقط.'],permissions:['طلبات الإجازة','طلب إجازة','متابعة طلبات الإجازة.'],reports:['التقارير','تقارير العمل','ملخص الحضور خلال الأسبوع.']};
 function go(page){if(['attendance','permissions'].includes(page)&&manager())return;if((page==='employees'||page==='reports')&&!manager())return;if(page==='employeeOffice'&&manager())return;if(page==='dashboard'&&!manager())return;if(page==='razan'&&role!=='admin'&&!(role==='hussein'&&profile?.id==='74ff28ec-c7c0-4ea4-977a-96349156b720'))return;if(page==='reports')return;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const t=titles[page];$('crumbPage').textContent=t[0];$('pageTitle').textContent=t[1];$('pageSubtitle').textContent=t[2];({dashboard,razan:()=>{void loadHusseinRazanHistory()},employeeOffice,employees,attendance,loans,permissions,reports}[page]||(()=>{}))()}
 let husseinRazanVoiceMode=false,husseinRazanRecognition=null;
 function playHusseinRazanAudio(base64,mimeType='audio/wav'){
- try{const raw=atob(base64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const url=URL.createObjectURL(new Blob([bytes],{type:mimeType}));const audio=new Audio(url);audio.onended=()=>{URL.revokeObjectURL(url);if(husseinRazanVoiceMode)setTimeout(startHusseinRazanVoice,350)};audio.onerror=()=>{URL.revokeObjectURL(url);speakHusseinRazan($('husseinRazanMessages')?.querySelector('.hussein-razan-message:not(.mine):last-child p')?.textContent||'')};audio.play().catch(()=>{URL.revokeObjectURL(url);speakHusseinRazan($('husseinRazanMessages')?.querySelector('.hussein-razan-message:not(.mine):last-child p')?.textContent||'')});}catch{const fallback=$('husseinRazanMessages')?.querySelector('.hussein-razan-message:not(.mine):last-child p')?.textContent||'';speakHusseinRazan(fallback)}
+ try{const raw=atob(base64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const url=URL.createObjectURL(new Blob([bytes],{type:mimeType}));const audio=new Audio(url);audio.onended=()=>{URL.revokeObjectURL(url);if(husseinRazanVoiceMode)setTimeout(startHusseinRazanVoice,350)};audio.onerror=()=>{URL.revokeObjectURL(url);speakHusseinRazan($('husseinRazanMessages')?.querySelector('.razan-assistant:last-child p')?.textContent||'')};audio.play().catch(()=>{URL.revokeObjectURL(url);speakHusseinRazan($('husseinRazanMessages')?.querySelector('.razan-assistant:last-child p')?.textContent||'')});}catch{const fallback=$('husseinRazanMessages')?.querySelector('.razan-assistant:last-child p')?.textContent||'';speakHusseinRazan(fallback)}
 }
 function speakHusseinRazan(text){
  if(!('speechSynthesis'in window)||!text)return;speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(String(text).slice(0,5000));u.lang='ar-EG';u.rate=.94;u.pitch=1.02;
+ const u=new SpeechSynthesisUtterance(String(text).slice(0,5000));u.lang='ar-EG';u.rate=.94;u.pitch=.82;
  const voices=speechSynthesis.getVoices()||[];u.voice=voices.find(v=>/^ar(-|_)?EG/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null;u.onend=()=>{if(husseinRazanVoiceMode)setTimeout(startHusseinRazanVoice,500)};speechSynthesis.speak(u);
 }
 function stopHusseinRazanVoice(){
  husseinRazanVoiceMode=false;if(husseinRazanRecognition){try{husseinRazanRecognition.stop()}catch{}husseinRazanRecognition=null}
- if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('husseinRazanVoiceButton');if(b){b.classList.remove('is-listening');b.textContent='🎙️ تحدث مع الأستاذة إيمان'}
+ if('speechSynthesis'in window)speechSynthesis.cancel();const b=$('husseinRazanVoiceButton');if(b){b.classList.remove('is-listening');b.innerHTML='🎙️ <span>محادثة مباشرة</span>'}
 }
 function startHusseinRazanVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR||!('speechSynthesis'in window)){toast('التحدث الصوتي غير مدعوم هنا. استخدم Chrome حديثًا وفعّل الميكروفون.');return}
  if(husseinRazanRecognition){try{husseinRazanRecognition.stop()}catch{}}
  husseinRazanVoiceMode=true;const rec=new SR();husseinRazanRecognition=rec;rec.lang='ar-EG';rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=1;
- const b=$('husseinRazanVoiceButton');if(b){b.classList.add('is-listening');b.textContent='🔴 إيمان بتسمعك...'}
+ const b=$('husseinRazanVoiceButton');if(b){b.classList.add('is-listening');b.textContent='جاري الاستماع...'}
  rec.onresult=ev=>{const words=Array.from(ev.results||[]).map(x=>x[0]?.transcript||'').join(' ').trim();if(words){const input=$('husseinRazanMessage');if(input){input.value=words;input.form?.requestSubmit()}}};
  rec.onerror=ev=>{if(ev.error!=='no-speech'&&ev.error!=='aborted')toast('تعذر سماع الصوت. راجع إذن الميكروفون.')};
- rec.onend=()=>{if(husseinRazanRecognition===rec)husseinRazanRecognition=null;const x=$('husseinRazanVoiceButton');if(x){x.classList.remove('is-listening');x.textContent='🎙️ تحدث مع الأستاذة إيمان'}};
+ rec.onend=()=>{if(husseinRazanRecognition===rec)husseinRazanRecognition=null;if(husseinRazanVoiceMode&&!speechSynthesis.speaking)setTimeout(()=>{if(husseinRazanVoiceMode&&!husseinRazanRecognition)startHusseinRazanVoice()},700);const x=$('husseinRazanVoiceButton');if(x){x.classList.toggle('is-listening',husseinRazanVoiceMode);x.textContent=husseinRazanVoiceMode?'المحادثة الصوتية نشطة':'🎙️ محادثة مباشرة'}};
  try{rec.start()}catch{husseinRazanVoiceMode=false;toast('تعذر تشغيل الميكروفون. حاول مرة أخرى.')}
+}
+async function loadHusseinPrayerTimes(){
+ const host=$('husseinPrayerTimes');if(!host||!sb)return;
+ try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'prayer_times'}});if(error)throw error;const t=data?.timings;if(!t){host.textContent='مواقيت الصلاة غير متاحة الآن.';return}
+ host.innerHTML='<b>مواقيت الصلاة · الجيزة</b><span>الفجر '+esc(t.fajr)+'</span><span>الظهر '+esc(t.dhuhr)+'</span><span>العصر '+esc(t.asr)+'</span><span>المغرب '+esc(t.maghrib)+'</span><span>العشاء '+esc(t.isha)+'</span>';
+ }catch{host.textContent='مواقيت الصلاة غير متاحة الآن.'}
 }
 async function loadHusseinRazanHistory(){
  if(role!=='hussein'||!sb)return;const host=$('husseinRazanMessages');if(!host)return;
- try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'history'}});if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر تحميل محادثة الأستاذة إيمان');
- host.innerHTML=(data.messages||[]).map(m=>{const assistant=m.role!=='user';const avatar=assistant?'<img src="'+"../assets/file_00000000276881f4bf7d7e3765574837.png"+'" alt="الأستاذة إيمان">':esc((profile?.name||'ح').trim().charAt(0)||'ح');return '<article class="hussein-razan-message '+(assistant?'iman-assistant-message':'mine')+'"><span class="hussein-message-avatar">'+avatar+'</span><div class="hussein-message-bubble"><b>'+(assistant?'الأستاذة إيمان':'حسين')+'</b><p>'+esc(m.content).replace(/\n/g,'<br>')+'</p><small>'+new Date(m.created_at).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'})+'</small></div></article>'}).join('')||'<div class="empty">السلام عليكم يا حسين، أنا الأستاذة إيمان. تحب نتكلم شوية عن يومك أو الصلاة؟</div>';
+ try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{action:'history'}});if(error)throw error;if(!data?.success)throw Error(data?.error||'تعذر تحميل محادثة عاطف.');
+ const welcome=$('husseinAtifWelcome');if(welcome)welcome.style.display=(data.messages||[]).length?'none':'block';
+ host.innerHTML=(data.messages||[]).map(m=>{const assistant=m.role!=='user';const avatar=assistant?'<img src="../assets/atef.jpg" alt="عاطف">':esc((profile?.name||'ح').trim().charAt(0)||'ح');return '<article class="razan-message '+(assistant?'razan-assistant':'razan-user')+'"><div class="razan-message-avatar '+(assistant?'iman-message-avatar':'employee-message-avatar')+'">'+avatar+'</div><div class="razan-message-content"><div class="razan-message-label">'+(assistant?'عاطف':'حسين')+'</div><p>'+esc(m.content).replace(/\n/g,'<br>')+'</p><time>'+new Date(m.created_at).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'})+'</time></div></article>'}).join('');
  host.scrollTop=host.scrollHeight;
- }catch(e){$('husseinRazanError').textContent=e.message||'تعذر تحميل المحادثة.'}
+ }catch(e){$('husseinRazanError').textContent=e.message||'تعذر تحميل محادثة عاطف.'}
 }
 async function sendHusseinRazanMessage(event){
- event.preventDefault();if(role!=='hussein'||!sb)return;const input=$('husseinRazanMessage'),button=$('husseinRazanForm')?.querySelector('button[type="submit"]'),message=(input?.value||'').trim();if(!message)return;
- input.value='';if(button)button.disabled=true;const host=$('husseinRazanMessages');const pending=document.createElement('article');pending.className='hussein-razan-message mine';pending.innerHTML='<b>حسين</b><p></p>';pending.querySelector('p').textContent=message;host.appendChild(pending);host.scrollTop=host.scrollHeight;
- try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{message,voice:husseinRazanVoiceMode}});if(error){let d='تعذر الاتصال بالأستاذة إيمان.';try{d=(await error.context.json()).error||d}catch{}throw Error(d)}if(!data?.success)throw Error(data?.error||'الأستاذة إيمان مش قادرة ترد دلوقتي.');await loadHusseinRazanHistory();if(husseinRazanVoiceMode&&data.answer){if(data.audio)playHusseinRazanAudio(data.audio,data.audioMimeType||'audio/wav');else speakHusseinRazan(data.answer)}}
- catch(e){$('husseinRazanError').textContent=e.message||'حصل خطأ في المحادثة.';fail(e);input.value=message}
+ event.preventDefault();if(role!=='hussein'||!sb)return;const input=$('husseinRazanMessage'),button=$('husseinRazanForm')?.querySelector('button[type="submit"]'),message=(input?.value||'').trim();if(!message)return;if(message.length>2000){toast('الرسالة طويلة جدًا.');return}
+ input.value='';if(button)button.disabled=true;const host=$('husseinRazanMessages');const pending=document.createElement('article');pending.className='razan-message razan-user';pending.innerHTML='<div class="razan-message-avatar employee-message-avatar">'+esc((profile?.name||'ح').trim().charAt(0)||'ح')+'</div><div class="razan-message-content"><div class="razan-message-label">حسين</div><p></p></div>';pending.querySelector('p').textContent=message;host.appendChild(pending);
+ const typing=document.createElement('div');typing.className='razan-typing';typing.textContent='عاطف بيكتب لك...';host.appendChild(typing);host.scrollTop=host.scrollHeight;
+ try{const {data,error}=await sb.functions.invoke('razan-chat',{body:{message,voice:husseinRazanVoiceMode}});if(error){let d='تعذر الاتصال بعاطف.';try{d=(await error.context.json()).error||d}catch{}throw Error(d)}if(!data?.success)throw Error(data?.error||'عاطف مش قادر يرد دلوقتي.');await loadHusseinRazanHistory();if(husseinRazanVoiceMode&&data.answer){if(data.audio)playHusseinRazanAudio(data.audio,data.audioMimeType||'audio/wav');else speakHusseinRazan(data.answer)}if(data.memoryUpdated)toast('عاطف حدّث ذاكرته واحتفظ بالمعلومات المهمة.')}
+ catch(e){typing.remove();$('husseinRazanError').textContent=e.message||'حصل خطأ في المحادثة.';fail(e);input.value=message}
  finally{if(button)button.disabled=false}
 }
 
