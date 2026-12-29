@@ -35,9 +35,12 @@ async function clearEmployeeRazanSession(){
   return data;
  }catch(e){console.warn('Atef chat cleanup:',e);return {success:false}}
 }
-async function showEmployeeChatHome(){if(!$('employeeRazanChatPanel')?.classList.contains('hidden')){stopEmployeeRazanVoice();await clearEmployeeRazanSession()}closeEmployeeGroupChat();$('employeeChatHome')?.classList.remove('hidden');$('employeeRazanChatPanel')?.classList.add('hidden');$('employeeWhatsappChatPanel')?.classList.add('hidden');$('employeeChatError').textContent=''}
+async function showEmployeeChatHome(){if(!$('employeeRazanChatPanel')?.classList.contains('hidden')){stopEmployeeRazanVoice();await clearEmployeeRazanSession()}closeEmployeeGroupChat();$('employeeChatHome')?.classList.add('hidden');$('employeeRazanChatPanel')?.classList.add('hidden');$('employeeWhatsappChatPanel')?.classList.add('hidden');$('employeeChatError').textContent=''}
 async function openEmployeeChat(kind){
  if(manager()||profile?.role!=='employee')return;
+ const target=kind==='razan'?'employeeRazanChatPanel':'employeeWhatsappChatPanel';
+ const isOpen=!$(target)?.classList.contains('hidden');
+ if(isOpen){await showEmployeeChatHome();return}
  $('employeeChatHome')?.classList.add('hidden');$('employeeWhatsappChatPanel')?.classList.toggle('hidden',kind!=='whatsapp');$('employeeRazanChatPanel')?.classList.toggle('hidden',kind!=='razan');$('employeeChatError').textContent='';
  closeEmployeeGroupChat();
  if(kind==='razan'){await loadEmployeeRazanHistory();await loadEmployeePrayerTimes();$('employeeRazanMessage')?.focus()}
@@ -137,7 +140,7 @@ async function sendEmployeeRazanMessage(event){
 }
 document.addEventListener('click',e=>{
  const chat=e.target.closest('[data-employee-chat]');if(chat){void openEmployeeChat(chat.dataset.employeeChat);return}
- if(e.target.closest('[data-chat-back]')){stopEmployeeRazanVoice();void showEmployeeChatHome();return}
+ if(e.target.closest('[data-chat-back]')){void showEmployeeChatHome();return}
  if(e.target.closest('#employeeRazanVoiceButton')){startEmployeeRazanVoice();return}
  if(e.target.closest('#employeeRazanStopVoice')){stopEmployeeRazanVoice();return}
  const emoji=e.target.closest('[data-chat-emoji]');if(emoji){const target=$('employeeGroupChatPanel')&&!$('employeeGroupChatPanel').classList.contains('hidden')?$('employeeGroupMessage'):$('employeeRazanMessage');if(target){target.value+=(emoji.dataset.chatEmoji||'😊');target.focus()}return}
@@ -160,7 +163,7 @@ function resetEmployeeViewOnPhoneBack(){
  try{history.pushState({khalifaEmployeeHome:true},'',location.href)}catch{}
  if(!$('employeeRazanChatPanel')?.classList.contains('hidden')){stopEmployeeRazanVoice();void clearEmployeeRazanSession()}
  closeEmployeeGroupChat();
- $('employeeChatHome')?.classList.remove('hidden');
+ $('employeeChatHome')?.classList.add('hidden');
  $('employeeGroupChatPanel')?.classList.add('hidden');
  $('employeeRazanChatPanel')?.classList.add('hidden');
  go('employeeOffice');
@@ -535,5 +538,5 @@ if($('attendanceAction'))$('attendanceAction').onclick=()=>performEmployeeAttend
 $('loanForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.amount=Number(d.amount);d.employee_id=profile.id;const {error}=await sb.from('loans').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب السلفة');loans()}catch(x){fail(x)}};
 $('permissionForm').onsubmit=async e=>{e.preventDefault();try{const d=values(e.target);d.employee_id=profile.id;const {error}=await sb.from('permissions').insert(d);if(error)throw error;e.target.reset();toast('تم إرسال طلب الإجازة');permissions()}catch(x){fail(x)}};
 $('husseinSend').onclick=command;$('razanToggle').onclick=()=>{const panel=$('razanPanel');panel.classList.toggle('hidden');$('razanToggle').setAttribute('aria-expanded',String(!panel.classList.contains('hidden')))};$('husseinCommand').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();command()}});
-$('employeeOfficeAvatarUpload').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{await uploadEmployeeOfficeAvatar(file)}catch(err){fail(err);e.target.value=''}};$('employeeOfficeEnableNotifications').onclick=enableEmployeeOfficeNotifications;if($('enableManagerNotifications'))$('enableManagerNotifications').onclick=enableManagerNotifications;$('employeeOfficeManualUpdate').onclick=()=>{if(window.khalifaManualUpdate)window.khalifaManualUpdate();else location.reload()};if($('printReport'))$('printReport').onclick=()=>window.print();setInterval(()=>{const c=$('clock');if(c)c.textContent=new Date().toLocaleTimeString('ar-EG',{hour12:false,timeZone:'Africa/Cairo'})},1000);setInterval(()=>{if(profile&&manager())void refreshEmployeeLinkStatuses()},10000);setInterval(()=>{if(profile&&!manager())updateFridayAttendanceNotice('employeeOfficeFridayNotice',profile.id)},60000);init();
+$('employeeCashboxWithdraw')?.addEventListener('click',()=>toast('الخزنة مقفولة'));$('employeeOfficeAvatarUpload').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{await uploadEmployeeOfficeAvatar(file)}catch(err){fail(err);e.target.value=''}};$('employeeOfficeEnableNotifications').onclick=enableEmployeeOfficeNotifications;if($('enableManagerNotifications'))$('enableManagerNotifications').onclick=enableManagerNotifications;$('employeeOfficeManualUpdate').onclick=()=>{if(window.khalifaManualUpdate)window.khalifaManualUpdate();else location.reload()};if($('printReport'))$('printReport').onclick=()=>window.print();setInterval(()=>{const c=$('clock');if(c)c.textContent=new Date().toLocaleTimeString('ar-EG',{hour12:false,timeZone:'Africa/Cairo'})},1000);setInterval(()=>{if(profile&&manager())void refreshEmployeeLinkStatuses()},10000);setInterval(()=>{if(profile&&!manager())updateFridayAttendanceNotice('employeeOfficeFridayNotice',profile.id)},60000);init();
 })();
