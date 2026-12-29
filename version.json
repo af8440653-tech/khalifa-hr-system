@@ -1,7 +1,7 @@
 {
-  "version": "V1.10.30",
+  "version": "V1.10.31",
   "publishedAt": "2026-12-29",
   "product": "Khalifa HR System",
   "updateMode": "automatic-on-open",
-  "releaseNote": "V1.10.30: إصلاح خطأ صفحة الحضور وتشغيل العداد، وإظهار أيقونتي الحريفة وعاطف بالصور فقط على يسار الشاشة في كل صفحات الموظف."
+  "releaseNote": "V1.10.31: تغيير زر سحب السلفة إلى اللون الأخضر."
 }
