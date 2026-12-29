@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='B1.6-iman-assistant';
+const BUILD='B1.7-vodafone-loans';
 const CACHE='khalifa-hussein-shell-'+BUILD;
 const CORE=['./','./index.html','./styles.css','./app.js','../supabase-config.js','./manifest.webmanifest','./update.js','./khalifa-logo.js','../khalifa-logo.jpg','./version.json','../assets/file_00000000276881f4bf7d7e3765574837.png'];
 self.addEventListener('install',event=>{
