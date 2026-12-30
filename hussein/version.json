@@ -1,7 +1,7 @@
 {
-  "version": "B1.16",
+  "version": "B1.17",
   "publishedAt": "2026-12-30",
   "product": "Khalifa HR — Hussein Portal",
   "updateMode": "automatic-on-open",
-  "releaseNote": "B1.16: align Hussein page asset versions, clarify recovery email delivery status, and validate recovery links belong to Hussein only; employee portal unchanged."
+  "releaseNote": "B1.17: six-digit Gmail password recovery OTP for Hussein; verify recovery token then persist new password session. Employee portal unchanged."
 }
