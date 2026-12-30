@@ -1,7 +1,7 @@
 {
-  "version": "B1.14",
-  "publishedAt": "2026-12-29",
+  "version": "B1.15",
+  "publishedAt": "2026-12-30",
   "product": "Khalifa HR — Hussein Portal",
   "updateMode": "automatic-on-open",
-  "releaseNote": "B1.14: bounded recovery email requests, corrected six-digit OTP validation, and explicit Supabase initialization failure handling."
+  "releaseNote": "B1.15: use secure Gmail recovery link for Hussein password reset; employee portal unchanged."
 }
